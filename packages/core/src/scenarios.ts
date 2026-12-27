@@ -5,7 +5,7 @@ import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
 import { resectedAt, ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioTopic, type ScenarioView, withStructures } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
-import { drawnEstimate } from "./estimates";
+import { drawnEstimate, restingSlipNote } from "./estimates";
 import { EPIDURAL_SCENARIOS } from "./scenarios/epidural";
 import { HIP_SCENARIOS } from "./scenarios/hip";
 import { ANKLE_SCENARIOS } from "./scenarios/ankle";
@@ -1658,8 +1658,8 @@ function toScenario(d: ScenarioDef): Scenario {
   const en = enText ?? SCENARIO_TEXT_EN[d.id] ?? { ...ja, name: name_en };
   // 個別に書いた推定値のあとに、状態の定義から拾った量を足す
   const withEstimates = (t: ScenarioText, locale: Locale): ScenarioText => {
-    const drawn = drawnEstimate(d.before, d.after, locale);
-    return drawn ? { ...t, assumptions: [...(t.assumptions ?? []), drawn] } : t;
+    const added = [restingSlipNote(d.measures, locale), drawnEstimate(d.before, d.after, locale)].filter((x) => x !== undefined);
+    return added.length ? { ...t, assumptions: [...(t.assumptions ?? []), ...added] } : t;
   };
   return { ...rest, ...(steps && { steps: steps(d.before, d.after) }), text: { en: withEstimates(en, "en"), ja: withEstimates(ja, "ja") } };
 }
