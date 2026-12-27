@@ -43,7 +43,7 @@ const BRITISH: [RegExp, string][] = [
 ];
 const american = (s: string) => BRITISH.reduce((t, [from, to]) => t.replace(from, to), s);
 const normalize = (s: string) =>
-  american(s.normalize("NFKC").toLowerCase()).replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+  american(s.normalize("NFKC").toLowerCase()).replace(/頚/g, "頸").replace(/靭/g, "靱").replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 
 /** 略語・俗称 → 症例の名前に出てくる言葉 (どれかに合えばよい) */
 export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
@@ -60,14 +60,15 @@ export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
   [["lss", "lcs"], ["脊柱管狭窄"]],
   [["scfe"], ["大腿骨頭すべり症"]],
   [["fai"], ["大腿骨寛骨臼インピンジメント"]],
-  [["onfh", "avn", "osteonecrosis"], ["壊死"]],
+  [["avn", "osteonecrosis"], ["壊死"]],
+  [["onfh"], ["大腿骨頭壊死", "arco"]],
   [["ocd"], ["離断性骨軟骨炎"]],
   [["it band", "itb"], ["腸脛靱帯"]],
   [["腱鞘炎"], ["ドケルバン", "ばね指"]],
   [["五十肩", "四十肩"], ["凍結肩"]],
   [["肩腱板"], ["腱板"]],
   [["野球肘", "リトルリーグ肘"], ["上腕骨小頭の離断性骨軟骨炎", "肘の内側側副靱帯", "肘頭の疲労骨折"]],
-  [["コーレス", "colles"], ["橈骨遠位端骨折"]],
+  [["コーレス", "コーレス骨折", "colles", "colles fracture"], ["橈骨遠位端骨折"]],
   [["ジョーンズ"], ["jones"]],
   [["slipped disc", "sciatica", "坐骨神経痛"], ["腰椎椎間板ヘルニア"]],
   [["圧迫骨折"], ["椎体骨折", "圧迫骨折"]],
@@ -77,6 +78,75 @@ export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
   [["突き指"], ["槌指"]],
   [["骨延長", "仮骨延長"], ["骨延長", "骨移送"]],
   [["お皿"], ["膝蓋骨"]],
+  [["crpp"], ["鋼線固定"]],
+  [["imn"], ["髄内釘"]],
+  [["lcp"], ["プレート固定"]],
+  [["dfo"], ["大腿骨遠位骨切り"]],
+  [["tto"], ["tibial-tubercle-transfer"]],
+  [["lcl"], ["posterolateral-corner", "lateral-ankle-ligament"]],
+  [["lcpd"], ["ペルテス"]],
+  [["sufe"], ["大腿骨頭すべり症"]],
+  [["cts"], ["手根管"]],
+  [["rsa", "リバース型人工肩関節"], ["反転型人工肩関節"]],
+  [["olf"], ["黄色靱帯骨化"]],
+  [["ドケルバン"], ["ドケルバン", "first-compartment"]],
+  [["bristow"], ["latarjet"]],
+  [["discitis", "spondylitis"], ["spondylodiscitis", "脊椎炎"]],
+  [["脊椎カリエス", "カリエス"], ["結核性脊椎炎"]],
+  [["radiculopathy", "pinched nerve", "神経根症"], ["cervical disc herniation", "lumbar disc herniation", "foraminal"]],
+  [["herniated disc", "ruptured disc", "ぎっくり腰"], ["椎間板ヘルニア"]],
+  [["microdiscectomy"], ["ヘルニア摘出"]],
+  [["spinal cord injury", "脊髄損傷"], ["脊髄損傷", "facet-dislocation", "thoracolumbar-fracture-dislocation"]],
+  [["頸椎症"], ["頸椎症", "頸椎椎間板ヘルニア"]],
+  [["頸髄症"], ["頸椎症性脊髄症"]],
+  [["首下がり"], ["頸椎後弯"]],
+  [["椎間板症"], ["椎間板変性", "modic"]],
+  [["腰椎固定術"], ["plif", "tlif", "llif", "olif", "alif"]],
+  [["頸椎前方固定"], ["acdf", "accf"]],
+  [["osteoporosis", "骨粗鬆症"], ["骨粗鬆症", "脆弱性", "椎体骨折", "femoral neck fracture", "intertrochanteric", "distal radius fracture"]],
+  [["infection", "感染"], ["感染", "骨髄炎", "化膿性", "結核", "膿"]],
+  [["sprain", "ankle sprain", "捻挫", "足関節捻挫"], ["lateral ankle ligament"]],
+  [["genu varum"], ["内反膝"]],
+  [["genu valgum"], ["外反膝"]],
+  [["pes cavus"], ["凹足"]],
+  [["turf toe", "sesamoiditis"], ["母趾の種子骨", "内側種子骨"]],
+  [["trochanteric bursitis"], ["中殿筋"]],
+  [["shin splints", "シンスプリント"], ["anterior-tibial-stress"]],
+  [["foot drop", "drop foot", "下垂足"], ["総腓骨神経"]],
+  [["claw hand", "鷲手", "鉤爪指"], ["肘部管", "尺骨神経", "guyon"]],
+  [["猿手"], ["手根管"]],
+  [["heel pain"], ["足底腱膜", "踵骨の疲労", "アキレス腱付着部"]],
+  [["heel spur", "足底筋膜炎"], ["足底腱膜"]],
+  [["flat feet", "flat foot", "偏平足"], ["扁平足"]],
+  [["club foot", "club feet"], ["先天性内反足"]],
+  [["broken wrist"], ["橈骨遠位端骨折"]],
+  [["broken hip"], ["大腿骨頸部骨折", "転子部骨折", "人工骨頭"]],
+  [["greenstick fracture", "若木骨折"], ["pediatric-forearm"]],
+  [["kneecap dislocation"], ["膝蓋骨脱臼"]],
+  [["torn meniscus", "半月板損傷"], ["半月板断裂", "meniscal", "meniscus"]],
+  [["tommy john"], ["肘の内側側副靱帯"]],
+  [["panner"], ["capitellar-ocd"]],
+  [["limb lengthening", "leg lengthening"], ["骨延長"]],
+  [["肩関節周囲炎"], ["凍結肩"]],
+  [["肩脱臼", "肩関節脱臼"], ["肩関節の前方脱臼", "肩関節の後方脱臼"]],
+  [["反復性肩関節脱臼"], ["バンカート", "latarjet", "肩関節の前方脱臼"]],
+  [["hill-sachs", "hill sachs"], ["hill–sachs"]],
+  [["インピンジメント症候群", "肩峰下滑液包炎"], ["subacromial"]],
+  [["石灰沈着"], ["石灰性腱炎"]],
+  [["マレットフィンガー"], ["槌指"]],
+  [["弾発指"], ["ばね指"]],
+  [["デュプイトラン"], ["デュピュイトラン"]],
+  [["母指cm"], ["母指 cm"]],
+  [["スミス骨折"], ["smith"]],
+  [["臼蓋形成不全"], ["寛骨臼形成不全"]],
+  [["先天性股関節脱臼"], ["発育性股関節形成不全"]],
+  [["関節ねずみ", "loose body"], ["遊離体", "離断性骨軟骨炎", "滑膜骨軟骨腫症"]],
+  [["ベーカー嚢腫"], ["ベーカー嚢胞"]],
+  [["下腿骨折"], ["脛骨骨幹部骨折", "下腿", "tibial plateau", "ピロン"]],
+  [["距骨骨折"], ["距骨頸部骨折", "距骨体部骨折", "talar-lateral-process"]],
+  [["中足骨骨折"], ["中足骨"]],
+  [["中手骨骨折"], ["中手骨"]],
+  [["指骨骨折"], ["基節骨骨折", "槌指", "phalanx"]],
 ];
 const ALIASES = SEARCH_ALIASES.flatMap(([names, means]) => names.map((n) => ({ name: normalize(n), any: [n, ...means].map(normalize) }))).sort((a, b) => b.name.length - a.name.length);
 
@@ -101,17 +171,18 @@ const getIndex = () =>
 export function searchScenarios(query: string): { named: Scenario[]; mentioned: Scenario[] } {
   let rest = normalize(query).trim().replace(/\s+/g, " ");
   if (!rest) return { named: [...SCENARIOS], mentioned: [] };
-  const terms: string[][] = [];
+  const terms: { any: string[]; alias?: boolean }[] = [];
   for (const { name, any } of ALIASES) {
     // 言い換えは、空白で区切られたひとまとまりの語としてあるときだけ使う
     const at = ` ${rest} `.indexOf(` ${name} `);
     if (at < 0) continue;
-    terms.push(any);
+    terms.push({ any, alias: true });
     rest = `${rest.slice(0, at)} ${rest.slice(at + name.length)}`.trim().replace(/\s+/g, " ");
   }
-  terms.push(...rest.split(" ").filter(Boolean).map((w) => [w]));
+  terms.push(...rest.split(" ").filter(Boolean).map((w) => ({ any: [w] })));
   const hits = (short: boolean) => {
-    const tests = terms.map((any) => any.map((w) => matcher(w, short)));
+    // 略語そのもの (先頭) は、名前でも語の全体で合わせる (fai が failure に合わないように)
+    const tests = terms.map(({ any, alias }) => any.map((w, i) => matcher(w, short || (!!alias && i === 0))));
     return (text: string) => tests.every((any) => any.some((f) => f(text)));
   };
   const [inName, inText] = [hits(false), hits(true)];

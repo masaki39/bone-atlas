@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `searchScenarios` understands about 90 more abbreviations and everyday words ("herniated disc", "ankle sprain", "LCPD", 捻挫, 臼蓋形成不全), and treats 頚 / 頸 and 靭 / 靱 as the same character.
 - `<bone-atlas>` loads only the bones of the regions a case shows (0.1 to 1.5 MB instead of 3.3 MB).
 - `tools/cdn.mjs --pack` writes `bone-atlas.js` as a plain script, so a page opened as a file (`file://`, no server) works. Browsers block module scripts there. The library is `window.BoneAtlas`.
 - `<bone-atlas>` prints: a page saved as a PDF shows the picture of the stage (`phase`) or of all stages instead of an empty box. The picture is loaded from the review site only when printing.

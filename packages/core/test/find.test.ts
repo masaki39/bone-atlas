@@ -32,7 +32,18 @@ describe("searchScenarios", () => {
   });
 
   it("every alias finds a case by name", () => {
-    for (const [names] of SEARCH_ALIASES) for (const n of names) expect(ids(n).length, n).toBeGreaterThan(0);
+    for (const [names, means] of SEARCH_ALIASES) for (const n of [...names, ...means]) expect(ids(n).length, n).toBeGreaterThan(0);
+  });
+
+  it("finds the case behind everyday words", () => {
+    for (const [q, id] of [
+      ["ankle sprain", "lateral-ankle-ligament-injury"], ["捻挫", "lateral-ankle-ligament-injury"], ["herniated disc", "lumbar-disc-herniation"], ["foot drop", "common-peroneal-neuropathy"], ["LCPD", "perthes-disease"],
+      ["shin splints", "anterior-tibial-stress-fracture"], ["若木骨折", "pediatric-forearm-fracture"], ["臼蓋形成不全", "acetabular-dysplasia"], ["前十字靭帯", "acl-tear"], ["頚椎症", "cervical-myelopathy"], ["足底筋膜炎", "plantar-fasciitis"],
+      ["肩関節周囲炎", "frozen-shoulder"], ["Panner", "capitellar-ocd"], ["マレットフィンガー", "mallet-finger"],
+    ])
+      expect(ids(q), q).toContain(id);
+    // 略語は名前でも語の全体で合わせる (FAI は failure に当たらない)
+    expect(ids("FAI")).not.toContain("acl-graft-failure");
   });
 
   it("needs every word, and keeps name matches apart from mentions", () => {
