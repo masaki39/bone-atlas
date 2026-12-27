@@ -692,8 +692,11 @@ export class Implants {
     const track = (s: HeldSpec, build: () => void) => {
       const [a, g] = [this.attached.length, this.group.children.length];
       build();
+      const made = [...this.attached.slice(a), ...this.group.children.slice(g)];
+      // どの部品の形かを、色の説明 (`viewer.drawnColors`) で引けるように残す
+      for (const object of made) object.userData.kind = s.kind;
       if (!entering.has(s)) return;
-      for (const object of [...this.attached.slice(a), ...this.group.children.slice(g)]) this.addMoving(ctx, s, object);
+      for (const object of made) this.addMoving(ctx, s, object);
     };
     for (const s of specs) if (s.kind !== "rod") track(s, () => this.add(ctx, s));
     for (const s of specs) if (s.kind === "rod") track(s, () => this.addRod(s.side, s.diameter, s.growing));

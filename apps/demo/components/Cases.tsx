@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { CATEGORY_NAME, TOPIC_NAME, classificationLinks, displayScenario, formatMeasure, measureLabel, measureName, REGION_NAME, relatedScenarios, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
+import { caseLegend, CATEGORY_NAME, TOPIC_NAME, classificationLinks, displayScenario, formatMeasure, measureLabel, measureName, REGION_NAME, relatedScenarios, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { CaseList } from "@/components/CaseList";
@@ -90,6 +90,7 @@ export function Cases() {
   /** 動きの数 (手順がなければ 1) */
   const moves = stages.length - 1;
   const tx = scenarioText(s, locale);
+  const legend = caseLegend(s);
 
   const onReady = useCallback((v: AtlasViewer) => {
     setViewer(v);
@@ -696,6 +697,16 @@ export function Cases() {
         ))}
         <Comments page="/cases" target={s.id} context={context} comments={comments} />
         <p>{tx.summary}</p>
+        {legend.length > 0 && (
+          <ul className="legend muted small" aria-label={t("What the colors mean", "色の意味")}>
+            {legend.map((x) => (
+              <li key={x.name.en}>
+                {x.colors.map((c) => <i key={c} style={{ background: c }} />)}
+                {x.name[locale]}
+              </li>
+            ))}
+          </ul>
+        )}
         {s.measures.length > 0 && (
           <table className="measures">
             <thead>

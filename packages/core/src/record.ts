@@ -1,5 +1,6 @@
 import type { Localized } from "./i18n";
 import { classificationLinks, relatedScenarios } from "./find";
+import { caseLegend, type LegendItem } from "./legend";
 import { CATEGORY_NAME, REGION_NAME, TOPIC_NAME, type Scenario } from "./scenarios";
 
 /** A named value: a stable `id` for programs and its name in English and Japanese. */
@@ -30,6 +31,8 @@ export interface ScenarioRecord {
   points: Localized<string[]>;
   /** numbers that were estimated or chosen for illustration, not taken from a source */
   estimates: Localized<string[]>;
+  /** what the colors in the pictures stand for: soft tissue, implants that are not metal and colored bone. Empty when only bone and metal are drawn */
+  legend: LegendItem[];
   stages: RecordStage[];
   /** the view the case opens in */
   view: string;
@@ -67,6 +70,7 @@ export function scenarioRecord(s: Scenario): ScenarioRecord {
     summary: both(en.summary, ja.summary),
     points: both(en.points, ja.points),
     estimates: both(en.assumptions ?? [], ja.assumptions ?? []),
+    legend: caseLegend(s),
     stages,
     view: s.view,
     measures: s.measures.map((x) => ({ id: x.id, name: both(x.name_en, x.name_ja), abbreviation: x.abbr, unit: x.unit })),

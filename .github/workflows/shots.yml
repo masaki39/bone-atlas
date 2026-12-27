@@ -52,6 +52,11 @@ jobs:
           name: shots-${{ matrix.shard }}
           path: shots
           retention-days: 7
+      # 色の説明の元が古くなっていないか (pnpm legend)
+      - run: node head/tools/legend.mjs --check
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+          SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
   post:
     needs: render
     runs-on: ubuntu-latest

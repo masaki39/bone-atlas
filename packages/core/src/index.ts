@@ -21,4 +21,5 @@ export * from "./scenarios";
 export { classificationLinks, groupByRegion, relatedScenarios, searchScenarios, type ClassificationLinks, type RegionGroup } from "./find";
 export { drawnEstimate } from "./estimates";
 export { SCENARIO_TEXT_EN } from "./scenarios.en";
+export { caseLegend, legendName, type LegendItem } from "./legend";
 export { scenarioRecord, type RecordStage, type RecordTerm, type ScenarioRecord } from "./record";

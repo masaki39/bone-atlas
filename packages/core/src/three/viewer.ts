@@ -1632,6 +1632,24 @@ export class AtlasViewer {
   }
 
   /**
+   * 今の場面で骨以外に描いているものと、色を付けた骨を `部品:rrggbb` で挙げる (骨そのものは `bone`、場所で色の変わるものは `vertex`)。
+   * 症例ごとの色の説明 (`legendColors.ts`) を `tools/legend.mjs` が集めるのに使う。
+   */
+  drawnColors(): string[] {
+    const bones = new Set(this.loadedBones);
+    const out = new Set<string>();
+    this.root.traverseVisible((o) => {
+      if (!(o instanceof THREE.Mesh) || !o.geometry.getAttribute("position")) return;
+      let part = "";
+      for (let a: THREE.Object3D | null = o; a && !part; a = a.parent) part = a.userData.kind ?? "";
+      const name = o.name.split(":")[0];
+      part ||= bones.has(name) ? "bone" : name.replace(/-(?:[CTL]\d+|S1|sacrum|[LR])\b.*$/, "").replace(/_[LR]$/, "");
+      for (const m of [o.material].flat() as THREE.MeshStandardMaterial[]) if (part && m.color && m.colorWrite) out.add(`${part}:${m.vertexColors ? "vertex" : m.color.getHexString()}`);
+    });
+    return [...out];
+  }
+
+  /**
    * 今の画面に見えている立体を glb (glTF 2.0) にする。PowerPoint の「3D モデル」などに入れて回せる。画面の外へ続く骨は画面の縁で切り、
    * 断面もそのまま切る。文字と作図の線は入らない。The BodyParts3D credit is written into the file; show it next to the model as well.
    */
