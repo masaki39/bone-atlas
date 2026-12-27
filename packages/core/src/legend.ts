@@ -4,12 +4,16 @@
  */
 import type { Localized } from "./i18n";
 import { LEGEND_COLORS } from "./legendColors";
+import { LINE_LEGEND } from "./lineLegend";
+import type { SceneSpec } from "./scene";
 
 /** 色と、その色で描いたものの名前 */
 export interface LegendItem {
   /** `#rrggbb`。同じものが 2 色以上で描かれることもある。陰影が付くので、画面の色はこれより明るいか暗い。場所で色の変わるもの (皮膚など) は空 */
   colors: string[];
   name: Localized<string>;
+  /** 作図の線 (角度や距離を測る線) のとき true */
+  line?: true;
 }
 
 type Name = readonly [en: string, ja: string];
@@ -420,8 +424,8 @@ export function legendName(id: string, part: string, color: string, classificati
   return name && { en: (name as Name)[0], ja: (name as Name)[1] };
 }
 
-/** その症例の図で、骨以外のものや色を付けた骨が何かの一覧。金属のインプラントは入れない。色を付けたものがなければ空 */
-export function caseLegend(s: { id: string; classification?: boolean }): LegendItem[] {
+/** その症例の図で、骨以外のもの、色を付けた骨、作図の線が何かの一覧。金属のインプラントは入れない。色を付けたものがなければ空 */
+export function caseLegend(s: { id: string; classification?: boolean; before?: SceneSpec; steps?: SceneSpec[]; after?: SceneSpec }): LegendItem[] {
   const byColor = new Map<string, Localized<string>[]>();
   for (const key of LEGEND_COLORS[s.id]?.split(" ") ?? []) {
     const [part, color] = key.split(":");
@@ -439,5 +443,12 @@ export function caseLegend(s: { id: string; classification?: boolean }): LegendI
     else if (same) same.colors.push(`#${color}`);
     else items.push({ colors: [`#${color}`], name });
   }
+  const lines = new Map<string, Localized<string>[]>();
+  for (const kind of new Set([s.before, ...(s.steps ?? []), s.after].flatMap((x) => x?.overlays ?? [])))
+    for (const [color, en, ja] of LINE_LEGEND[kind]) {
+      const names = lines.get(color) ?? [];
+      if (!names.some((n) => n.en === en)) lines.set(color, [...names, { en, ja }]);
+    }
+  for (const [color, names] of lines) items.push({ colors: [`#${color}`], name: { en: names.map((n) => n.en).join(" / "), ja: names.map((n) => n.ja).join(" / ") }, line: true });
   return items;
 }

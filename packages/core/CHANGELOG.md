@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `caseLegend` (`legend` in the JSON) also names the lines drawn for measuring, marked `line: true`. For a classification, the last stage's label in `scenarioRecord` is the full one.
+- `<bone-atlas>` shows the credit of bone-atlas next to that of the 3D models.
 - `searchScenarios` also returns `close`: when no name matches, the cases whose names share the most with the query, best first ("PLIF for isthmic spondylolisthesis", 前十字靱帯損傷), or the cases of a region ("knee surgery", 足首の骨折). About 45 more everyday words and abbreviations are understood.
 - `stageMeasures(atlas, scenario)` (`bone-atlas/three`) gives the measurements of a case at every stage without a screen. The site's `/data/cases/<id>.json` has them as `measures[].values`.
 - `posedLookup` moves landmarks on parts that open outwards (laminoplasty, the lateral masses in a Jefferson fracture).

@@ -5,7 +5,7 @@ import { AtlasViewer } from "./three/viewer";
 import type { LandmarkOverrides, Manifest } from "./types";
 
 const VIEWS: ScenarioView[] = ["anterior", "posterior", "right", "left", "superior", "inferior"];
-const CREDIT = "3D models: BodyParts3D, © The Database Center for Life Science (CC BY 4.0)";
+const CREDIT = "bone-atlas.masaki39.net (CC BY 4.0) · 3D models: BodyParts3D, © The Database Center for Life Science (CC BY 4.0)";
 const NOTE = { en: "Schematic for teaching. Not for diagnosis or surgical planning.", ja: "教育用の模式図。診断・手術計画には使えない。" };
 const STYLE = `:host{display:block;position:relative;height:480px;background:#0f1216;color:#fff;font:14px/1.4 system-ui,sans-serif;overflow:hidden}
 :host([hidden]){display:none}

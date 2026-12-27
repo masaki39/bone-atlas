@@ -31,7 +31,7 @@ export interface ScenarioRecord {
   points: Localized<string[]>;
   /** numbers that were estimated or chosen for illustration, not taken from a source */
   estimates: Localized<string[]>;
-  /** what the colors in the pictures stand for: soft tissue, implants that are not metal and colored bone. Empty when only bone and metal are drawn */
+  /** what the colors in the pictures stand for: soft tissue, implants that are not metal, colored bone and (`line: true`) the lines drawn for measuring. Empty when only bone and metal are drawn */
   legend: LegendItem[];
   stages: RecordStage[];
   /** the view the case opens in */
@@ -57,7 +57,7 @@ export function scenarioRecord(s: Scenario): ScenarioRecord {
   const stages = Array.from({ length: last + 1 }, (_, i): RecordStage => {
     const done = i ? step(i) : undefined;
     if (i === 0) return { phase: "before", label: both(en.beforeLabel, ja.beforeLabel) };
-    if (i === last) return { phase: "after", label: both(en.afterLabel, ja.afterLabel), ...(done && { step: done }) };
+    if (i === last) return { phase: "after", label: (s.classification && done) || both(en.afterLabel, ja.afterLabel), ...(done && { step: done }) };
     return { phase: String(Math.round((i / last) * 1000) / 10), label: done ?? both(`Step ${i}`, `手順 ${i}`), ...(done && { step: done }) };
   });
   return {
