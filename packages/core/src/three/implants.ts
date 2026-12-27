@@ -58,7 +58,7 @@ import { OMOVERTEBRAL, originShift, TRAPEZIUS } from "../trapeziusPalsy";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
-import { LATERAL_PLAFOND, MEDIAL_GUTTER, CMC_SPURS, KNEE_SPURS, WIDE_HUMERAL_PHYSIS, LATERAL_GROWTH_SCREWS, EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TUBEROSITY_CERCLAGE, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { LATERAL_PLAFOND, MEDIAL_GUTTER, CMC_SPURS, KNEE_SPURS, WIDE_HUMERAL_PHYSIS, LATERAL_GROWTH_SCREWS, EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TUBEROSITY_CERCLAGE, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, HIP_SCREW_PLATE, CHEVRON_SCREW, DISTAL_CLAVICLE_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
@@ -944,6 +944,9 @@ export class Implants {
       case "retinaculumSutures":
       case "heelSlideScrew":
       case "humeralShaftPlate":
+      case "chevronScrew":
+      case "distalClaviclePlate":
+      case "hipScrewPlate":
       case "valgusOsteotomyPlate":
       case "varusOsteotomyPlate":
       case "osborne":
@@ -1905,6 +1908,35 @@ export class Implants {
         return this.addLegCompartments(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "carpalTendons":
         return this.addCarpalTendons(ctx, spec.side, !!spec.swollen);
+      case "chevronScrew": {
+        const f = limbAxes(ctx.atlas, `heel_${spec.side}`);
+        const [entry, tip] = CHEVRON_SCREW;
+        if (f) this.addHeadlessAlong(ctx, `metatarsal1_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 3.5, `chevron-screw-${spec.side}`);
+        return;
+      }
+      case "distalClaviclePlate": {
+        const { bone, side } = { bone: `clavicle_${spec.side}`, side: spec.side };
+        const f = limbAxes(ctx.atlas, bone);
+        if (!f) return;
+        const { points, tips } = DISTAL_CLAVICLE_PLATE;
+        const spots = Object.fromEntries([...points.map((p, i) => [`distal_clavicle_plate${i + 1}_${side}`, fromLocal(f, p)]), ...Object.entries(tips).map(([i, p]) => [`distal_clavicle_plate${i}_tip_${side}`, fromLocal(f, p)])]);
+        return this.addContouredPlate(ctx, { bone, prefix: "distal_clavicle_plate", side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [3, 5], radius: 1.35, name: "distal-clavicle-plate", lift: 0.8, spots }, (q, p) => ({ half: 4.5 + 3 * (1 - THREE.MathUtils.smoothstep(q.distanceTo(p[0]), 10, 24)) }));
+      }
+      case "hipScrewPlate": {
+        const { bone, side } = { bone: `femur_${spec.side}`, side: spec.side };
+        const f = limbAxes(ctx.atlas, bone);
+        if (!f || !ctx.atlas.landmarks.has(`femoral_lag_tip_${side}`)) return;
+        const { points, tips, barrel } = HIP_SCREW_PLATE;
+        const spots = Object.fromEntries([...points.map((p, i) => [`hip_screw_plate${i + 1}_${side}`, fromLocal(f, p)]), ...tips.map((p, i) => [`hip_screw_plate${i + 3}_tip_${side}`, fromLocal(f, p)])]);
+        this.addContouredPlate(ctx, { bone, prefix: "hip_screw_plate", side, points: 6, screws: [3, 4, 5, 6], ends: [6, 7], radius: 2.25, name: "hip-screw-plate", lift: 1.5, spots }, () => ({ half: 8.5 }));
+        const [entry, tip] = ["entry", "tip"].map((x) => v3(ctx.local(`femoral_lag_${x}_${side}`)));
+        const along = tip.clone().sub(entry).normalize();
+        const tube = new THREE.Group();
+        tube.name = `hip-screw-barrel-${side}`;
+        tube.userData.axis = along.clone().negate();
+        tube.add(cylinderBetween(entry.clone().addScaledVector(along, -3), entry.clone().addScaledVector(along, barrel), 6.6, this.materials.plate));
+        return this.attach(ctx, bone, fromLocal(f, points[3]), tube);
+      }
       case "valgusOsteotomyPlate": {
         const f = limbAxes(ctx.atlas, `femur_${spec.side}`);
         const spots = f && Object.fromEntries(VALGUS_PLATE.flatMap(([hole, tip], i) => [[`valgus_plate${i + 1}_${spec.side}`, fromLocal(f, hole)], [`valgus_plate${i + 1}_tip_${spec.side}`, fromLocal(f, tip)]]));
