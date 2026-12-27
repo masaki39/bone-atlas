@@ -56,7 +56,7 @@ export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
   [["hip fracture"], ["大腿骨頸部骨折", "転子部骨折", "人工骨頭"]],
   [["tsa", "shoulder replacement"], ["人工肩関節"]],
   [["hto"], ["高位脛骨"]],
-  [["orif"], ["プレート固定", "スクリュー固定"]],
+  [["orif", "open reduction internal fixation"], ["プレート固定", "スクリュー固定", "fixation"]],
   [["pfna", "gamma nail", "cmn"], ["転子部骨折", "転子下骨折"]],
   [["csm"], ["頸椎症性脊髄症"]],
   [["lss", "lcs"], ["脊柱管狭窄"]],
@@ -149,6 +149,34 @@ export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
   [["中足骨骨折"], ["中足骨"]],
   [["中手骨骨折"], ["中手骨"]],
   [["指骨骨折"], ["基節骨骨折", "槌指", "phalanx"]],
+  [["腰椎すべり症"], ["すべり症 (l"]],
+  [["cervical spondylosis"], ["cervical spondylotic", "cervical disc herniation"]],
+  [["bunion", "hallux abducto valgus"], ["外反母趾"]],
+  [["gout", "痛風"], ["痛風"]],
+  [["calcaneus"], ["calcaneal", "踵骨"]],
+  [["acetabulum"], ["acetabular", "寛骨臼"]],
+  [["meniscus"], ["meniscus", "meniscal"]],
+  [["avascular necrosis", "aseptic necrosis"], ["壊死"]],
+  [["patellar instability", "patella dislocation"], ["膝蓋骨脱臼", "patellar dislocation", "mpfl"]],
+  [["ac joint separation", "shoulder separation"], ["肩鎖関節脱臼"]],
+  [["spinal metastasis", "spine metastasis", "spinal metastases"], ["転移性脊椎腫瘍", "vertebral metastasis", "separation-surgery"]],
+  [["大腿骨近位部骨折"], ["大腿骨頸部骨折", "転子部骨折", "人工骨頭"]],
+  [["脊椎圧迫骨折", "胸腰椎圧迫骨折", "椎体圧迫骨折", "腰椎圧迫骨折"], ["椎体骨折", "圧迫骨折 ("]],
+  [["脛骨近位端骨折"], ["脛骨高原骨折", "脛骨近位の骨折"]],
+  [["足関節果部骨折", "足関節骨折"], ["足関節骨折", "ankle fracture", "ankle-fixation", "果骨折", "三果"]],
+  [["掌側ロッキングプレート", "掌側プレート"], ["volar-plating"]],
+  [["skier's thumb", "gamekeeper's thumb"], ["thumb-ucl"]],
+  [["人工膝関節置換術", "人工膝関節"], ["人工膝関節全置換", "人工膝関節単顆", "人工膝関節"]],
+  [["脊椎固定術"], ["plif", "tlif", "llif", "olif", "alif", "acdf", "long-fusion", "posterior-fusion"]],
+  [["骨接合術"], ["プレート固定", "スクリュー固定", "髄内釘", "鋼線固定"]],
+  [["femur"], ["femur", "femoral"]],
+  [["tibia"], ["tibia", "tibial"]],
+  [["fibula"], ["fibula", "fibular"]],
+  [["humerus"], ["humerus", "humeral"]],
+  [["patella"], ["patella", "patellar"]],
+  [["ulna"], ["ulna", "ulnar"]],
+  [["sacrum"], ["sacrum", "sacral"]],
+  [["pelvis"], ["pelvis", "pelvic"]],
 ];
 const ALIASES = SEARCH_ALIASES.flatMap(([names, means]) => names.map((n) => ({ name: normalize(n), any: [n, ...means].map(normalize) }))).sort((a, b) => b.name.length - a.name.length);
 
@@ -161,6 +189,51 @@ const matcher = (word: string, short: boolean) => {
   return (text: string) => r.test(text);
 };
 
+/** 語の重なりを見るための切れ端: 英字は語、日本語は 2 文字ずつ (空白がないので語に分けられない) */
+const pieces = (s: string): string[] =>
+  (s.match(/[a-z0-9]+|[^\x00-\x7f\s・、。]+/g) ?? []).flatMap((w) => (/^[a-z0-9]/.test(w) || w.length < 2 ? [w.replace(/^([a-z]{3,}?)(ing|s)$/, "$1")] : Array.from({ length: w.length - 1 }, (_, i) => w.slice(i, i + 2))));
+
+/** 文で書かれたときの、手がかりにならない語 */
+const FILLER = new Set("a an and the of for to in on with without how what is are do does i my fix show about picture image slide case surgery operation surgical treatment 手術 治療".split(" "));
+
+/** 名前の切れ端と、それが入る症例の数 */
+let names: { of: { s: Scenario; own: Set<string> }[]; count: Map<string, number> } | null = null;
+function getNames() {
+  if (names) return names;
+  const of = SCENARIOS.map((s) => ({ s, own: new Set(pieces(normalize([s.id, s.text.en.name, s.text.ja.name].join("\n")))) }));
+  const count = new Map<string, number>();
+  for (const { own } of of) for (const p of own) count.set(p, (count.get(p) ?? 0) + 1);
+  return (names = { of, count });
+}
+
+/**
+ * 名前がすべての語には合わないときの、近い症例。語の切れ端の重なりを、珍しいものほど重く数える
+ * (「前十字靱帯損傷」→ 前十字靱帯断裂、「PLIF for spondylolisthesis」→ PLIF)。略語・俗称は、指すものの名前と重なればよい。
+ */
+function closest(terms: { any: string[] }[], limit = 8): Scenario[] {
+  const { of, count } = getNames();
+  const weight = (p: string) => Math.log(SCENARIOS.length / (count.get(p) ?? 1));
+  const wanted = terms.filter(({ any }) => !FILLER.has(any[0])).map(({ any }) => any.map((x) => [...new Set(pieces(x))]).filter((x) => x.length));
+  const best = (own: Set<string>, any: string[][]) => {
+    let [hit, all] = [0, Math.max(...any.map((x) => x.reduce((n, p) => n + weight(p), 0)))];
+    for (const x of any) {
+      const w = x.reduce((n, p) => n + weight(p), 0);
+      const h = x.reduce((n, p) => n + (own.has(p) ? weight(p) : 0), 0);
+      if (w && h / w > hit / all) [hit, all] = [h, w];
+    }
+    return [hit, all];
+  };
+  const near = of
+    .map(({ s, own }) => {
+      const sum = wanted.filter((x) => x.length).map((any) => best(own, any)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
+      return { s, score: sum[1] ? sum[0] / sum[1] - own.size / 1000 : 0 };
+    })
+    .filter(({ score }) => score > 0.35)
+    .sort((a, b) => b.score - a.score);
+  // いちばん近いものから大きく離れるものは、たまたま同じ語があるだけ
+  return near.filter(({ score }) => score > near[0].score * 0.6).slice(0, limit).map(({ s }) => s);
+}
+
 let index: { s: Scenario; name: string; text: string }[] | null = null;
 const getIndex = () =>
   (index ??= SCENARIOS.map((s) => ({
@@ -169,10 +242,10 @@ const getIndex = () =>
     text: normalize([s.id, ...Object.values(s.text).flatMap((x) => [x.name, x.summary, ...x.points])].join("\n")),
   })));
 
-/** Scenarios that contain every word of the query (English or Japanese; common abbreviations and lay terms are understood). `named`: every word is in the name. `mentioned`: the rest, found in the summary or key points. */
-export function searchScenarios(query: string): { named: Scenario[]; mentioned: Scenario[] } {
+/** Scenarios that contain every word of the query (English or Japanese; common abbreviations and lay terms are understood). `named`: every word is in the name. `mentioned`: the rest, found in the summary or key points. `close`: only when no name matches, the cases whose names share the most with the query, best first (they may also be in `mentioned`). */
+export function searchScenarios(query: string): { named: Scenario[]; mentioned: Scenario[]; close: Scenario[] } {
   let rest = normalize(query).trim().replace(/\s+/g, " ");
-  if (!rest) return { named: [...SCENARIOS], mentioned: [] };
+  if (!rest) return { named: [...SCENARIOS], mentioned: [], close: [] };
   const terms: { any: string[]; alias?: boolean }[] = [];
   for (const { name, any } of ALIASES) {
     // 言い換えは、空白で区切られたひとまとまりの語としてあるときだけ使う
@@ -194,7 +267,7 @@ export function searchScenarios(query: string): { named: Scenario[]; mentioned: 
     if (inName(name)) named.push(s);
     else if (inText(text)) mentioned.push(s);
   }
-  return { named, mentioned };
+  return { named, mentioned, close: named.length ? [] : closest(terms) };
 }
 
 // ------------------------------------------------------------ 疾患と手術のつながり

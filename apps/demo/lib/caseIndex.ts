@@ -27,11 +27,12 @@ function entry(s: Scenario) {
 
 export const caseIndex = () => ({ ...about, count: SCENARIOS.length, cases: SCENARIOS.map(entry) });
 
-/** 検索 (サイトの一覧の検索と同じ)。名前に語があるもの、説明にあるものの順。1 件もなければ、ID や語が近い症例を near に入れる */
+/** 検索 (サイトの一覧の検索と同じ)。名前に語があるもの、説明にあるものの順。名前に合うものがなければ、名前の近い症例を near に入れる */
 export function caseSearch(query: string, limit: number) {
-  const { named, mentioned } = searchScenarios(query);
+  const { named, mentioned, close } = searchScenarios(query);
+  const near = named.length ? [] : [...new Set([...close, ...nearCases(query)])].slice(0, 8);
   const found = [...named.map((s) => ({ match: "name", ...entry(s) })), ...mentioned.map((s) => ({ match: "text", ...entry(s) }))];
-  return { ...about, query, count: found.length, cases: found.slice(0, limit), ...(!found.length && { near: nearCases(query).map(entry) }) };
+  return { ...about, query, count: found.length, cases: found.slice(0, limit), ...(near.length && { near: near.map(entry) }) };
 }
 
 /** どのサイトのプログラムからも読めるようにする */

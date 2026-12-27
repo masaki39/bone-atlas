@@ -129,7 +129,7 @@ Code: MIT. Models, landmark data, case text, pictures and videos: CC BY 4.0. See
 - 脊椎の術式: 開窓・椎弓切除・椎間関節切除・Ponte・PSO・VCR・椎体亜全摘・椎弓形成 (平林法・黒川法)、スクリュー (椎弓根・外側塊・S1・S2AI・腸骨)、ロッド、ケージ (PLIF・TLIF・LLIF・OLIF・ALIF・ACDF)、人工椎間板、プレート、椎体置換ケージ、セメント、内視鏡の筒
 - 四肢・骨盤: 骨折と脱臼、骨切り、靱帯と腱、神経の圧迫、軟骨と関節症、腫瘍と感染、プレート・髄内釘・スクリュー・鋼線・人工関節
 - 色: `caseLegend(scenario)` で、図の色が何を表すかを英日で引ける
-- シナリオ: `SCENARIOS` に 916 件 (前 → 後のアニメーション、要点、計測項目つき)。`category` (種類)・`topic` (小分類)・`region` (部位) で分類し、`groupScenarios()` で分類ごと、`groupByRegion()` で部位ごとにまとめる。`searchScenarios("TKA")` で検索 (略語・俗称も可)、`relatedScenarios(id)` で疾患とその手術を、`classificationLinks(id)` で疾患とその分類をたどれる
+- シナリオ: `SCENARIOS` に 916 件 (前 → 後のアニメーション、要点、計測項目つき)。`category` (種類)・`topic` (小分類)・`region` (部位) で分類し、`groupScenarios()` で分類ごと、`groupByRegion()` で部位ごとにまとめる。`searchScenarios("TKA")` で検索 (略語・俗称も可。`named` が名前に合うもの、`close` は合うものがないときの近い症例、`mentioned` は説明の中に出るもの)、`relatedScenarios(id)` で疾患とその手術を、`classificationLinks(id)` で疾患とその分類をたどれる
 - 描画: 変化があったときだけ描く。three.js のオブジェクトを直接変えたら `viewer.requestRender()` を呼ぶ (毎フレーム描くには `{ continuous: true }`)
 - 画像・動画: `viewer.capture()` で、ラベルも入った今の画面を 2D のキャンバスに写す (同じキャンバスを渡して毎フレーム描けば `MediaRecorder` で録画できる)。モデルのクレジットを添える
 - 3D モデルの書き出し: `viewer.exportGlb(name)` で、画面に見えている立体を glb にする (PowerPoint の「3D モデル」など)。画面の外へ続く骨は縁で切ってふたをし、断面も切る。文字と作図の線は入らない

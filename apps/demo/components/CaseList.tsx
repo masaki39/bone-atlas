@@ -30,28 +30,31 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
   const openCount = [...comments.values()].reduce((n, k) => n + k, 0);
   const filterOpen = onlyOpen && openCount > 0;
   const searching = query.trim() !== "" || filterOpen || onlyTypes;
-  const { groups, mentioned, count, perCategory, types } = useMemo(() => {
+  const { groups, close, mentioned, count, perCategory, types } = useMemo(() => {
     const commented = (s: Scenario) => !filterOpen || comments.has(s.id);
     const inCategory = (s: Scenario) => (!category || s.category === category) && (!onlyTypes || s.classification);
     const found = searchScenarios(query);
     const named = found.named.filter(commented);
-    const others = found.mentioned.filter(commented);
-    const [shown, also] = [named.filter(inCategory), others.filter(inCategory)];
-    const matched = [...named, ...others];
+    const near = found.close.filter(commented);
+    const others = found.mentioned.filter((s) => commented(s) && !near.includes(s));
+    const [shown, alike, also] = [named, near, others].map((x) => x.filter(inCategory));
+    const matched = [...named, ...near, ...others];
     const all = matched.filter((s) => !onlyTypes || s.classification);
     return {
       groups: groupByRegion(shown),
+      // 名前にすべての語が合うものがないときの、近いもの (近い順)
+      close: alike,
       // 名前にはないが、説明の文に出てくるもの
       mentioned: groupByRegion(also),
-      count: shown.length + also.length,
+      count: shown.length + alike.length + also.length,
       perCategory: (c: Category | null) => (c ? all.filter((s) => s.category === c) : all).length,
       types: matched.filter((s) => s.classification && (!category || s.category === category)).length,
     };
   }, [query, category, onlyTypes, filterOpen, comments]);
 
   useEffect(() => {
-    orderRef.current = count ? [...orderOf(groups), ...orderOf(mentioned)] : ALL_CASE_IDS;
-  }, [groups, mentioned, count, orderRef]);
+    orderRef.current = count ? [...orderOf(groups), ...close.map((s) => s.id), ...orderOf(mentioned)] : ALL_CASE_IDS;
+  }, [groups, close, mentioned, count, orderRef]);
 
   // 前後の症例へ移って部位が変わったら、その部位も開く
   useEffect(() => {
@@ -165,6 +168,12 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
               </section>
             );
           })}
+          {close.length > 0 && (
+            <section>
+              <h2><span>{t("Similar names", "名前の近い症例")}</span></h2>
+              {items(close)}
+            </section>
+          )}
           {mentioned.length > 0 && (
             <section>
               <h2><span>{t("Mentioned in the text", "説明の中に出てくる症例")}</span></h2>

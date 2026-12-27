@@ -39,7 +39,8 @@ describe("searchScenarios", () => {
     for (const [q, id] of [
       ["ankle sprain", "lateral-ankle-ligament-injury"], ["捻挫", "lateral-ankle-ligament-injury"], ["herniated disc", "lumbar-disc-herniation"], ["foot drop", "common-peroneal-neuropathy"], ["LCPD", "perthes-disease"],
       ["shin splints", "anterior-tibial-stress-fracture"], ["若木骨折", "pediatric-forearm-fracture"], ["臼蓋形成不全", "acetabular-dysplasia"], ["前十字靭帯", "acl-tear"], ["頚椎症", "cervical-myelopathy"], ["足底筋膜炎", "plantar-fasciitis"],
-      ["肩関節周囲炎", "frozen-shoulder"], ["Panner", "capitellar-ocd"], ["マレットフィンガー", "mallet-finger"],
+      ["肩関節周囲炎", "frozen-shoulder"], ["Panner", "capitellar-ocd"], ["マレットフィンガー", "mallet-finger"], ["腰椎すべり症", "degenerative-spondylolisthesis"], ["脊椎圧迫骨折", "ovf-wedge"], ["足関節骨折", "ankle-fracture"], ["ankle fracture ORIF", "ankle-fixation"], ["bunion", "hallux-valgus"],
+      ["人工膝関節置換術", "total-knee-arthroplasty"], ["calcaneus fracture", "calcaneal-fracture"], ["spinal metastasis", "vertebral-metastasis"],
     ])
       expect(ids(q), q).toContain(id);
     // 略語は名前でも語の全体で合わせる (FAI は failure に当たらない)
@@ -62,6 +63,21 @@ describe("searchScenarios", () => {
       expect(searchScenarios(other), other).toEqual(searchScenarios(usual));
     }
     expect(searchScenarios("(((").named).toEqual([]);
+  });
+});
+
+describe("名前がすべては合わないとき", () => {
+  const close = (q: string) => searchScenarios(q).close.map((s) => s.id);
+  it("続けて書いた正式名や文でも、近い症例を近い順に出す", () => {
+    for (const [q, id] of [
+      ["腰椎ヘルニア", "lumbar-disc-herniation"], ["頸椎ヘルニア", "cervical-disc-herniation"], ["前十字靱帯損傷", "acl-tear"], ["ACL再建", "acl-reconstruction"], ["腰椎変性すべり症", "degenerative-spondylolisthesis"],
+      ["後方椎体間固定術", "plif"], ["前方椎体間固定術", "alif"], ["鏡視下腱板修復術", "rotator-cuff-repair"], ["オスグッド・シュラッター病", "osgood-schlatter"], ["リスフラン関節脱臼骨折", "lisfranc-injury"], ["surgery for hallux valgus", "hallux-valgus"], ["cervical laminoplasty", "laminoplasty-open-door"],
+    ]) expect(close(q)[0], q).toBe(id);
+    expect(close("how to fix a tibial shaft fracture").slice(0, 3)).toContain("tibial-shaft-nailing");
+  });
+
+  it("名前に合う症例があるときと、関係のない語では出さない", () => {
+    for (const q of ["", "  ", "PLIF", "半月板損傷", "zzzz", "天気", "weather today", "((("]) expect(close(q), q).toEqual([]);
   });
 });
 
