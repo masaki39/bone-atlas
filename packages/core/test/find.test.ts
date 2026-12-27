@@ -47,6 +47,19 @@ describe("searchScenarios", () => {
     expect(ids("FAI")).not.toContain("acl-graft-failure");
   });
 
+  it("「病名 + 手術」で、その病気の手術が出る", () => {
+    for (const [q, id] of [["側弯の手術", "ais-psf"], ["脊柱管狭窄 手術", "lumbar-laminectomy"], ["bunion surgery", "hallux-valgus-osteotomy"], ["ばね指 手術", "trigger-finger-release"]]) {
+      const { named } = searchScenarios(q);
+      expect(named.every((s) => s.category === "surgery"), q).toBe(true);
+      expect(named.length, q).toBeGreaterThan(0);
+      expect(named.map((s) => s.id), q).toContain(id);
+    }
+    // 部位だけのときは、その部位の手術を出す
+    expect(searchScenarios("膝の手術").close.length).toBeGreaterThan(30);
+    expect(ids("半月板切除")).toEqual(["partial-meniscectomy"]);
+    expect(ids("頸部骨折 若年")).toContain("femoral-neck-reduction-fixation");
+  });
+
   it("needs every word, and keeps name matches apart from mentions", () => {
     expect(ids("膝 脱臼")).toContain("knee-dislocation");
     expect(ids("膝 脱臼")).not.toContain("elbow-dislocation");

@@ -49,6 +49,37 @@ const normalize = (s: string) =>
 
 /** 略語・俗称 → 症例の名前に出てくる言葉 (どれかに合えばよい) */
 export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
+  [["apm", "半月板切除", "半月切除", "半月板切除術"], ["半月板部分切除"]],
+  [["若年", "若年者", "若者"], ["若い人", "young"]],
+  [["リバース", "リバースショルダー", "リバース型"], ["反転型"]],
+  [["ガンマネイル", "ガンマ釘"], ["転子部骨折", "転子下骨折"]],
+  [["ccs", "ハンソンピン", "ハンソン"], ["頸部骨折のスクリュー固定", "頸部骨折の整復とスクリュー固定"]],
+  [["テンションバンド", "tension band", "tbw"], ["引き寄せ締結"]],
+  [["デブリードマン", "デブリドマン", "debridement"], ["掻爬", "洗浄", "病巣切除"]],
+  [["インプラント周囲骨折", "人工関節周囲骨折", "periprosthetic fracture"], ["ステム周囲骨折", "人工膝関節の上の骨折", "vancouver"]],
+  [["pji", "人工関節感染", "人工関節周囲感染"], ["人工膝関節の感染"]],
+  [["自家骨移植"], ["骨移植", "移植骨"]],
+  [["pfj"], ["膝蓋大腿"]],
+  [["鏡視下手術"], ["鏡視下", "関節鏡"]],
+  [["arcr"], ["腱板修復"]],
+  [["ラタジェ", "ラタルジェ", "ラタジェット"], ["烏口突起移行"]],
+  [["ac separation", "ac joint separation", "shoulder separation"], ["肩鎖関節脱臼", "rockwood"]],
+  [["gamekeeper", "gamekeepers thumb", "gamekeeper's thumb", "skiers thumb", "skier's thumb"], ["母指 mp 関節の尺側側副靱帯"]],
+  [["cotton fracture"], ["三果骨折"]],
+  [["背骨の曲がり"], ["側弯症", "後弯"]],
+  [["膝の皿", "膝のお皿", "膝の皿の骨折"], ["膝蓋骨"]],
+  [["cm関節症", "母指cm関節症"], ["cm 関節症"]],
+  [["ガレアッチ", "ガレアッチ骨折"], ["ガレアッツィ"]],
+  [["ジョーンズ骨折", "ジョーンズ"], ["jones", "第5中足骨基部骨折"]],
+  [["ラミノ", "ラミノプラスティ", "laminoplasty"], ["椎弓形成"]],
+  [["lif"], ["側方経路腰椎椎体間固定", "斜側方腰椎椎体間固定"]],
+  [["fesn", "peld", "feld"], ["全内視鏡下椎間板摘出"]],
+  [["変股症"], ["変形性股関節症"]],
+  [["rao", "cpo"], ["寛骨臼周囲骨切り"]],
+  [["股関節唇"], ["関節唇の縫合", "大腿骨寛骨臼インピンジメント"]],
+  [["転移性骨腫瘍"], ["転移"]],
+  [["化膿性関節炎"], ["化膿性股関節炎", "化膿性"]],
+  [["小児骨折", "子どもの骨折", "子供の骨折"], ["小児の"]],
   [["tka", "tkr", "knee replacement"], ["人工膝関節全置換"]],
   [["uka", "ukr"], ["人工膝関節単顆"]],
   [["tha", "thr", "hip replacement"], ["人工股関節"]],
@@ -207,7 +238,7 @@ export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
   [["spinal decompression", "除圧術"], ["除圧", "椎弓切除", "laminectomy", "laminoplasty", "foraminotomy"]],
   [["k-wire", "kirschner wire", "キルシュナー鋼線"], ["鋼線"]],
   [["locking plate", "ロッキングプレート"], ["プレート固定"]],
-  [["sliding hip screw", "dynamic hip screw", "dhs"], ["転子部骨折"]],
+  [["sliding hip screw", "dynamic hip screw", "dhs", "chs", "スライディングヒップスクリュー"], ["転子部骨折"]],
   [["sagittal balance", "sva"], ["global-alignment", "flatback"]],
   [["pelvic incidence"], ["pelvic-tilt", "roussouly"]],
   // ほかの語の頭と重なる略語 (語の全体で合わせる)
@@ -249,6 +280,16 @@ const REGION_WORDS: [words: string, regions: ScenarioRegion[]][] = [
 ];
 const OPERATION = ["手術", "術式", "surgery", "operation", "surgical"].map(normalize);
 const FRACTURES = ["骨折", "fracture", "broken"].map(normalize);
+
+/** 「脊柱管狭窄の手術」「側弯 手術」: 病気の名前だけで探し、その手術と、名前に合う手術を出す。「膝の手術」のような部位だけのものは `byRegion` に任せる */
+function forOperation(query: string): { named: Scenario[]; mentioned: Scenario[]; close: Scenario[] } | undefined {
+  const m = OPERATION.map((w) => new RegExp(latin.test(w) ? `^(.+?)(?: )${w}$` : `^(.+?)(?:の|ノ| )?${w}$`).exec(query)?.[1]?.trim()).find(Boolean);
+  if (!m || m.split(" ").every((w) => REGION_WORDS.some(([list]) => list.split(" ").some((x) => normalize(x) === w)))) return undefined;
+  const { named, mentioned } = searchScenarios(m);
+  const found = [...new Set([...named.filter((s) => s.category === "surgery"), ...named.filter((s) => s.category !== "surgery").flatMap((s) => relatedScenarios(s.id).filter((r) => r.category === "surgery"))])];
+  if (!found.length) return undefined;
+  return { named: found, mentioned: [...named, ...mentioned].filter((s) => !found.includes(s)), close: [] };
+}
 
 /** 名前に合わないときの 2 回目: 「膝の手術」「足首の骨折」を、部位と種類からも探す */
 function byRegion(query: string): Scenario[] {
@@ -327,6 +368,8 @@ const getIndex = () =>
 /** Scenarios that contain every word of the query (English or Japanese; common abbreviations and lay terms are understood). `named`: every word is in the name. `mentioned`: the rest, found in the summary or key points. `close`: only when no name matches, the cases whose names share the most with the query, best first, or the cases of a region ("knee surgery"). They may also be in `mentioned`. */
 export function searchScenarios(query: string): { named: Scenario[]; mentioned: Scenario[]; close: Scenario[] } {
   let rest = normalize(query).trim().replace(/\s+/g, " ");
+  const operations = forOperation(rest);
+  if (operations) return operations;
   if (!rest) return { named: [...SCENARIOS], mentioned: [], close: [] };
   const terms: { any: string[]; alias?: boolean }[] = [];
   for (const { name, any } of ALIASES) {
