@@ -30,6 +30,7 @@ import { layoutLabels } from "./labels";
 import {
   addAtlantoaxialOverlays, addMcRaeOverlays,
   addFemoralVersionOverlays,
+  addLocalKyphosisOverlays,
   addSymphysisOverlays,
   addUlnarVarianceOverlays,
   addNeckShaftOverlays,
@@ -203,6 +204,7 @@ export class AtlasViewer {
   private readonly markers = new Map<string, THREE.Mesh>();
   private readonly overlays = new Map<string, Overlay>();
   private readonly labels = new Map<string, FloatingLabel>();
+  private annotated = true;
   private readonly frameCallbacks = new Set<() => void>();
   private readonly resizeObserver: ResizeObserver;
   private readonly loader = new GLTFLoader();
@@ -735,6 +737,19 @@ export class AtlasViewer {
     return this.currentScene;
   }
 
+  /**
+   * 文字と作図の線を見せるか。消すと絵だけになり、`capture()` で写した画像にも入らない (スライドに自分で文字を入れるときなど)。
+   * Shows or hides the labels and the measurement lines, on screen and in `capture()`.
+   */
+  setAnnotations(shown: boolean): void {
+    if (shown === this.annotated) return;
+    this.annotated = shown;
+    this.dissolve.clear();
+    this.labelRenderer.domElement.style.display = shown ? "" : "none";
+    for (const o of this.overlays.values()) o.line.visible = shown;
+    this.requestRender();
+  }
+
   /** Change the label language and redraw the current scene. */
   setLocale(locale: Locale): void {
     if (locale === this.locale) return;
@@ -1063,6 +1078,8 @@ export class AtlasViewer {
         return addHumeralNeckOverlays(this, "L");
       case "carryingL":
         return addCarryingOverlays(this, "L");
+      default:
+        return addLocalKyphosisOverlays(this, ...(kind.slice(3).split("-") as [string, string]));
     }
   }
 
@@ -1439,6 +1456,7 @@ export class AtlasViewer {
     const line = new Line2(new LineGeometry(), mat);
     line.renderOrder = 9;
     line.frustumCulled = false;
+    line.visible = this.annotated;
     this.root.add(line);
     const o: Overlay = { line, points, closed: !!style.closed, last: null };
     this.overlays.set(id, o);
