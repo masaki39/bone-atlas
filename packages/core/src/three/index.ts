@@ -12,3 +12,4 @@ export {
 } from "./overlays";
 export { posedLookup, Rig } from "./rig";
 export { approachDirection } from "./implants";
+export { stageMeasures } from "./stageMeasures";

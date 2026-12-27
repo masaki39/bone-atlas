@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { type Scenario, scenarioRecord, SCENARIOS } from "bone-atlas";
+import { Atlas, type Scenario, scenarioRecord, SCENARIOS } from "bone-atlas";
+import { stageMeasures } from "bone-atlas/three";
 import { casePath, dataPath } from "@/lib/caseUrl";
 import { embedCode, ogImage } from "@/lib/cases";
 import { caseSheet, caseVideo, stageImages } from "@/lib/media";
@@ -27,6 +28,11 @@ let references: Map<string, Reference[]> | undefined;
 /** 文献と照らした記録。ビルドのときに docs/sources.md を読む (ページは静的なので、公開後には読まない) */
 const referencesOf = (id: string) => (references ??= parseReferences(readFileSync(path.join(process.cwd(), "../../docs/sources.md"), "utf8"))).get(id) ?? [];
 
+let atlas: Atlas | undefined;
+const asset = (name: string) => JSON.parse(readFileSync(path.join(process.cwd(), "../../assets", name), "utf8"));
+/** 計測値。画面と同じ点 (自動推定に手動修正を重ねたもの) から、ビルドのときに出す */
+const measured = (s: Scenario) => stageMeasures((atlas ??= new Atlas(asset("manifest.json"), "/atlas", asset("landmarks.manual.json"))), s);
+
 /** 一覧: 選ぶのに要る項目だけ。詳しくは各症例の data を引く */
 export function caseIndex() {
   const cases = SCENARIOS.map((s) => {
@@ -37,12 +43,14 @@ export function caseIndex() {
 }
 
 export function caseData(s: Scenario) {
-  const { stages, related, classifications, classifies, ...rest } = scenarioRecord(s);
+  const { stages, measures, related, classifications, classifies, ...rest } = scenarioRecord(s);
   const url = SITE + casePath(s.id);
   const link = (id: string) => ({ id, url: SITE + casePath(id), data: SITE + dataPath(id) });
+  const values = measured(s);
   return {
     ...about,
     ...rest,
+    measures: measures.map((x) => ({ ...x, values: values[x.id] })),
     url,
     image: SITE + ogImage(s.id).url,
     embed: embedCode(s.id),
