@@ -747,7 +747,7 @@ export function distalFemurFracture(side: Side, m: { extension?: number; shorten
 }
 
 /** 骨の色に紛れる骨片の色 */
-const SMALL_FRAGMENT = "#e9b949";
+export const SMALL_FRAGMENT = "#e9b949";
 
 /** 外側顆の後ろの骨片の範囲 (下腿の局所座標): 冠状面に近い面の後ろで、顆間窩より外側 (推定) */
 const HOFFA_PLANES: CutPlane[] = [{ n: [0.05, -0.23, -0.972], k: 4.6 }, { n: [1, 0, 0], k: 2 }, { n: [0, -1, 0], k: -66 }];
@@ -5208,7 +5208,7 @@ export function fragilityHFracture(m: { kyphosis?: number; down?: number; back?:
     { bone: "sacrum", frame, fragments: [
       { planes: ALAR_SPLIT, shift: [m.apart ?? 0, 0, 0] },
       { planes: ALAR_SPLIT.map(acrossMidline), shift: [-(m.apart ?? 0), 0, 0] },
-      { planes: [ABOVE_S2], ...move },
+      { planes: [ABOVE_S2], ...move, tint: SMALL_FRAGMENT },
       { planes: [] },
     ] },
     ...["L1", "L2", "L3", "L4", "L5"].map((bone): FractureSpec => ({ bone, frame, fragments: [{ planes: [], ...move }] })),

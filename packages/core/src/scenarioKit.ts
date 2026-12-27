@@ -1,7 +1,8 @@
 import { vertebraRange } from "./anatomy";
 import { replacedDiscs } from "./discfit";
+import { SMALL_FRAGMENT } from "./fracture";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
-import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec, type SectionSpec, type StructureId } from "./scene";
+import { bilateralRods, bilateralScrews, type CutSpec, type FractureSpec, type ImplantSpec, type SceneSpec, type SectionSpec, type StructureId } from "./scene";
 import type { ScenarioText } from "./scenarios.en";
 
 /*
@@ -83,6 +84,9 @@ export function cervicalFusion(from: string, to: string): ImplantSpec[] {
     ...bilateralRods(3.5),
   ];
 }
+
+/** 骨の色に紛れる骨片に色を付ける (bone の index 番目の骨片) */
+export const tintFragment = (specs: FractureSpec[], bone: string, index = 0): FractureSpec[] => specs.map((f) => (f.bone === bone ? { ...f, fragments: f.fragments.map((x, i) => (i === index ? { ...x, tint: SMALL_FRAGMENT } : x)) } : f));
 
 /** 色を付けた骨片も透かして、中を通るスクリューを見せる */
 export const seeThroughFragments = (s: SceneSpec): SceneSpec => ({ ...s, fractures: s.fractures?.map((f) => ({ ...f, fragments: f.fragments.map((x) => (x.tint ? { ...x, clear: true } : x)) })) });

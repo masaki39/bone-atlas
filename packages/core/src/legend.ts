@@ -2,6 +2,7 @@
  * 色の説明。どの症例がどの部品をどの色で描くかは `legendColors.ts` (描いた画面から集めた生成物。`pnpm legend`) にあり、ここではその名前を決める。
  * 新しい種類の部品や色を足したら、`pnpm legend` が名前のない組を挙げるので、ここに書く。
  */
+import { fragmentName } from "./fragments";
 import type { Localized } from "./i18n";
 import { LEGEND_COLORS } from "./legendColors";
 import { LINE_LEGEND } from "./lineLegend";
@@ -365,6 +366,12 @@ export const LEGEND_CASES: Record<string, Record<string, Name>> = {
   "crescent-fracture-fixation": { e9b949: ["Crescent fragment of the ilium", "腸骨の三日月形の骨片"] },
   "t-type-acetabular-fracture": { e9b949: ["Posterior fragment", "後ろ側の骨片"] },
   "t-type-acetabular-fixation": { e9b949: ["Posterior fragment", "後ろ側の骨片"] },
+  "scaphoid-fracture": { e9b949: ["Distal fragment of the scaphoid", "舟状骨の遠位の骨片"] },
+  "scaphoid-screw": { e9b949: ["Distal fragment of the scaphoid", "舟状骨の遠位の骨片"] },
+  "scaphoid-nonunion": { e9b949: ["Distal fragment of the scaphoid", "舟状骨の遠位の骨片"] },
+  "scaphoid-nonunion-grafting": { e9b949: ["Distal fragment of the scaphoid", "舟状骨の遠位の骨片"] },
+  "fragility-h-fracture": { e9b949: ["Upper sacrum separated from the pelvis", "骨盤から切り離された上位仙骨"] },
+  "double-transsacral-fixation": { e9b949: ["Upper sacrum separated from the pelvis", "骨盤から切り離された上位仙骨"] },
   "hoffa-fracture": { e9b949: ["Fracture fragment", "骨片"] },
   "hoffa-fracture-fixation": { e9b949: ["Fracture fragment", "骨片"] },
   "radial-head-fracture": { e9b949: ["Fracture fragment", "骨片"] },
@@ -444,7 +451,7 @@ export const LEGEND_CASES: Record<string, Record<string, Name>> = {
 
 /** 部品 (描いた画面から集めた名前) と色から、その名前を引く。決めていない組は undefined */
 export function legendName(id: string, part: string, color: string, classification: boolean): Localized<string> | undefined {
-  const own = part === "bone" ? (LEGEND_CASES[id]?.[color] ?? BONE[color] ?? (classification ? FRAGMENTS : undefined)) : (LEGEND_OWN[id]?.[part] ?? LEGEND_PARTS[part] ?? LEGEND_PARTS[part.split("-")[0]]); // `cyst-facet` のような名前は前の語で引く
+  const own = part === "bone" ? (fragmentName(id, color) ?? LEGEND_CASES[id]?.[color] ?? BONE[color] ?? (classification ? FRAGMENTS : undefined)) : (LEGEND_OWN[id]?.[part] ?? LEGEND_PARTS[part] ?? LEGEND_PARTS[part.split("-")[0]]); // `cyst-facet` のような名前は前の語で引く
   const name = own && !Array.isArray(own) ? ((own as Record<string, Name>)[color] ?? (own as Record<string, Name>)["*"] ?? COMMON[color]) : (own ?? COMMON[color]);
   return name && { en: (name as Name)[0], ja: (name as Name)[1] };
 }

@@ -3,6 +3,7 @@ import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, tiltPelvis, type Pose } from "./pose";
 import { FOOT_BONES, HAND_BONES } from "./fracture";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
+import { tintFragments } from "./fragments";
 import { axialFocus, resectedAt, ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioTopic, type ScenarioView, withStructures } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
@@ -1702,7 +1703,8 @@ function toScenario(d: ScenarioDef): Scenario {
   let [between, after] = [steps?.(d.before, d.after), d.after];
   if (between && d.category === "surgery") ({ steps: between, after } = withoutOldResection(d.before, between, d.after, d.view));
   const hidden = hiddenBones(d, between);
-  return { ...rest, after, ...(hidden && { hidden }), ...(between && { steps: between }), text: { en: withEstimates(en, "en"), ja: withEstimates(ja, "ja") } };
+  const colored = (s: SceneSpec) => tintFragments(d.id, s);
+  return { ...rest, before: colored(d.before), after: colored(after), ...(hidden && { hidden }), ...(between && { steps: between.map(colored) }), text: { en: withEstimates(en, "en"), ja: withEstimates(ja, "ja") } };
 }
 
 /** The built-in scenarios. */

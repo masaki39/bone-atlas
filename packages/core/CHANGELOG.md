@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Loose fragments of about 90 more fracture cases are colored (`fragments.ts`), with the names in the legend; the acetabular columns use the colors of the Letournel figure.
 - `Scenario.zoom` brings the camera closer for cases that left much room; `frameMargin(scenario)` gives the margin for `viewer.frameScenes`.
 - Small fragments that were lost against the bone (capitellum, radial head, Hoffa, crescent, talar and calcaneal processes, os acromiale, T-type) are drawn in yellow, and see-through once screws are in.
 - Axial sections and posterior views of the spine are framed closer (`axialFocus`), and `RootSpec.labelCenter` moves the name of a nerve root.
