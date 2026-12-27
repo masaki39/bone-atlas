@@ -7,12 +7,12 @@ export const easeInOut = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) 
 
 /**
  * 始めと終わりの溶け込みに使う割合。骨の姿勢だけが違うなら、溶け込ませるものがないので 0。
- * slides: 外から入ってくるインプラントがあるか。骨も軟部組織も動かず、入ってくるものもないなら、半分ずつ溶け込みに使う (中ほどで止まって見えないように)。
+ * slides: 外から入ってくるインプラントがあるか。骨も軟部組織も動かず、入ってくるものもないなら、半分ずつ溶け込みに使う (中ほどで止まって見えないように)。取り除いた骨が消えるときは、動きの間に薄れさせるので、動くものとして数える。
  */
 export function dissolveSpan(from: SceneSpec, to: SceneSpec, slides: boolean): number {
   const same = (pick: (s: SceneSpec) => unknown) => JSON.stringify(pick(from)) === JSON.stringify(pick(to));
   if (same(({ pose: _, ...x }) => x)) return 0;
-  const still = same((s) => [s.pose ?? {}, s.morphs ?? [], s.cuts ?? [], s.fractures ?? [], s.tint ?? {}, s.soft ?? {}]);
+  const still = same((s) => [s.pose ?? {}, s.morphs ?? [], s.cuts ?? [], s.fractures ?? [], s.tint ?? {}, s.soft ?? {}, s.showResected ?? true]);
   return still && !slides ? 0.5 : DISSOLVE;
 }
 

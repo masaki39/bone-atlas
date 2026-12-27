@@ -31,6 +31,11 @@ const ACH: SceneSpec = {
 const HEMIVERTEBRA_L1: SceneSpec = { morphs: [{ bone: "L1", kind: "hemivertebra", amount: 1, side: "R" }], pose: { joints: compensation(1) } };
 
 const BONE_TINT = "#f2b8a0";
+/** T10/11 の正中の、石灰化したヘルニア */
+const THORACIC_HERNIA: SceneSpec = {
+  pose: discHeight("T10", -0.25),
+  soft: { degenerated: ["T10"], hernias: [{ joint: "T10", location: "central", size: 11, calcified: true }], cordCompression: { T10: 0.7, T11: 0.65 } },
+};
 /** 化膿性脊椎炎 (L3/4): 向かい合う終板が壊れ、右の椎体の横へ膿が広がる */
 const PYOGENIC: SceneSpec = {
   pose: { joints: { L3: { discHeight: -0.8, flexion: 10 } } },
@@ -1008,10 +1013,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     section: MIDSAGITTAL,
     measures: [L.discHeight("T10"), L.canal("T10"), L.canal("T11")],
     before: {},
-    after: {
-      pose: discHeight("T10", -0.25),
-      soft: { degenerated: ["T10"], hernias: [{ joint: "T10", location: "central", size: 11, calcified: true }], cordCompression: { T10: 0.7, T11: 0.65 } },
-    },
+    after: THORACIC_HERNIA,
     beforeLabel: "正常",
     afterLabel: "ヘルニア",
     en: {
@@ -1023,6 +1025,54 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       assumptions: ["Size of the herniation, loss of disc height (25%) and remaining cord diameter (65–70%)"],
     },
     assumptions: ["ヘルニアの大きさ、椎間板高の減少 (25%)、脊髄の残存径 (65–70%)"],
+  },
+  {
+    id: "thoracic-transfacet-discectomy",
+    category: "surgery",
+    topic: "decompression",
+    region: "thoracic",
+    name_ja: "胸椎椎間板ヘルニアの後側方摘出術 (T10/11、経椎間関節)",
+    name_en: "Posterolateral thoracic discectomy T10/11 (transfacet)",
+    summary: "左の椎間関節を切除して、斜め後ろから椎間板に入る。椎間板の中に空洞を作り、ヘルニアを脊髄から離すように前へ落として取り出す。最後にスクリューとロッドで固定する。左から見た図。",
+    points: [
+      "脊髄を押しのけずに済むのが利点。椎弓切除だけで脊髄をよけて取る方法は、術後の麻痺が多く、行われなくなった",
+      "正中の石灰化した大きなヘルニアには、胸を開く前方の進入が選ばれることが多い。後側方は前方より合併症が少なく、難しい例にも使われるようになってきた",
+      "この方法で手術した 11 研究・328 人のまとめでは、痛みと脊髄の症状が良くなった。合併症は 12%、神経の悪化は 3.5%。石灰化していた椎間板は 18% だった",
+      "固定を足すかは意見が分かれる。関節を大きく取ったときは固定することがある",
+    ],
+    groups: TL,
+    focus: ["T9", "T10", "T11", "T12"],
+    view: "left",
+    zoom: 1.5,
+    measures: [L.canal("T10"), L.canal("T11")],
+    before: { ...THORACIC_HERNIA, ghost: ["T10", "T11"] },
+    after: {
+      ghost: ["T10", "T11"],
+      pose: discHeight("T10", -0.25),
+      soft: { degenerated: ["T10"] },
+      cuts: [{ bone: "T10", kind: "facetectomy", side: "L", part: "inferior" }, { bone: "T11", kind: "facetectomy", side: "L", part: "superior" }],
+      implants: fusion(["T10", "T11"]),
+      arrows: [{ joint: "T10", approach: "posterolateral", side: "L" }],
+    },
+    steps: (before, after) => [{ ...after, soft: before.soft, implants: [] }, { ...after, implants: [] }],
+    stepLabels: ["左の椎間関節を切除する", "ヘルニアを前へ落として取り出す", "スクリューとロッドで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "ヘルニアの大きさと、切除する関節の範囲", "椎間板の中に作る空洞は描いていない"],
+    en: {
+      name: "Posterolateral thoracic discectomy T10/11 (transfacet)",
+      summary: "The left facet joint is removed and the disc is entered obliquely from behind. A cavity is made in the disc, and the herniation is pushed forward into it, away from the cord, and taken out. Screws and rods then hold the segment. Seen from the left.",
+      points: [
+        "The advantage is that the cord is not pushed aside. Removing the disc past the cord through a laminectomy alone was abandoned because of postoperative deficits",
+        "An anterior route through the chest is often preferred for large, central, calcified herniations. The posterolateral route has fewer complications and is increasingly used for difficult cases as well",
+        "In a review of 11 studies and 328 people operated on this way, pain and cord symptoms improved. Complications occurred in 12% and neurological worsening in 3.5%. Of the discs, 18% were calcified",
+        "Whether to add fusion is debated. It may be added when much of the joint is removed",
+      ],
+      steps: ["Remove the left facet joint", "Push the herniation forward and remove it", "Fix with screws and rods"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The size of the herniation and the amount of the joint removed", "The cavity made in the disc is not drawn"],
+    },
   },
   {
     id: "lumbar-foraminal-stenosis",
