@@ -1817,6 +1817,9 @@ const TILLAUX: CutPlane[] = [{ n: [1, 0, 0], k: 4 }, { n: [0.35, 0, 0.94], k: 7 
 const TRIPLANE: CutPlane = { n: [1, 0, 0], k: 2 };
 const TRIPLANE_SPIKE: CutPlane[] = [{ n: [0, -0.447, -0.894], k: 153.3 }, { n: [1, 0, 0], k: -8 }];
 
+/** 三平面骨折のスクリューの入口と先 (脛骨の座標)。骨端を外側から横へ、骨幹端を前から後ろの骨片へ。骨の縁はメッシュで測り、位置は推定 */
+export const TRIPLANE_SCREWS: Record<"metaphysis" | "epiphysis", [Local, Local]> = { epiphysis: [[21, -355, 7], [-13, -355, 1]], metaphysis: [[6, -337.5, 22], [6, -337.5, -10.5]] };
+
 /** 思春期の Tillaux 骨折 (Salter-Harris III 型)。骨端の前外側が、前下脛腓靱帯に引かれ、腓骨の付着部を中心に外へ開く。angle: 開く角度 (度) */
 export function tillauxFracture(side: Side, angle = 0): FractureSpec {
   return { bone: `tibia_${side}`, fragments: [{ planes: [EPIPHYSIS, ...TILLAUX], pivot: [21, -360, 1], rotate: [0, angle, 0] }, { planes: [] }] };
