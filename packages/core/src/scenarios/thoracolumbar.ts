@@ -1555,6 +1555,8 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     measures: [],
     before: TRANSITIONAL,
     after: { fractures: [transitionalVertebra(1, { resected: true })], showResected: false },
+    steps: (_, after) => [{ ...after, showResected: true }],
+    stepLabels: ["横突起を付け根の近くで切る", "切った横突起を取り除く"],
     beforeLabel: "手術前",
     afterLabel: "切除後",
     assumptions: ["切り取る位置 (正中から約 31 mm)", "横突起の形と、仙骨翼に触れる位置", "仙骨の側は削っていない。筋肉と神経は描いていない"],
@@ -1564,7 +1566,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
         "In a review of 265 operated patients, 221 had the extra joint resected and 35 had a fusion. Symptoms remained in 13 and 6 had another operation",
         "The L5 nerve runs close by and must be protected",
         "Whether resection or fusion is better is not settled. Most reports are small",
-      ], beforeLabel: "Before surgery", afterLabel: "Resected", assumptions: ["The level of the cut (about 31 mm from the midline)", "The shape of the process and where it meets the sacral ala", "The sacral side is not trimmed. Muscles and nerves are not drawn"] },
+      ], steps: ["Cut the process near its base", "Remove the process"], beforeLabel: "Before surgery", afterLabel: "Resected", assumptions: ["The level of the cut (about 31 mm from the midline)", "The shape of the process and where it meets the sacral ala", "The sacral side is not trimmed. Muscles and nerves are not drawn"] },
   },
   {
     id: "interspinous-spacer",

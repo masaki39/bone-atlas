@@ -1910,6 +1910,8 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     measures: [],
     before: drujWorn,
     after: { soft: none, showResected: false, fractures: drujArthritis("L", { wear: 1, cut: "resection" }) },
+    steps: (_, after) => [{ ...after, showResected: true }],
+    stepLabels: ["橈骨のくぼみの上の端の高さで切る", "尺骨の頭を取り除く"],
     beforeLabel: "手術前",
     afterLabel: "切除後",
     assumptions: ["尺骨を切る高さ (尺骨頭と茎状突起を含めて約 18 mm を取る)", "残った尺骨の端の動きと、それを安定させる処置、縫い合わせる関節包は描いていない"],
@@ -1919,7 +1921,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "It has therefore been thought to suit older people with low demands, although there is little evidence for this rule",
         "In a pooled review, symptoms from an unstable stump occurred in 12.5%, against 6.8% after the Sauvé–Kapandji procedure",
         "The stump may be stabilized, for example with the extensor carpi ulnaris tendon",
-      ], beforeLabel: "Before surgery", afterLabel: "After resection", assumptions: ["The level of the cut (about 18 mm is removed, including the head and styloid)", "Movement of the ulnar stump, procedures to stabilize it and the repaired capsule are not drawn"] },
+      ], steps: ["Cut at the upper edge of the notch in the radius", "Remove the ulnar head"], beforeLabel: "Before surgery", afterLabel: "After resection", assumptions: ["The level of the cut (about 18 mm is removed, including the head and styloid)", "Movement of the ulnar stump, procedures to stabilize it and the repaired capsule are not drawn"] },
   },
   {
     id: "metacarpal-neck-fracture",

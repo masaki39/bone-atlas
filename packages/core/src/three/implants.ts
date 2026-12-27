@@ -2123,7 +2123,7 @@ export class Implants {
       case "eminenceSuture":
         return this.addEminenceRepair(ctx, spec.side, spec.kind === "eminenceSuture");
       case "meniscusSutures":
-        return this.addMeniscusSutures(ctx, spec.side);
+        return this.addMeniscusSutures(ctx, spec.side, spec.count ?? 5);
       case "supraspinatus":
         return this.addCuffMuscle(ctx, "supraspinatus", spec.side, spec.torn ? (spec.patte ? { 1: 9.6, 2: 8, 3: 6 }[spec.patte] : spec.retracted ? 6 : 8) : null, spec.swollen ? (spec.released ? 0.4 : 1) : 0, !!spec.moved);
       case "infraspinatus":
@@ -7718,7 +7718,7 @@ export class Implants {
   }
 
   /** 縦の糸: 外縁の外から半月板の上を通り、裂け目を越えて内側の部分に入る */
-  private addMeniscusSutures(ctx: SceneContext, side: Side): void {
+  private addMeniscusSutures(ctx: SceneContext, side: Side, n: number): void {
     const rim = this.meniscusRim(ctx, "medial", side);
     if (!rim.length) return;
     const g = new THREE.Group();
@@ -7729,7 +7729,6 @@ export class Implants {
       return meniscusPoint(r, MENISCUS_SPLIT, 1).add(new THREE.Vector3(0, 0.1, 0));
     });
     g.add(new THREE.Mesh(buildTube(seam, seam.map(() => 0.35), 8, 1), this.materials.tornMeniscus));
-    const n = 5;
     for (let i = 0; i < n; i++) {
       const r = rimAt(rim, 2.1 + ((rim.length - 6.2) * i) / (n - 1));
       const lift = new THREE.Vector3(0, 0.5, 0);

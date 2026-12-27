@@ -1412,9 +1412,11 @@ const DEFS: ScenarioDef[] = [
     measures: [L.anteriorHeight("L1"), L.localKyphosis("T12", "L2")],
     before: { ...OVF_L1, ghost: ["L1"] },
     after: { morphs: [{ bone: "L1", kind: "wedge", amount: 0.2 }], implants: [{ kind: "cement", bone: "L1", fill: 0.95 }], ghost: ["L1"] },
+    steps: (_, after) => [{ ...after, implants: [] }],
+    stepLabels: ["バルーンで椎体を持ち上げ、空洞を作る", "空洞を骨セメントで満たす"],
     beforeLabel: "楔状骨折",
     afterLabel: "BKP 後",
-    assumptions: ["バルーンの拡張とセメントの充填は続けて行うが、ここでは 1 つの動きにまとめて描いた"],
+    assumptions: ["針とバルーンは描いていない。ふくらませたあとの、持ち上がった椎体だけを示す"],
   },
   {
     id: "burst-fixation",

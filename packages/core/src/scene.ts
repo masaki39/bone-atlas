@@ -496,7 +496,7 @@ export type ImplantSpec =
   | { kind: "condyleScrews"; side: Side } // そのプレートの顆部のスクリュー
   | { kind: "aclTunnels"; side: Side } // 前十字靱帯の再建の骨孔 (管で示す)
   | { kind: "eminenceTunnel" | "eminenceSuture"; side: Side } // 脛骨の顆間隆起骨折: 骨端の中だけを通る 2 本の骨孔と、骨片を押さえて骨孔から前へ引き出す糸
-  | { kind: "meniscusSutures"; side: Side } // 内側半月板の断裂を縫い合わせる縦の糸
+  | { kind: "meniscusSutures"; side: Side; /** 糸の本数 (既定 5)。0 なら、戻した裂け目の線だけ */ count?: number } // 内側半月板の断裂を縫い合わせる縦の糸
   | { kind: "mpflAnchors" | "mpflGraft"; side: Side } // 内側膝蓋大腿靱帯の再建: 膝蓋骨のアンカーと、大腿骨の孔に留めた移植腱
   | { kind: "retinaculumAnchors" | "retinaculumSutures"; side: Side } // 上腓骨筋支帯の縫着: 外果のうしろの縁のアンカー 3 本と、支帯に掛けた糸
   | { kind: "ankleAnchors" | "ankleSutures"; side: Side } // 足関節の外側靱帯の修復 (Broström 法): 腓骨のアンカーと、靱帯に掛けた糸

@@ -320,6 +320,8 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     measures: [],
     before: OLECRANON_TIRED,
     after: { ...OLECRANON_TIRED, ghost: ["ulna_L"], implants: ([1, 2] as const).map((index) => ({ kind: "olecranonStressScrew", side: "L", index })) },
+    steps: (_, after) => [{ ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["1 本目を、ひびをまたいで入れる", "2 本目を入れて締める"],
     beforeLabel: "手術前",
     afterLabel: "固定後",
     assumptions: ["スクリューの位置・太さ (3.5 mm)・長さ (約 35 mm) は、このモデルの尺骨に収まるように決めた", "ひびの位置と向きは推定値"],
@@ -330,7 +332,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
         "Headless screws are buried in the bone. They can also be placed backward from the distal side to spare the triceps tendon",
         "With that method, 5 athletes returned at the same level or higher after a mean of 5.8 months (3 to 8)",
         "In a review of 40 operated patients, return to sport took a mean of 26 weeks. Refracture and infection can occur",
-      ], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: ["The position, diameter (3.5 mm) and length (about 35 mm) of the screws were chosen to fit inside this model's ulna", "The site and direction of the crack are estimates"] },
+      ], steps: ["Insert the first screw across the crack", "Insert the second screw and compress"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: ["The position, diameter (3.5 mm) and length (about 35 mm) of the screws were chosen to fit inside this model's ulna", "The site and direction of the crack are estimates"] },
   },
   {
     id: "distal-humerus-ao-classification",
