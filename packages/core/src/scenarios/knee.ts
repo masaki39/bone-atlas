@@ -3259,7 +3259,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     summary: "もとの付着部に骨孔を作り、自分の腱を通す。大腿骨側は外側の皮質にかけたボタン、脛骨側は骨孔の中のスクリューで留める。",
     points: [
       "骨孔はもとの付着部の中心に合わせる。大腿骨側は深い側から 28.5%・顆間窩の屋根から 35% が平均の位置",
-      "失敗の原因は手術の技術によるものが 6〜7 割で、骨孔の位置のずれが代表",
+      "失敗の原因は、手術の技術が 6〜7 割とする総説がある (骨孔の位置のずれが代表)。460 膝の登録研究では、技術だけは 24%、けがが 32%、組み合わせが 37%",
       "移植腱にはハムストリング腱、骨付き膝蓋腱、大腿四頭筋腱を使う。年間の断裂率は 0.7〜1.7% で、有意な差はない",
       "骨付き膝蓋腱は、膝をついたときの痛みが残りやすい",
     ],
@@ -3280,7 +3280,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       summary: "Tunnels are drilled at the original attachments and the patient's own tendon is passed through. A button on the outer cortex holds the femoral end and a screw inside the tunnel holds the tibial end.",
       points: [
         "The tunnels are centered on the original attachments. On the femur the average center is 28.5% from the deep edge and 35% down from the notch roof",
-        "Technical errors cause 60–70% of failures, typically a misplaced tunnel",
+        "One review puts technical errors, typically a misplaced tunnel, at 60–70% of failures; in a registry of 460 knees technique alone made up 24%, trauma 32% and a combination 37%",
         "Hamstring, bone–patellar tendon–bone and quadriceps tendons are used. The graft fails in 0.7–1.7% per year, with no significant difference between them",
         "Pain on kneeling is more common after a bone–patellar tendon–bone graft",
       ],

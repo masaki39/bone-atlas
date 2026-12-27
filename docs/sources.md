@@ -8,7 +8,7 @@
 
 | 項目 | 記述 | 照合の結果 | 出典 | 症例 |
 |---|---|---|---|---|
-| 椎体骨折の程度 (Genant) | 20–25 / 25–40 / 40% 以上 | 一致 | [PMC3591834](https://pmc.ncbi.nlm.nih.gov/articles/PMC3591834), [Genant 1993](https://pubmed.ncbi.nlm.nih.gov/8237484/) | `ovf-types` `ovf-wedge` |
+| 椎体骨折の程度 (Genant) | 20–25 / 25–40 / 40% 超 | 一致 | [PMC3591834](https://pmc.ncbi.nlm.nih.gov/articles/PMC3591834), [Genant 1993](https://pubmed.ncbi.nlm.nih.gov/8237484/) | `ovf-types` `ovf-wedge` |
 | PSO の矯正 | 1 椎で約 30° | 一致 (全文。平均 31.7° の報告、1 椎で 30–40° とする総説) | [PMC5420824](https://pmc.ncbi.nlm.nih.gov/articles/PMC5420824), [AJNR 2018](https://www.ajnr.org/content/ajnr/39/4/606.full.pdf) | `pso` |
 | Ponte 骨切りの矯正 | 1 椎間でおよそ 10° まで | **修正** (5–10° → 報告は 8–11°。Ponte だけの値は見つからず、後方要素の骨切り全体の値で、全文では 1 椎間 9.3–10.7°) | 同上 | `ponte-scheuermann` |
 | Scheuermann 病の手術 | 70–75° を超えると考える | **修正** (75° 前後 → 70° とする報告が多く、幅は 50–80°。1 本目の全文で確認) | [PMC10914238](https://pmc.ncbi.nlm.nih.gov/articles/PMC10914238), [ESJ 2005](https://pubmed.ncbi.nlm.nih.gov/15830215/) | `scheuermann` `ponte-scheuermann` |
@@ -185,7 +185,7 @@
 | 膝蓋骨骨折 | 全骨折の 1%。関節面の段差 >2 mm、骨片の離れ >3 mm、伸展機構の断裂が手術の対象。すき間を触れ、脚を伸ばして上げられない。引き寄せ締結法は金属の刺激が多く、直接の圧迫はできないとする実験がある | 一致 (全文) | [PMC8794555](https://pmc.ncbi.nlm.nih.gov/articles/PMC8794555/)・[PMC10934211](https://pmc.ncbi.nlm.nih.gov/articles/PMC10934211/) | `patella-fracture` `patella-tension-band` |
 | 前十字靱帯の付着部 | 大腿骨は深い側から 28.5%・顆間窩の屋根から 35.2% (系統的レビューの値の引用)。脛骨は内側縁から 49%、前縁から約 40% | 一致 (全文の引用。脛骨の前後の 40% は検索の抜粋で、36〜43% の幅がある)。図では内側縁から 48% とした | [PMC5990235](https://pmc.ncbi.nlm.nih.gov/articles/PMC5990235), [PMC12715120](https://pmc.ncbi.nlm.nih.gov/articles/PMC12715120), [PMC5444578](https://pmc.ncbi.nlm.nih.gov/articles/PMC5444578), [PMC11554994](https://pmc.ncbi.nlm.nih.gov/articles/PMC11554994) | `acl-reconstruction` |
 | 前十字靱帯断裂 | 骨挫傷 94.8% (外側の脛骨高原に多い)、半月板断裂 70%。88% は接触なしに起こる。待つほど内側半月板の断裂が増える | 一致 (全文)。割合はアメリカンフットボールのプロ選手のもの。脛骨の前方移動 7 mm は推定 | [PMC10273788](https://pmc.ncbi.nlm.nih.gov/articles/PMC10273788), [PMC12232572](https://pmc.ncbi.nlm.nih.gov/articles/PMC12232572), [PMC12956203](https://pmc.ncbi.nlm.nih.gov/articles/PMC12956203) | `acl-tear` |
-| 前十字靱帯再建術 | 失敗の 60〜70% は骨孔の位置などの手技による。年間の断裂率は膝蓋腱 1.16%・ハムストリング 1.70%・四頭筋腱 0.72% (差なし)。膝蓋腱は膝立ちの痛みが多い | 一致 (全文。ハムストリング腱のほうが断裂が多いとする登録研究もある (検索の抜粋))。骨孔の向きは骨の余裕から計算 | [PMC12938237](https://pmc.ncbi.nlm.nih.gov/articles/PMC12938237), [PMC9522752](https://pmc.ncbi.nlm.nih.gov/articles/PMC9522752), [PMC5476329](https://pmc.ncbi.nlm.nih.gov/articles/PMC5476329) | `acl-reconstruction` |
+| 前十字靱帯再建術 | 失敗の 60〜70% は骨孔の位置などの手技によるとする総説がある (登録研究では技術だけは 24%。下の「再再建 失敗の原因」)。年間の断裂率は膝蓋腱 1.16%・ハムストリング 1.70%・四頭筋腱 0.72% (差なし)。膝蓋腱は膝立ちの痛みが多い | 一致 (全文。ハムストリング腱のほうが断裂が多いとする登録研究もある (検索の抜粋))。骨孔の向きは骨の余裕から計算 | [PMC12938237](https://pmc.ncbi.nlm.nih.gov/articles/PMC12938237), [PMC9522752](https://pmc.ncbi.nlm.nih.gov/articles/PMC9522752), [PMC5476329](https://pmc.ncbi.nlm.nih.gov/articles/PMC5476329) | `acl-reconstruction` |
 | 肘頭骨折 | 成人の上肢の骨折の 10%。ずれのないものは保存。ずれのある単純な骨折 (Mayo 2A) は引き寄せ締結法、粉砕・斜骨折はプレート。成績は同程度だが、抜去は引き寄せ締結法が約 2 倍 | 一致 (全文) | [PMC8995360](https://pmc.ncbi.nlm.nih.gov/articles/PMC8995360/) | `olecranon-fracture` `olecranon-tension-band` |
 | 恥骨結合のプレート固定 | 127 例中 95 例 (75%) で緩み・折損、再手術は 1 例 | 一致 (全文の論文の引用)。循環の破綻への対応を先にすることは一般的な知識で、未照合 | [PMC10030392](https://pmc.ncbi.nlm.nih.gov/articles/PMC10030392) | `iliosacral-screw-fixation` |
 | 硬膜外血腫の除去 | 12 時間を超える麻痺と術前の重い麻痺が成績不良と関係 (105 人の多施設研究)。2024 年の後ろ向き研究では時間との関連なし、術式は片側椎弓切除 73%・椎弓切除 19%・開窓 8% | 多施設研究は一致 (全文、[PMC9484729](https://pmc.ncbi.nlm.nih.gov/articles/PMC9484729)。抗凝固薬は有意でない)。前に引いていた 181 研究のレビューは本文を読めないため外した。2024 年の研究 (26 例) は一致 (全文)。椎間関節の損傷が術後の後弯と関係することは一致 ([PMC5327484](https://pmc.ncbi.nlm.nih.gov/articles/PMC5327484) の全文。頸椎の椎弓形成術 194 人)。頸胸椎移行部に限った報告は見つからず、未照合 | [PMC11211104](https://pmc.ncbi.nlm.nih.gov/articles/PMC11211104) | `epidural-hematoma-evacuation` |
@@ -402,7 +402,7 @@
 | 大腿骨頭骨折を手術しない目安 | 整復後のずれ 1 mm 以内・適合良好・遊離片なし | 一致 (全文) | [PMC12974760](https://pmc.ncbi.nlm.nih.gov/articles/PMC12974760) | `femoral-head-fracture` `femoral-head-fixation` |
 | 骨頭の骨片を取り除く目安 | 2 cm 未満・粉砕・荷重しない所 | 一致 (全文) | [PMC10234391](https://pmc.ncbi.nlm.nih.gov/articles/PMC10234391)、[PMC13220001](https://pmc.ncbi.nlm.nih.gov/articles/PMC13220001) | `femoral-head-fixation` |
 | 大腿骨頭骨折の手術の合併症 | 異所性骨化 40%、骨頭壊死 9% | 一致 (全文。1 つの施設の報告) | [PMC13220001](https://pmc.ncbi.nlm.nih.gov/articles/PMC13220001) | `femoral-head-fixation` |
-| 外傷性股関節脱臼の向き | 後方が約 95% | 一致 (全文。小児の総説) | [PMC9856617](https://pmc.ncbi.nlm.nih.gov/articles/PMC9856617) | `hip-dislocation-reduction` |
+| 外傷性股関節脱臼の向き | 後方が約 90〜95% | 一致 (全文。95% は小児の総説。前方が約 10% とする報告に合わせて幅で書いた) | [PMC9856617](https://pmc.ncbi.nlm.nih.gov/articles/PMC9856617) | `hip-dislocation-reduction` |
 | 股関節脱臼の整復までの時間と骨頭壊死 | 6 時間以内 4.8%、それ以降 50% 超 | 一致 (全文。元は Hougaard と Thomsen。それ以降の値は、引用する文献により 52.9% と 58.8%) | [PMC6573479](https://pmc.ncbi.nlm.nih.gov/articles/PMC6573479)、[PMC11632479](https://pmc.ncbi.nlm.nih.gov/articles/PMC11632479) | `hip-dislocation-reduction` |
 | 股関節脱臼の徒手整復の回数 | 2 回まで | 一致 (全文) | [PMC6573479](https://pmc.ncbi.nlm.nih.gov/articles/PMC6573479) | `hip-dislocation-reduction` `femoral-head-fracture` |
 | Allis 法 | 膝を曲げて牽引し、股関節を 90° まで曲げる。戻ったら牽引したまま伸ばす | 一致 (全文) | [PMC5965207](https://pmc.ncbi.nlm.nih.gov/articles/PMC5965207) | `hip-dislocation-reduction` |
@@ -943,7 +943,7 @@
 | 尾骨切除術の成績 | 16 人のうち優 12・良 2 (87.5%) | 一致 (全文) | [PMC5898092](https://pmc.ncbi.nlm.nih.gov/articles/PMC5898092) | `coccygectomy` |
 | 尾骨切除術の感染 | 従来の正中切開で 14〜30%。閉じ方の工夫で 0% の報告もある | 一致 (全文) | [PMC6882096](https://pmc.ncbi.nlm.nih.gov/articles/PMC6882096)、[PMC10556909](https://pmc.ncbi.nlm.nih.gov/articles/PMC10556909) | `coccygectomy` |
 | 立位と座位の側面 X 線 | 不安定さを評価する | 一致 (全文) | [PMC13839605](https://pmc.ncbi.nlm.nih.gov/articles/PMC13839605) | `coccyx-fracture` `coccygectomy` |
-| 骨盤の裂離骨折での下前腸骨棘の割合 | 49%。蹴る動作が最も多い原因 | 一致 (全文) | [PMC6502104](https://pmc.ncbi.nlm.nih.gov/articles/PMC6502104) | `aiis-avulsion-fracture` `aiis-avulsion-fixation` |
+| 骨盤の裂離骨折での下前腸骨棘の割合 | 46%。蹴る動作が最も多い原因 | 一致 (全文。同じ論文が引く過去の文献の集計では 49%) | [PMC6502104](https://pmc.ncbi.nlm.nih.gov/articles/PMC6502104) | `aiis-avulsion-fracture` `aiis-avulsion-fixation` |
 | 下前腸骨棘の裂離骨折の手術と保存治療の比較 | 競技復帰 95% と 90%、異所性骨化 9% と 1.8% (骨盤の裂離骨折全体) | 一致 (全文) | [PMC6502104](https://pmc.ncbi.nlm.nih.gov/articles/PMC6502104) | `aiis-avulsion-fixation` |
 | 下前腸骨棘の裂離骨折の保存治療と手術の基準 | 松葉杖 3〜6 週以上。1.5〜2 cm を超えるずれ | 一致 (全文) | [PMC10963683](https://pmc.ncbi.nlm.nih.gov/articles/PMC10963683) | `aiis-avulsion-fracture` `aiis-avulsion-fixation` |
 | 下前腸骨棘の固定のスクリュー | 4.5 mm。股関節の屈曲で大腿直筋をゆるめる | 一致 (全文) | [PMC11890690](https://pmc.ncbi.nlm.nih.gov/articles/PMC11890690) | `aiis-avulsion-fixation` `aiis-avulsion-fracture` |

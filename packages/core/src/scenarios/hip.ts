@@ -3378,7 +3378,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     name_en: "Closed reduction of a traumatic posterior hip dislocation (left, Allis maneuver)",
     summary: "骨頭が寛骨臼のうしろの上に外れている。膝を曲げたまま股関節を 90° まで曲げ、大腿骨を前へ引き上げて、骨頭を寛骨臼に戻す。左の外側から見た図。",
     points: [
-      "外傷性の脱臼の大半 (約 95%) は後方。脚は屈曲・内転・内旋し、短く見える",
+      "外傷性の脱臼の大半 (約 90〜95%) は後方。脚は屈曲・内転・内旋し、短く見える",
       "整復は 6 時間以内を目指す。骨頭壊死は 6 時間以内で 4.8%、それを超えると 50% を超えたという報告がある",
       "うしろへ出た骨頭で坐骨神経 (とくに腓骨神経の成分) が引き伸ばされる。足首が反らせるかを、整復の前とあとに確かめる",
       "徒手整復は 2 回まで。くり返すと骨頭を傷つける。戻らないときは手術で整復する",
@@ -3400,7 +3400,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       name: "Closed reduction of a traumatic posterior hip dislocation (left, Allis maneuver)",
       summary: "The head lies behind and above the acetabulum. With the knee bent, the hip is flexed to 90° and the femur is pulled forward to bring the head back into the socket. Seen from the left side.",
       points: [
-        "Most traumatic dislocations (about 95%) are posterior. The limb is flexed, adducted, internally rotated and looks short",
+        "Most traumatic dislocations (about 90–95%) are posterior. The limb is flexed, adducted, internally rotated and looks short",
         "Aim to reduce within 6 hours. Osteonecrosis was reported in 4.8% of hips reduced within 6 hours and in more than 50% after that",
         "The displaced head stretches the sciatic nerve, especially its peroneal division. Check ankle dorsiflexion before and after the reduction",
         "Closed reduction is tried no more than twice, because repeated attempts damage the head. If it fails, the hip is reduced by open surgery",
@@ -3738,7 +3738,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     points: [
       "成長期は骨端の成長軟骨が弱く、筋が強く縮む力や引き伸ばされる力ではがれる",
       "ボールを蹴る、全力疾走、ジャンプで起こる。股関節が伸び、膝が曲がった姿勢で力がかかり、足のつけ根が急に痛む",
-      "骨盤の裂離骨折をまとめた報告では、下前腸骨棘がいちばん多く、約半分 (49%)",
+      "骨盤の裂離骨折をまとめた報告では、下前腸骨棘がいちばん多く、約半分 (46%)",
       "骨盤の正面 X 線で分かるが、ただの肉ばなれとまちがえやすい",
       "多くは手術をしないで治す。松葉杖で 3〜6 週ほど負担を減らし、そのあとリハビリをする",
       "下へずれたまま骨がつくと、股関節を曲げたときに大腿骨の頸部とぶつかって痛むことがある (下前腸骨棘下インピンジメント)",
@@ -3756,7 +3756,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     en: { name: "Anterior inferior iliac spine avulsion fracture (left, adolescent)", summary: "During growth, the muscle at the front of the thigh (rectus femoris, red) can pull off the apophysis of the anterior inferior iliac spine it attaches to. The muscle drags the fragment downward. The left hip is seen from its outer side.", points: [
         "During growth, the growth plate of the apophysis is weak and gives way when the muscle contracts hard or is stretched",
         "It happens when kicking a ball, sprinting or jumping, with the hip extended and the knee bent. The groin suddenly hurts",
-        "In a review of pelvic avulsion fractures, this site was the most common, at about half (49%)",
+        "In a review of pelvic avulsion fractures, this site was the most common, at about half (46%)",
         "It shows on a frontal X-ray of the pelvis but is easily mistaken for a simple muscle strain",
         "Most are treated without surgery: crutches for about 3–6 weeks, followed by rehabilitation",
         "If the fragment heals too low, it can strike the femoral neck when the hip is flexed and cause pain (subspine impingement)",

@@ -194,7 +194,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ovf-types": t(
     "Vertebral fracture shapes (wedge, biconcave, crush)",
     "T12 wedge, L1 biconcave (both endplates depressed), L2 crush.",
-    ["Wedge: only the front collapses. Biconcave: the middle. Crush: the whole body", "Severity is graded by the height lost (Genant): 20–25% mild, 25–40% moderate, 40% or more severe", "A biconcave vertebra keeps its front and back walls, so the middle height is measured", "In a crush fracture the back wall is lower too; check that no fragment enters the canal"],
+    ["Wedge: only the front collapses. Biconcave: the middle. Crush: the whole body", "Severity is graded by the height lost (Genant): 20–25% mild, 25–40% moderate, over 40% severe", "A biconcave vertebra keeps its front and back walls, so the middle height is measured", "In a crush fracture the back wall is lower too; check that no fragment enters the canal"],
     "Normal",
     "Fractures",
   ),
