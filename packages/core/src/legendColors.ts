@@ -170,6 +170,7 @@ export const LEGEND_COLORS: Record<string, string> = {
   "femoral-neck-stress-tension": "bone:c8321f",
   "femoral-neck-stress-fixation": "bone:c8321f",
   "hip-hemiarthroplasty": "bone:ff4d4f",
+  "neck-fracture-hip-arthroplasty": "bone:ff4d4f acetabularCup:e9e4d3",
   "seinsheimer-classification": "bone:e9b949 bone:5b9bd5 bone:7fb069 bone:d98e73",
   "subtrochanteric-fracture": "hipMuscles:a8483f hipMuscles:eadfc4",
   "ao-32-classification": "bone:e9b949 bone:d98e73 bone:5fa8d3",
