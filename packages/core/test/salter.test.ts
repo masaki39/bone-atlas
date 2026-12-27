@@ -19,8 +19,8 @@ describe("Salter 骨盤骨切り", () => {
   it.each(SIDES)("寛骨臼・坐骨・恥骨が一緒に動き、腸骨の上は残る (%s)", (s) => {
     const spec = salterOsteotomy(s, { dysplasia: 20, angle: 20 })[0];
     const part = (id: string) => fragmentAt(spec, fractureAxes(atlas, spec)!, atlas.landmark(`${id}_${s}`).position);
-    for (const id of ["acetabular_edge", "ischial_tuberosity", "ischial_spine", "pubic_tubercle", "symphysis_sup"]) expect(part(id), id).toBe(0);
-    for (const id of ["ASIS", "PSIS", "iliac_crest_top", "AIIS"]) expect(part(id), id).toBe(1);
+    for (const id of ["acetabular_edge", "ischial_tuberosity", "ischial_spine", "pubic_tubercle", "symphysis_sup", "AIIS"]) expect(part(id), id).toBe(0); // 下前腸骨棘のすぐ上を切るので、棘は寛骨臼の側に付く
+    for (const id of ["ASIS", "PSIS", "iliac_crest_top"]) expect(part(id), id).toBe(1);
   });
 
   it.each(SIDES)("恥骨結合はほとんど動かず、骨頭は寛骨臼と一緒に動いて、外側の被覆が増える (%s)", (s) => {

@@ -12192,9 +12192,9 @@
       "name_en": "Anterior inferior iliac spine",
       "name_ja": "下前腸骨棘",
       "position": [
-        -126.0,
-        66.46,
-        46.27
+        -103.73,
+        42.33,
+        34.8
       ],
       "method": "auto"
     },
@@ -43391,9 +43391,9 @@
       "name_en": "Anterior inferior iliac spine",
       "name_ja": "下前腸骨棘",
       "position": [
-        124.2,
-        65.45,
-        45.49
+        105.51,
+        41.77,
+        35.0
       ],
       "method": "auto"
     },
@@ -70786,7 +70786,7 @@
       "position": [
         84.57,
         59.95,
-        -3.37
+        -3.36
       ],
       "method": "auto"
     },
@@ -70811,9 +70811,9 @@
       "name_en": "S2-alar-iliac screw tip, R",
       "name_ja": "S2AIスクリュー先端(右)",
       "position": [
-        -82.95,
+        -82.96,
         60.31,
-        -4.49
+        -4.5
       ],
       "method": "auto"
     },
@@ -70856,7 +70856,7 @@
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.41
+        "clearance": 4.37
       }
     },
     {
@@ -70865,7 +70865,7 @@
       "name_en": "Iliac screw tip, R",
       "name_ja": "腸骨スクリュー先端(右)",
       "position": [
-        -101.62,
+        -101.63,
         64.6,
         3.18
       ],

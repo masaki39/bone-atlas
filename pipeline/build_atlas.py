@@ -211,7 +211,8 @@ def hip_bone_landmarks(lm: Landmarks, mesh: trimesh.Trimesh, side: str, hjc: np.
     crest = v[np.argmax(v[:, 1])]
     lm.add(f"iliac_crest_top_{side}", b, "Highest point of iliac crest", "腸骨稜最高点", crest)
 
-    band = v[(v[:, 1] > hjc[1] + 22) & (v[:, 1] < asis[1] - 18)]
+    # 寛骨臼の上の縁のすぐ上の出っ張り。上前腸骨棘の下の斜面のほうが前にあるので、それより下だけで探す
+    band = v[(v[:, 1] > hjc[1] + 30) & (v[:, 1] < hjc[1] + 50)]
     aiis = band[np.argmax(band[:, 2])]
     lm.add(f"AIIS_{side}", b, "Anterior inferior iliac spine", "下前腸骨棘", aiis)
 
