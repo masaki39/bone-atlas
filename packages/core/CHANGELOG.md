@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `Scenario.zoom` brings the camera closer for cases that left much room; `frameMargin(scenario)` gives the margin for `viewer.frameScenes`.
 - Small fragments that were lost against the bone (capitellum, radial head, Hoffa, crescent, talar and calcaneal processes, os acromiale, T-type) are drawn in yellow, and see-through once screws are in.
 - Axial sections and posterior views of the spine are framed closer (`axialFocus`), and `RootSpec.labelCenter` moves the name of a nerve root.
 - In a spine operation, bone removed in an earlier step is no longer drawn in red over the later steps.
