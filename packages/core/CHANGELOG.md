@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- English texts use US spelling throughout; the search accepts British spellings of the same words. Facet cyst and septic facet slices are cut 3 mm lower so the lamina window shows; the medial calcaneal osteotomy is seen from behind while the heel slides.
 - When `heading` changes between two scenes, the camera now turns with it (after `setView`), in `applyScene`, `animateScene` and `seekScene`.
 - `viewer.exportGlb(name)`: what is on screen as a GLB file, for PowerPoint 3D models and other 3D software.
 - The glb models carry a plain material, their ID as the name, and the BodyParts3D credit, so other viewers no longer show them black.
@@ -113,7 +114,7 @@
 - `fibrous-dysplasia-femur`, `shepherds-crook-correction`. `shepherdFemur(side, stage)`, fragment material `fibrous`, `FractureSpec.bend.fine`.
 - `congenital-vertical-talus`, `vertical-talus-dobbs`. `verticalTalus(side, {severity, equinus})`.
 - `protrusio-acetabuli`, `protrusio-hip-arthroplasty`. `FractureSpec.protrude` and `protrusioAcetabuli(side)`; implant `protrusioGraft` and overlay `ilioischialL`.
-- `transtibial-amputation`, `transfemoral-amputation`. `transtibialAmputation(side, bevelled)`, `transfemoralAmputation(side)`; joint ligament kinds `posteriorFlap` and `adductorMagnus` (`moved`).
+- `transtibial-amputation`, `transfemoral-amputation`. `transtibialAmputation(side, beveled)`, `transfemoralAmputation(side)`; joint ligament kinds `posteriorFlap` and `adductorMagnus` (`moved`).
 - `pectoralis-major-rupture`, `pectoralis-major-repair`. `pectoralisPoint(head, s, t)`; joint ligament kind `pectoralisMajor` (`torn` / `moved`) and the implant `pectoralisButtons`.
 - `mcp-dorsal-dislocation`, `mcp-dislocation-open-reduction`. `mcpDislocation(side, {extension, proximal, dorsal})`; joint ligament kind `mcpVolarPlate` (`moved` / `released`).
 - `radioulnar-synostosis`, `synostosis-derotation-osteotomy`. `radioulnarSynostosis(side, pronation, derotated)`; implants `radioulnarBridge`, `synostosisWires`.
@@ -285,7 +286,7 @@
 - `shoulder-osteoarthritis` and `anatomic-shoulder-arthroplasty`: joint space loss with an inferior humeral spur, then a stemmed head and a pegged polyethylene glenoid (`shoulderOsteoarthritis`, `anatomicHead`, `glenoidLiner`).
 - `bennett-fracture` and `bennett-pinning`: the volar-ulnar fragment stays with the trapezium while the thumb metacarpal subluxes, then two wires (`bennettFracture`, `bennettWire`).
 - `atypical-femoral-fracture` and `atypical-femoral-nailing`: thickening of the lateral cortex, the transverse crack, the complete break with a medial spike, and a long cephalomedullary nail (`atypicalFemoralFracture`, `bump.swell`).
-- `femoral-head-fracture`, `femoral-head-fixation` and `hip-dislocation-reduction`: a Pipkin II fracture whose fragment stays in the socket, its headless screws (`femoralHeadScrew`) and the Allis manoeuvre (`traumaticHipDislocation`).
+- `femoral-head-fracture`, `femoral-head-fixation` and `hip-dislocation-reduction`: a Pipkin II fracture whose fragment stays in the socket, its headless screws (`femoralHeadScrew`) and the Allis maneuver (`traumaticHipDislocation`).
 - `clubfoot` and `clubfoot-ponseti`: the four deformities added one at a time, and their correction with a percutaneous Achilles tenotomy (`clubfoot`, `achilles` with `released`). The Achilles tendon now follows a moved heel.
 - `pediatric-femoral-shaft-fracture` and `pediatric-femoral-elastic-nailing`: a transverse shaft fracture and two bowed elastic nails (`pediatricFemoralShaftFracture`, `elasticNail`).
 - `knee-osteochondritis-dissecans` and `knee-osteochondritis-fixation`: a loosening piece of the medial femoral condyle and its fixation with two headless screws (`kneeOsteochondritis`, `kneeOcdScrew`).
@@ -339,7 +340,7 @@
 - `fusion(..., { pelvis })` takes `"iliac"` or `"S2AI"`; the long fusions use iliac screws.
 - `tubular` cut: MED removes only the bone in line with the tube. `laminectomy` with `part: "inferior"` leaves the cranial lamina (PLIF). `facetectomy` with `part: "superior"` removes only the tip of the superior articular process, and spares the transverse process and the screw entry (TLIF).
 - `animateScene` / `seekScene`: ossification, herniations, tumours, abscesses, thickened ligamentum flavum and DISH now grow gradually instead of appearing at the end; the space for the cord, root compression, disc and bone colours and see-through bones change gradually too.
-- Cages, disc replacement plates, cervical plates and interspinous spacers have rounded corners and bevelled edges; cervical cages and disc replacements no longer overhang the vertebral bodies.
+- Cages, disc replacement plates, cervical plates and interspinous spacers have rounded corners and beveled edges; cervical cages and disc replacements no longer overhang the vertebral bodies.
 - New scenarios `spinal-epidural-hematoma` and `spinal-epidural-abscess`, drawn with the new `soft.epidural` (a posterior epidural collection over several levels that pushes the cord forward).
 - New scenario `pars-repair` (Buck screws), with the `parsScrew` implant and the `graft` option of `parsDefect`.
 - Burst fractures, infections and biconcave fractures refine the bone surface first, so the drawn fragment protrudes as far as the measured one (it used to show about half).

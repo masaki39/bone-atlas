@@ -619,7 +619,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["手首と指の付け根の角度 (起こした形で手首 20° 背屈、下垂手で手首 60°・指の付け根 30° 屈曲)", "筋・腱・神経の通り道と太さ", "親指の動きと、尺側の手首の伸筋・腕橈骨筋などは描いていない"],
     en: {
       name: "Radial nerve palsy with wrist drop (left)",
-      summary: "All the muscles that raise the wrist and fingers (red) are driven by the radial nerve (yellow, orange when paralysed). When it is injured in the upper arm, neither the wrist nor the knuckles can be raised and the hand hangs down.",
+      summary: "All the muscles that raise the wrist and fingers (red) are driven by the radial nerve (yellow, orange when paralyzed). When it is injured in the upper arm, neither the wrist nor the knuckles can be raised and the hand hangs down.",
       points: [
         "Causes include fractures of the humeral shaft, sleeping with pressure on the arm, injections and surgery",
         "With the wrist hanging, the finger flexors cannot pull effectively and grip is weak. A splint that holds the wrist up makes up for this",
@@ -1880,7 +1880,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION, "尺骨を切る高さと、抜く長さ (10 mm)", "スクリューの位置・長さ・太さ (3.5 mm)。1 本のスクリューと鋼線、頭のないスクリューを使う方法もある", "残った尺骨の端の動き、間にはさむ筋、移植骨は描いていない"],
     en: { name: "Sauvé–Kapandji procedure (left)", summary: "The worn distal radioulnar joint is fused, and a segment of the ulna just above it is removed to create a deliberate gap (pseudarthrosis). The forearm then rotates through this gap. The left wrist is seen from the back of the hand. At the end the radius is translucent to show the screws.", points: [
         "Stops motion in the painful joint while keeping rotation of the forearm",
-        "Unlike the Darrach procedure it keeps the ulnar head, which goes on supporting the carpus. It has been favoured in rheumatoid wrists at risk of ulnar shift of the carpus and in people with high demands",
+        "Unlike the Darrach procedure it keeps the ulnar head, which goes on supporting the carpus. It has been favored in rheumatoid wrists at risk of ulnar shift of the carpus and in people with high demands",
         "Current practice keeps 1–1.5 cm of the ulnar head and leaves a gap of 8–10 mm. Removing too much makes the ulnar stump unstable",
         "If the gap is too small, bone may bridge it again and block rotation. Muscle (pronator quadratus) can be placed in the gap to prevent this",
         "In 16 wrists followed for a mean of 13 years, every fusion healed, but 6 of the 15 patients had further surgery for an unstable ulnar stump",
@@ -2498,7 +2498,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["型を並べて見せるための図で、この順に進むという意味ではない", "皮膚の厚みと、つながりの先の位置。骨のつながりの形と太さ", "大人の骨の形で描いている"],
     en: {
       name: "Syndactyly (middle and ring fingers, left)",
-      summary: "Neighbouring fingers are joined from birth. It is described by how far they are joined (incomplete or complete) and whether only skin or bone too is shared (simple or complex). The left hand is seen from the back, with the skin translucent.",
+      summary: "Neighboring fingers are joined from birth. It is described by how far they are joined (incomplete or complete) and whether only skin or bone too is shared (simple or complex). The left hand is seen from the back, with the skin translucent.",
       points: [
         "It occurs in about 1 in 2,000 to 3,000 births, more often in boys",
         "The space between the middle and ring fingers is involved in 57%, and between the ring and little fingers in 27%",
@@ -4569,7 +4569,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       points: [
         "Phalanges are the most commonly fractured bones of the hand and make up about 18% of upper-limb fractures. The proximal phalanx is broken most often",
         "The interosseous muscles flex the proximal fragment while the extensor tendon attached to the middle phalanx (central slip) extends the distal one, so the apex points to the palm. The pull of the flexor and extensor tendons also shortens the bone",
-        "If the finger overlaps its neighbour when bent, the fracture is rotated. This is hard to see in a straight finger, so the fingers are always compared bent",
+        "If the finger overlaps its neighbor when bent, the fracture is rotated. This is hard to see in a straight finger, so the fingers are always compared bent",
         "A stable undisplaced fracture is supported with a splint and moved early. Even a displaced one can be treated without surgery if the reduction holds",
         "For non-operative treatment, a cast or brace that holds the knuckle joint bent 70–90° is recommended",
       ],
@@ -5581,7 +5581,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       ],
       beforeLabel: "Normal",
       afterLabel: "Contracture",
-      assumptions: ["The angles of the contracture (45° at the MP joint, 50° at the PIP joint)", "Thickness, length and attachments of the cord and nodule. It is simplified to one straight cord (spiral cords and cords to the neighbouring fingers are not drawn)", "Skin, flexor tendons and nerves are not drawn"],
+      assumptions: ["The angles of the contracture (45° at the MP joint, 50° at the PIP joint)", "Thickness, length and attachments of the cord and nodule. It is simplified to one straight cord (spiral cords and cords to the neighboring fingers are not drawn)", "Skin, flexor tendons and nerves are not drawn"],
     },
   },
   {
@@ -5939,7 +5939,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "The pooled nonunion rate is 6.3%, with a range of 4–31%",
         "About 75% of the wrist motion of the other side is kept. Grip strength may fall",
         "In a report with staples, a removable splint was used from 2 weeks, wrist motion started at 6 weeks and strengthening at 8 weeks",
-        "The bones may impinge on the radial styloid, and neighbouring joints may become arthritic. It is unsuitable when the wrist or CMC joint also has symptomatic arthritis",
+        "The bones may impinge on the radial styloid, and neighboring joints may become arthritic. It is unsuitable when the wrist or CMC joint also has symptomatic arthritis",
       ], steps: ["Remove the joint surfaces of the three bones", "Pack bone graft into the gap", "Join the scaphoid to the trapezium and trapezoid with two staples"], beforeLabel: "Before surgery", afterLabel: "Fused", assumptions: [STEP_ASSUMPTION_EN, "The thickness of bone removed (about 1.5 mm)", "The position and size of the staples and the amount of graft", "Once healed the joint lines disappear, which is not drawn"] },
   },
   {

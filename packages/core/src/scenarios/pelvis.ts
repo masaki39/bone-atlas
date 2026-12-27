@@ -294,7 +294,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
     view: "posterior",
     measures: [],
     before: unstable,
-    steps: (_, after) => [0, 1, 4].map((n) => ({ ...after, ghost: [], implants: after.implants!.slice(0, n) })),
+    steps: (_, after) => [0, 1, 4].map((n) => ({ ...after, ghost: n === 1 ? ["sacrum"] : [], implants: after.implants!.slice(0, n) })), // 恥骨結合は仙骨と尾骨の奥にある
     after: {
       soft: none, ghost: ["hip_L", "sacrum"], fractures: pelvicRingInjury("L"),
       implants: [{ kind: "symphysealPlate" }, { kind: "screw", bone: "L5", side: "L" }, { kind: "screw", bone: "sacrum", side: "L", technique: "S2AI" }, { kind: "rod", side: "L" }, { kind: "iliosacralScrew", side: "L" }],
@@ -442,7 +442,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
         "Reported in 10 to 15% of pelvic fractures. The pubic rami on the same side also break",
         "The strong posterior ligaments survive and the fragment with the posterior superior iliac spine does not move. The pelvis is unstable in rotation but resists vertical shift",
         "The Day classification grades how much of the sacroiliac joint is dislocated: type I up to a third (large fragment), type II one to two thirds, type III most of it (small fragment)",
-        "Patients are typically haemodynamically stable, and major retroperitoneal bleeding is said to be rare",
+        "Patients are typically hemodynamically stable, and major retroperitoneal bleeding is said to be rare",
         "Axial CT shows whether the fracture enters the sacroiliac joint",
       ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture lines", "The movement of the front fragment (9° inward rotation, 3 mm medial and 3 mm upward shift)", "The position of the ramus fractures"] },
   },
