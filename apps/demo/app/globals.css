@@ -33,7 +33,7 @@ main { flex: 1; min-height: 0; display: flex; }
 .canvas-status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
 .canvas-status > * { grid-area: 1 / 1; }
 .canvas-status img { width: 100%; height: 100%; object-fit: cover; opacity: 0.45; min-height: 0; min-width: 0; }
-.canvas-status img + span { padding: 4px 12px; border-radius: 6px; background: #000a; color: var(--text, #fff); }
+.canvas-status span { padding: 4px 12px; border-radius: 6px; background: #000a; color: var(--text, #fff); }
 .canvas-status.failed { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 48px 12px 12px; }
 .canvas-status.failed img { flex: 0 1 auto; height: auto; min-height: 0; max-height: 100%; object-fit: contain; opacity: 1; }
 .canvas-status.failed p { margin: 0; text-align: center; color: var(--text); }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { caseLegend, CATEGORY_NAME, TOPIC_NAME, classificationLinks, displayScenario, formatMeasure, measureLabel, measureName, REGION_NAME, relatedScenarios, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
@@ -61,7 +61,10 @@ export function Cases() {
   const url = useMemo(() => readCaseUrl(pathname, params), [pathname, params]);
   const { locale, t } = useLocale();
   const comments = useComments();
-  const [viewer, setViewer] = useState<AtlasViewer | null>(null);
+  const [canvas, setCanvas] = useState<AtlasViewer | null>(null);
+  /** 骨を読み終えた症例。症例に出る部位の骨だけを読むので、切り替えたときに足りなければ読み足す */
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [mode, setMode] = useState<Mode>("before");
   /** 途中で見せている段階 (何番目の動きの途中・終わりか) */
   const [step, setStep] = useState(0);
@@ -93,10 +96,32 @@ export function Cases() {
   const moves = stages.length - 1;
   const tx = scenarioText(s, locale);
   const legend = caseLegend(s);
+  const [firstGroups] = useState(s.groups);
+  /** この症例を見せる準備ができたビューア。読み足している間は null (操作は効かない) */
+  const viewer = loadedFor === s.id ? canvas : null;
+
+  useLayoutEffect(() => {
+    if (!canvas?.atlas) return;
+    let current = true;
+    setLoadFailed(false);
+    const atlas = canvas.atlas;
+    const have = new Set(canvas.loadedBones);
+    if (atlas.manifest.bones.every((b) => have.has(b.id) || !s.groups.includes(b.group))) return setLoadedFor(s.id);
+    canvas.load(atlas, { groups: s.groups }).then(
+      () => current && setLoadedFor(s.id),
+      (e: unknown) => {
+        console.error(e);
+        if (current) setLoadFailed(true);
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [canvas, s]);
 
   const onReady = useCallback((v: AtlasViewer) => {
-    setViewer(v);
-    return () => setViewer(null);
+    setCanvas(v);
+    return () => setCanvas(null);
   }, []);
 
   const read = useCallback((v: AtlasViewer, sc: Scenario) => sc.measures.map((m) => {
@@ -541,7 +566,12 @@ export function Cases() {
       <CaseList selected={s.id} hrefFor={hrefFor} onSelect={goTo} orderRef={order} searchRef={search} open={comments.openByTarget} />
       <div className="case-stage">
         <div className="case-view" ref={stage}>
-          <AtlasCanvas groups={ALL_GROUPS} onReady={onReady} poster={ogImage(s.id).url} still={caseSheet("", s.id)[locale]} />
+          <AtlasCanvas groups={firstGroups} onReady={onReady} poster={ogImage(s.id).url} still={caseSheet("", s.id)[locale]} />
+          {loadFailed && (
+            <div className="canvas-status">
+              <span role="alert">{t("The 3D models could not be loaded. Please reload the page.", "3D モデルを読み込めませんでした。ページを開き直してください。")}</span>
+            </div>
+          )}
           <div className="phase-badge">
             {phaseText}
           </div>
