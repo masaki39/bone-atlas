@@ -5,7 +5,7 @@ import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
 import { castellviVertebra, type CastellviType, modicChange, aoSpineInjury, type AoSpineType, ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
 import { changeKyphosis, changeLordosis, discHeight, lenkePose, lenkeTint, mergePoses, roussoulyPose, spondylolisthesis, type LenkeType, type RoussoulyType } from "../pose";
-import { resectedAt, ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
+import { axialFocus, resectedAt, ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, PfirrmannGrade, SceneSpec } from "../scene";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN } from "./roots";
 
@@ -1090,11 +1090,12 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     region: "lumbar",
     name_ja: "隣接椎間障害 (L4/5 固定後の L3/4)",
     name_en: "Adjacent segment disease L3/4",
-    summary: "固定した椎間のすぐ上に負荷が集まり、椎間板の変性・すべり・黄色靱帯の肥厚で新しい狭窄が起こる。",
+    summary: "固定した椎間のすぐ上に負荷が集まり、椎間板の変性・すべり・黄色靱帯の肥厚で新しい狭窄が起こる。正中で縦に切って左から見た図で、スクリューとロッドは断面に出ない。",
     points: ["頭側の隣接椎間に多い。腰椎の後方椎体間固定のあとに再手術になった 90 人では、頭側だけが 70%、尾側だけが 22%", "画像の変性は多くの人に出るが、症状が出るのは一部 (報告により 5〜19%)", "固定が長い (3 椎間以上)、前弯が足りず体が前へ傾く、もともと隣の椎間板が傷んでいる、高齢などが危険因子", "治療は除圧か、固定の頭側への延長"],
     groups: LUMBAR,
     focus: ["L2", "L3", "L4", "L5"],
     view: "left",
+    section: MIDSAGITTAL,
     measures: [L.discHeight("L3"), L.slip("L3"), L.slip("L4")],
     before: { implants: L45_FUSION },
     after: {
@@ -1106,7 +1107,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     afterLabel: "数年後",
     en: {
       name: "Adjacent segment disease L3/4 (above an L4/5 fusion)",
-      summary: "Load concentrates just above the fused level, where disc degeneration, slip and thick ligamentum flavum produce a new stenosis.",
+      summary: "Load concentrates just above the fused level, where disc degeneration, slip and thick ligamentum flavum produce a new stenosis. Midline section seen from the left, so the screws and rods are not shown.",
       points: ["The level above the fusion is affected more often. Among 90 patients who had another operation after posterior lumbar interbody fusion, it was the level above alone in 70% and below alone in 22%", "Degeneration on imaging is common, but only some patients have symptoms (5–19% depending on the report)", "Risk factors include a long fusion (three or more levels), too little lordosis with the trunk leaning forward, a disc next to the fusion that was already worn, and older age", "Treat with decompression or by extending the fusion upward"],
       beforeLabel: "L4/5 fusion",
       afterLabel: "Years later",
@@ -1188,7 +1189,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     summary: "後方から固定し、硬膜のまわりの腫瘍だけを取り除いて脊髄と腫瘍のあいだにすき間をつくる。椎体に残した腫瘍は術後の定位照射で治療する。",
     points: ["目的は腫瘍の全摘ではなく、脊髄を守りながら高線量を当てられるすき間をつくること", "椎弓と両側の椎間関節を切除して、硬膜の前まで届く", "放射線抵抗性の腫瘍による高度の脊髄圧迫が主な対象", "術後に定位放射線治療を行う。1 年以内に同じ場所で再び大きくなったのは 7.7% (532 か所)", "潰れた椎体の形は戻さない"],
     groups: TL,
-    focus: vertebraRange("T7", "L1"),
+    focus: ["T9", "T10", "T11"],
     view: "left",
     measures: [L.anteriorHeight("T10"), L.localKyphosis("T9", "T11")],
     before: METASTASIS_T10,
@@ -1656,7 +1657,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     summary: "後方から椎弓と椎間関節の内側だけを丸く削り、椎間孔の後ろの壁を開いて C6 神経根を除圧する。固定はしない。",
     points: ["片側の神経根症 (外側ヘルニア・椎間孔の骨棘) が対象", "削った窓の奥に、外へ横向きに走る C6 の根が見える", "椎間関節の切除は半分までにして不安定性を防ぐ", "椎間の動きが残り、前方手術の合併症 (嚥下障害・反回神経麻痺) を避けられる", "正中の圧迫や後弯には向かない"],
     groups: CERVICAL,
-    focus: ["C5", "C6"],
+    focus: ["C4_pedicle_L", "C4_pedicle_R", "C7_pedicle_L", "C7_pedicle_R"],
     view: "posterior",
     measures: [L.discHeight("C5"), ...m("CL")],
     before: { soft: { degenerated: ["C5"], hernias: [{ joint: "C5", location: "foraminal", side: "L", size: 6, migration: -1.5 }], roots: nerveRoots(["C5", "C6", "C7"], [{ root: "C6", by: "hernia", side: "L" }]) } },
@@ -1702,7 +1703,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     ],
     groups: LUMBAR,
     hidden: ["hip_L", "hip_R", "sacrum"],
-    focus: ["L4"],
+    focus: axialFocus("L4"),
     view: "superior",
     section: { landmark: "L4_body_center", offset: 4, fill: true },
     measures: [L.canal("L4")],

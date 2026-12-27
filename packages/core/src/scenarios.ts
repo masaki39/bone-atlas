@@ -3,7 +3,7 @@ import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, tiltPelvis, type Pose } from "./pose";
 import { FOOT_BONES, HAND_BONES } from "./fracture";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
-import { resectedAt, ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioTopic, type ScenarioView, withStructures } from "./scenarioKit";
+import { axialFocus, resectedAt, ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioTopic, type ScenarioView, withStructures } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { drawnEstimate, restingSlipNote } from "./estimates";
@@ -202,6 +202,8 @@ const GROWING_RODS: ImplantSpec[] = [{ kind: "rod", side: "L", diameter: 4.5, gr
 const GENANT = { 1: 0.225, 2: 0.33, 3: 0.52 } as const;
 const genant = (grade: 1 | 2 | 3): SceneSpec => ({ morphs: [{ bone: "L1", kind: "wedge", amount: GENANT[grade] }], tint: { L1: "#f2b8a0" } });
 const OVF_L1: SceneSpec = { morphs: [{ bone: "L1", kind: "wedge", amount: 0.45 }], tint: { L1: "#f2b8a0" } };
+/** L4/5 の椎弓の間に寄る枠 (うしろから、ヘルニアと L5 の根が見える大きさ) */
+const L45_CLOSE = ["L4_pedicle_L", "L4_pedicle_R", "L5_pedicle_L", "L5_pedicle_R", "L3_inf_post", "S1_sup_post"];
 const BURST_L1: SceneSpec = {
   morphs: [{ bone: "L1", kind: "burst", amount: 0.4, retropulsion: 6 }],
   soft: { cordCompression: { L1: 0.5 } },
@@ -327,7 +329,7 @@ const DEFS: ScenarioDef[] = [
     summary: "傍正中型は 1 つ下の神経根 (L5) を、椎間孔外側型は同じ高位の神経根 (L4) を圧迫する。",
     points: ["L4/5 と L5/S1 で 9 割ほどを占める", "正中のすぐ横に出ると 1 つ下の根 (L4/5 なら L5)、椎間孔の外側に出ると同じ高位の根 (L4) が圧迫される", "保存療法で 6 割ほどが自然に縮む (脱出・遊離型ほど縮みやすい)"],
     groups: LUMBAR,
-    focus: ["L3", "L4", "L5"],
+    focus: L45_CLOSE,
     view: "posterior",
     measures: [L.discHeight("L4")],
     before: withRoots({ ghost: ["L4", "L5"] }, ["L4", "L5"]),
@@ -367,7 +369,7 @@ const DEFS: ScenarioDef[] = [
     points: ["黄色靱帯は椎間関節の前面にも張るので、厚くなると外側陥凹が狭くなる", "中心管の狭窄は馬尾を圧迫して間欠跛行を、外側陥凹の狭窄は片側の神経根症状を起こしやすい", "水平断の画像では、硬膜管の形と、馬尾のまわりに髄液が残っているかを見る"],
     groups: LUMBAR,
     hidden: ["hip_L", "hip_R", "sacrum"],
-    focus: ["L4"],
+    focus: axialFocus("L4"),
     view: "superior",
     section: { landmark: "L4_inf_post", offset: 1, fill: true },
     measures: [L.discHeight("L4")],
@@ -394,7 +396,7 @@ const DEFS: ScenarioDef[] = [
     ],
     groups: LUMBAR,
     hidden: ["hip_L", "hip_R", "sacrum"],
-    focus: ["L4"],
+    focus: axialFocus("L4"),
     view: "superior",
     section: { landmark: "L4_inf_post", offset: 4, fill: true },
     measures: [L.discHeight("L4"), L.slip("L4")],
@@ -421,7 +423,7 @@ const DEFS: ScenarioDef[] = [
     ],
     groups: LUMBAR,
     hidden: ["hip_L", "hip_R", "sacrum"],
-    focus: ["L4"],
+    focus: axialFocus("L4"),
     view: "superior",
     section: { landmark: "L4_inf_post", offset: 4, fill: true },
     measures: [L.slip("L4")],
@@ -539,7 +541,7 @@ const DEFS: ScenarioDef[] = [
     summary: "下位胸椎の黄色靱帯が骨化し、後方から脊髄を圧迫する。",
     points: ["下位胸椎 (T9〜T12) に多い", "頸椎の OPLL がある人では、30〜65% に胸椎の黄色靱帯骨化も見つかったと報告されている。頸椎だけでなく背骨全体を調べる", "椎弓切除で後ろから除圧する。骨化が硬膜に及んでいると、硬膜を傷つけやすい", "骨性の脊柱管前後径は変わらない。骨化巣が管の中を後ろから占め、脊髄の通り道 (黄色の管) が細くなる"],
     groups: TL,
-    focus: ["T9", "T10", "T11", "T12"],
+    focus: ["T10", "T11"],
     view: "left",
     measures: [L.canal("T10"), L.canal("T11")],
     before: { ghost: ["T10", "T11"] },
@@ -711,7 +713,7 @@ const DEFS: ScenarioDef[] = [
     points: ["後壁が保たれる圧迫骨折との違いは、水平断の CT で見る", "この高さの硬膜管の中には脊髄円錐と馬尾がある", "腰椎では、脊柱管の狭さと神経障害の程度は必ずしも一致しない"],
     groups: TL,
     hidden: ["hip_L", "hip_R", "sacrum"],
-    focus: ["L1"],
+    focus: axialFocus("L1"),
     view: "superior",
     section: { landmark: "L1_canal_ant", offset: -5, fill: true },
     measures: [L.canal("L1"), L.bodyHeight("L1")],
@@ -854,7 +856,7 @@ const DEFS: ScenarioDef[] = [
     summary: "L4 の棘突起を正中で縦に割り、付け根で椎弓から離して左右へ開く。その間から椎弓の縁を削って黄色靱帯を切除し、硬膜管を除圧する。棘突起は最後に縫い合わせて戻す。",
     points: ["傍脊柱筋は割った棘突起に付けたままよけるので、筋肉を剥がさずにすむ", "頭側椎弓は外側を 5 mm ほど残し、奥 (脊柱管側) ほど広いトランペット形に削る", "椎間関節を半分以上残して不安定性を防ぐ", "切除部分は赤で表示", "除圧したのは L4/5 だけ。L3/4 の狭窄は残るので、そこを通る L4 の根は圧迫された色 (橙) のまま"],
     groups: LUMBAR,
-    focus: ["L3", "L4", "L5"],
+    focus: L45_CLOSE,
     view: "posterior",
     measures: [L.slip("L4")],
     before: LSS_ROOTS,
@@ -885,7 +887,7 @@ const DEFS: ScenarioDef[] = [
     points: ["傍脊柱筋を剥がすのは片側だけで、棘突起と反対側の椎弓の後面が残る", "反対側は骨の内側だけを削り、外側陥凹まで届かせる", "進入側は椎間関節を削りすぎないように注意する", "除圧したのは L4/5 だけ。L3/4 の狭窄は残るので、そこを通る L4 の根は圧迫された色 (橙) のまま"],
     groups: LUMBAR,
     hidden: ["hip_L", "hip_R", "sacrum"],
-    focus: ["L4"],
+    focus: axialFocus("L4"),
     view: "superior",
     // L4 椎弓の下部で切ると、両側の削り方の違いが見える
     section: { landmark: "L4_inf_post", offset: 5, fill: true },
@@ -913,7 +915,7 @@ const DEFS: ScenarioDef[] = [
     summary: "椎弓の中央と棘突起をまとめて切除し、硬膜管を除圧する。",
     points: ["切除は椎間関節の内側まで。関節突起間部の外側を 5 mm 以上残し、術後の骨折と不安定性を防ぐ", "すべりがあっても、程度が軽く不安定でなければ、除圧だけでも成績は固定の併用に劣らないとされる", "不安定なすべりや、椎間関節を大きく切除するときは、固定の併用を考える"],
     groups: LUMBAR,
-    focus: ["L2", "L3", "L4", "L5"],
+    focus: ["L3_pedicle_L", "L3_pedicle_R", "L5_pedicle_L", "L5_pedicle_R", "S1_sup_post"],
     view: "posterior",
     // 椎弓切除後は脊柱管後壁 (L4_canal_post) が残らないので管径は測れない。固定の要否に関わるすべりを見る
     measures: [L.slip("L4")],
@@ -935,7 +937,7 @@ const DEFS: ScenarioDef[] = [
     summary: "16–18 mm の円筒レトラクターを椎弓間に置き、部分椎弓切除の後にヘルニアを摘出する。",
     points: ["円筒の延長上にある L4 椎弓下縁 (と L5 椎弓上縁) だけを削る", "ヘルニアは 1 つ下の根 (L5) の肩か腋窩 (根の外側か内側) にあり、根をよけて取り出す", "筋肉をはがす範囲が小さい。ヘルニアが再発して再手術になる割合は、低侵襲の摘出術で 8.5%、通常の摘出術で 5.4% (差は有意でない)"],
     groups: LUMBAR,
-    focus: ["L3", "L4", "L5"],
+    focus: L45_CLOSE,
     view: "posterior",
     measures: [L.discHeight("L4")],
     before: LDH_L45,
@@ -989,7 +991,7 @@ const DEFS: ScenarioDef[] = [
     summary: "椎弓の下部を切除し、硬膜管を左右によけて両側からケージを 2 個入れる。椎弓根スクリューで固定してすべりを整復する。",
     points: ["両側の椎間関節の内側を切除し、硬膜管の左右からケージを 1 つずつ入れる。頭側の椎弓はつなげたまま残す", "入れるときに硬膜管と神経根を内側へよける。引きすぎると硬膜の損傷や神経の障害が起こる (硬膜の損傷は約 5%)", "片側から入る TLIF のほうが神経をよける量は少ない。骨のつき方に明らかな差はない", "椎間板の高さと前弯を回復すると、椎間孔も広がる"],
     groups: LUMBAR,
-    focus: ["L4", "L5"],
+    focus: L45_CLOSE,
     view: "posterior",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
     before: DEGEN_SPONDY_ROOTS,
@@ -1019,7 +1021,7 @@ const DEFS: ScenarioDef[] = [
     summary: "スクリューを椎弓の内側寄りから、外側・頭側へ向けて入れる。通常の椎弓根スクリューより刺入点が内側なので、筋肉を外側まで剥がさずに済む。",
     points: ["刺入点は椎弓根の下内側 (後ろから見て左は 5 時、右は 7 時)。外側へ 8–9°、頭側へ 25–26°", "椎弓・椎弓根の硬い皮質骨をとらえるので、骨粗鬆症でも引き抜きに強いとされる", "関節突起間部の皮質骨に頼るので、除圧では刺入点のまわりの骨を残す。分離症の椎骨には向かない"],
     groups: LUMBAR,
-    focus: ["L4", "L5"],
+    focus: L45_CLOSE,
     view: "posterior",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
     before: DEGEN_SPONDY_ROOTS,
@@ -1049,7 +1051,7 @@ const DEFS: ScenarioDef[] = [
     summary: "片側の椎間関節を切除して椎間孔から斜めにケージを 1 個入れる。硬膜管をよける量が少ない。",
     points: ["片側の下関節突起 (L4) と、上関節突起 (L5) の先を切除。横突起とスクリューの刺入部は残す", "ケージは斜めに置き、前方へ寄せて前弯をつくる", "黄色靱帯は進入側だけ切除し、反対側は残す (椎間板高の回復で間接的に除圧)"],
     groups: LUMBAR,
-    focus: ["L4", "L5"],
+    focus: L45_CLOSE,
     view: "posterior",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
     before: DEGEN_SPONDY_ROOTS,
@@ -1409,11 +1411,12 @@ const DEFS: ScenarioDef[] = [
     summary: "骨折椎の上下に椎弓根スクリューを入れ、伸延と前弯で椎体を整復する。後縦靱帯の緊張で骨片も戻る (ligamentotaxis)。",
     points: ["骨折した椎骨にもスクリューを入れると、上下だけの固定より矯正が保たれ、インプラントの破損も少ない (1.5% と 11.7%)", "骨片が戻るのは後縦靱帯がつながっているときだけ。切れていると、伸ばしても戻らない", "神経の圧迫がなければ、皮膚の小さな切開から固定することも多い", "椎体の砕け方が強いとき (load sharing 分類の高い点) は、前からの支えも考える"],
     groups: TL,
-    focus: ["T10", "T11", "T12", "L1", "L2", "L3"],
+    focus: ["T12", "L1", "L2"],
     view: "left",
     measures: [L.bodyHeight("L1"), L.anteriorHeight("L1"), L.localKyphosis("T12", "L2"), L.canal("L1")],
-    before: BURST_L1,
+    before: { ...BURST_L1, ghost: ["L1"] },
     after: {
+      ghost: ["L1"],
       morphs: [{ bone: "L1", kind: "burst", amount: 0.15, retropulsion: 2 }],
       soft: { cordCompression: { L1: 0.85 } },
       implants: fusion(["T12", "L1", "L2"]),
@@ -1435,7 +1438,7 @@ const DEFS: ScenarioDef[] = [
     summary: "骨化した黄色靱帯を椎弓ごと切除し、脊髄の後方を除圧する。",
     points: ["骨化巣が硬膜とくっついていたり、硬膜まで骨になっていたりする。硬膜の損傷は椎弓切除の約 18% と報告されている", "胸髄は余裕が少なく傷みやすい。骨化巣を前へ押さず、外側を薄く削ってから浮かせて取る", "何椎間も椎弓を切除すると後弯が進むことがあり、固定を組み合わせることもある"],
     groups: TL,
-    focus: ["T9", "T10", "T11", "T12"],
+    focus: ["T9_pedicle_L", "T9_pedicle_R", "T12_pedicle_L", "T12_pedicle_R"],
     view: "posterior",
     // 椎弓切除後は脊柱管後壁 (T10_canal_post) が残らないので管径は測れない。術後後弯を見る
     measures: [L.localKyphosis("T9", "T12")],
@@ -1572,7 +1575,7 @@ const DEFS: ScenarioDef[] = [
     points: ["症状の強い側を開くのが慣例。ただし、反対側から開いた場合と成績に差はなかったとする研究のまとめがある", "開いた椎弓はスペーサーやプレート、糸で支え、閉じるのを防ぐ", "術後に、肩が上がりにくくなる C5 麻痺や、首から肩の痛み (軸性疼痛) が出ることがある", "前方の椎間板突出・骨棘は残り、脊髄が後方へ移動して間接的に除圧される"],
     groups: ["cervical"],
     hidden: ["C6", "C7"],
-    focus: ["C4"],
+    focus: axialFocus("C4"),
     view: "superior",
     section: { landmark: "C4_canal_post", offset: 1, fill: true },
     measures: m("CL"),
@@ -1600,7 +1603,7 @@ const DEFS: ScenarioDef[] = [
     points: ["正中で割って両側へ開くので、脊柱管が左右対称に広がる", "片開き式と比べた研究では、出血量・C5 麻痺に差はなかった。術後の首の痛みは、少ないとする試験と、差がないとする研究がある", "間に挟むスペーサーは、自分の骨か人工骨 (ハイドロキシアパタイト)", "前方の椎間板突出・骨棘は残り、脊髄が後方へ移動して間接的に除圧される"],
     groups: ["cervical"],
     hidden: ["C6", "C7"],
-    focus: ["C4"],
+    focus: axialFocus("C4"),
     view: "superior",
     section: { landmark: "C4_canal_post", offset: 1, fill: true },
     measures: m("CL"),

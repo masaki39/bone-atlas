@@ -70,7 +70,7 @@ const COMMON: Record<string, Name> = {
 export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   cutline: ["Line where the bone is cut", "骨を切った線"],
   // 椎骨のまわり
-  disc: { d98a68: ["Fused disc space", "骨でつながった椎間"], "5f7f93": ["Degenerated disc", "変性した椎間板"], "*": DISC },
+  disc: { "9cc48f": ["Fused disc space", "骨でつながった椎間"], "5f7f93": ["Degenerated disc", "変性した椎間板"], "*": DISC },
   "spinal-cord": ["Spinal cord and cauda equina", "脊髄と馬尾"],
   dura: ["Dural sac", "硬膜管"],
   "dura-patch": ["Dural patch", "硬膜の継ぎ当て"],
@@ -332,7 +332,7 @@ const BONE: Record<string, Name> = {
   "7fb6d6": ["Cartilage", "軟骨"],
   ff4d4f: CUT,
   f2b8a0: ["Damaged bone", "傷んだ骨"],
-  d98a68: ["Vertebrae fused from birth", "生まれつきつながった椎骨"],
+  "9cc48f": ["Vertebrae fused from birth", "生まれつきつながった椎骨"],
 };
 
 const PARS: Name = ["Defect in the pars", "分離部"];

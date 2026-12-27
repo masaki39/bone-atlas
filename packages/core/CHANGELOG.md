@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Axial sections and posterior views of the spine are framed closer (`axialFocus`), and `RootSpec.labelCenter` moves the name of a nerve root.
 - In a spine operation, bone removed in an earlier step is no longer drawn in red over the later steps.
 - New overlay `ilioischialBrokenL` (the ilioischial line interrupted at the acetabulum).
 - A step that cuts the bone but has not moved it yet draws the cut as a red line (`FractureSpec.osteotomy`; `"shape"` leaves it out). `legend` names it, marked `line: true`.
