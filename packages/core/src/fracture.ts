@@ -1966,6 +1966,37 @@ export function neerFracture(side: Side, pattern: NeerPattern): FractureSpec {
   };
 }
 
+/**
+ * 4 パート骨折に対する反転型人工肩関節での上腕骨。headless: 骨頭を取り出しただけ、aside: 関節窩が見えるように骨幹と結節をよけ、受け皿の入る所を空ける、
+ * stem: 骨幹にステムを入れて球に合わせ、結節はまだ離れている、fixed: 結節をステムのまわりに戻す。動きの量は推定
+ */
+export function neerReversed(side: Side, stage: "headless" | "aside" | "stem" | "fixed"): FractureSpec {
+  const four = neerFracture(side, "four");
+  if (stage === "headless") return { ...four, fragments: four.fragments.map((f, i) => (i === 0 ? { ...f, removed: true } : f)) };
+  const home = RSA.center.map((c, i) => c - RSA.tray[i] - RSA_OPENING[i] * (RSA.radius + RSA.thickness)) as Local;
+  const away: Local = [24, -14, 0];
+  const base = stage === "aside" ? away : home;
+  const open = stage === "fixed" ? 0 : 1;
+  const move = (s: Local): Pick<FragmentSpec, "shift"> => ({ shift: base.map((v, i) => v + open * s[i]) as Local });
+  const [head, lesser, greater] = four.fragments;
+  const out = { removed: true, shift: base };
+  return {
+    bone: four.bone,
+    fragments: [
+      { planes: [...RSA_CUT, NEER_NECK], ...out },
+      { planes: head.planes, ...out },
+      { planes: lesser.planes, tint: lesser.tint, ...move([-6, 0, 11]) },
+      { planes: greater.planes, tint: greater.tint, ...move([9, 4, -8]) },
+      { planes: [], shift: base }, // 色を付けない (透かしてステムを見せる)
+    ],
+  };
+}
+/** 結節をステムの首に束ねる 2 本の糸の通り道 (上腕骨の座標系)。骨を斜めに切った輪郭の外へ 1 mm 出した点 (メッシュから計算)。高さは推定 */
+export const TUBEROSITY_CERCLAGE: Local[][] = [
+  [[26.5, -5.8, -1.5], [23.5, -7, 4.9], [19.2, -8.7, 9.4], [15, -10.5, 13.9], [9.1, -12.9, 16.9], [2.9, -15.4, 14.7], [-3.3, -17.9, 11.9], [-9.4, -20.4, 6.8], [-11.1, -21.1, -1.5], [-7.1, -19.4, -8.7], [-1.1, -17, -12.6], [3.9, -15, -15.2], [9.1, -12.9, -17.6], [15.2, -10.4, -17.2], [20.8, -8.1, -14], [25, -6.4, -8.6]],
+  [[25.8, -15.1, -0.3], [22.3, -16, 5.8], [17.6, -17.4, 9.4], [13.4, -18.6, 12.6], [8.3, -20, 14.6], [3, -21.5, 12.9], [-2.2, -22.9, 10.6], [-6.9, -24.2, 6.2], [-8.6, -24.7, -0.3], [-6.5, -24.1, -6.6], [-1.7, -22.8, -10.6], [3.2, -21.4, -12.8], [8.3, -20, -14.7], [14.1, -18.3, -15], [19.9, -16.7, -12.4], [24.3, -15.5, -7.2]],
+];
+
 /** 大結節の単独骨折の面: 腱板の付着部の内側の縁から、外側の皮質へ斜めに抜ける。結節間溝は骨頭の側に残す (推定) */
 const TUBEROSITY_SPLIT: CutPlane = { n: [0.85, 0.48, -0.22], k: 18 };
 
