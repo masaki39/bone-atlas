@@ -744,6 +744,7 @@ export const LEGEND_COLORS: Record<string, string> = {
   "swan-neck-deformity": "extensorHood:d8705c extensorHood:7fb6d6",
   "nalebuff-boutonniere-classification": "extensorHood:d8705c extensorHood:7fb6d6",
   "boutonniere-deformity": "extensorHood:d8705c extensorHood:7fb6d6",
+  "central-slip-repair": "extensorHood:d8705c extensorHood:7fb6d6 centralSlipSuture:e9e4d3",
   "doyle-mallet-classification": "terminalExtensor:d8705c terminalExtensor:f0c6ac bone:e9b949",
   "wehbe-schneider-classification": "terminalExtensor:d8705c terminalExtensor:f0c6ac bone:e9b949",
   "mallet-finger": "terminalExtensor:d8705c",

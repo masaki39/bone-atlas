@@ -421,6 +421,7 @@ const MORE_LINKS: Record<string, string[]> = {
   "segond-fixation-acl-reconstruction": ["segond-fracture"],
   "pcl-avulsion-screw-fixation": ["pcl-avulsion-fracture"],
   "pronator-release": ["anterior-interosseous-palsy"],
+  "central-slip-repair": ["boutonniere-deformity"],
   "thoracic-transfacet-discectomy": ["thoracic-disc-herniation"],
   "triplane-fixation": ["triplane-fracture"],
   "hangman-acdf": ["hangman-fracture", "hangman-classification"],

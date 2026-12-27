@@ -6,7 +6,7 @@ import { REGION_NAME, SCENARIO_BY_ID, SCENARIOS } from "../src/scenarios";
 const ids = (q: string) => searchScenarios(q).named.map((s) => s.id);
 
 /** 手術の症例につながらない疾患・外傷。手術をしないのがふつうか、その手術の症例がまだないもの。症例を足したらここから消す */
-const NO_OPERATION = "boutonniere-deformity calcaneal-stress-fracture crowned-dens dorsal-triquetrum-fracture elbow-dislocation jefferson-fracture knee-pseudogout kohler-disease lateral-subtalar-dislocation lesser-trochanter-avulsion little-league-shoulder little-toe-fracture macrodactyly metatarsal-stress-fracture pes-anserine-bursitis pincer-morphology proximal-junctional-kyphosis sever-disease swan-neck-deformity";
+const NO_OPERATION = "calcaneal-stress-fracture crowned-dens dorsal-triquetrum-fracture elbow-dislocation jefferson-fracture knee-pseudogout kohler-disease lateral-subtalar-dislocation lesser-trochanter-avulsion little-league-shoulder little-toe-fracture macrodactyly metatarsal-stress-fracture pes-anserine-bursitis pincer-morphology proximal-junctional-kyphosis sever-disease swan-neck-deformity";
 
 describe("groupByRegion", () => {
   it("shows every scenario once, under its own region", () => {

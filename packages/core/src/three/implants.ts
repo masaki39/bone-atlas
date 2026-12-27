@@ -1,3 +1,4 @@
+import { PIP_WIRE } from "../fracture";
 import { type EnnekingStage, ennekingStageSection } from "../ennekingStage";
 import { type EnnekingMargin, ennekingSection } from "../ennekingMargin";
 import { type LodwickType, lodwickSection } from "../lodwick";
@@ -825,6 +826,9 @@ export class Implants {
       case "siliconePip":
       case "malletBlockWire":
       case "malletJointWire":
+      case "centralSlipAnchor":
+      case "centralSlipSuture":
+      case "pipWire":
       case "radialHeadScrew":
       case "radialHeadProsthesis":
       case "coreDecompression":
@@ -1649,6 +1653,10 @@ export class Implants {
         return this.addSiliconePip(ctx, spec.side);
       case "malletBlockWire":
         return this.addFingerWire(ctx, spec.side, "mallet_block", 0.45);
+      case "centralSlipAnchor":
+      case "centralSlipSuture":
+      case "pipWire":
+        return this.addCentralSlipRepair(ctx, spec.side, spec.kind);
       case "malletJointWire":
         return this.addFingerWire(ctx, spec.side, "mallet_joint", 0.45);
       case "radialHeadScrew":
@@ -4856,6 +4864,32 @@ export class Implants {
     } else tube(central, this.materials.tendon);
     for (const q of [radial, ulnar]) tube(q, this.materials.meniscus);
     this.attach(ctx, `metacarpal2_${side}`, paths[0][0].p.toArray(), g);
+  }
+
+  /** 中央索の修復。すべて中節骨と一緒に動く。位置と太さは推定 (鋼線は 1.2 mm) */
+  private addCentralSlipRepair(ctx: SceneContext, side: Side, kind: "centralSlipAnchor" | "centralSlipSuture" | "pipWire"): void {
+    const f = limbAxes(ctx.atlas, `finger2Pip_${side}`);
+    if (!f) return;
+    const at = (p: Vec3) => v3(fromLocal(f, p));
+    const g = new THREE.Group();
+    g.name = `${kind.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}-${side}`;
+    const slip = [6, 7].map((i) => v3(ctx.local(`central_slip${i}_${side}`)));
+    const entry = slip[1];
+    if (kind === "pipWire") {
+      const [a, b] = PIP_WIRE.map(at);
+      g.userData.axis = a.clone().sub(b).normalize();
+      g.add(cylinderBetween(a, b, 0.6, this.materials.ti));
+    } else if (kind === "centralSlipAnchor") {
+      const inward = at([0, -0.35, 1]).sub(at([0, 0, 0])).normalize();
+      g.userData.axis = inward.clone().negate();
+      g.add(cylinderBetween(entry.clone().addScaledVector(inward, 2.4), entry.clone().addScaledVector(inward, 7.4), 0.9, this.materials.ti));
+    } else {
+      const [across, up, back] = ([[1, 0, 0], [0, 1, 0], [0, 0, -1]] as Vec3[]).map((d) => at(d).sub(at([0, 0, 0])));
+      const on = (x: number, y: number) => entry.clone().addScaledVector(across, x).addScaledVector(up, y).addScaledVector(back, 2.2 + 0.1 * y);
+      const loop = [on(0, 0), on(-1.6, 1), on(-1.8, 3.4), on(0, 4.6), on(1.8, 3.4), on(1.6, 1), on(0, 0)];
+      g.add(new THREE.Mesh(buildTube(loop, loop.map(() => 0.38), 8, 8), this.materials.polyethylene));
+    }
+    this.attach(ctx, `finger2_${side}`, fromLocal(f, [0, -12, 0]), g);
   }
 
   /** 示指の骨に入れる鋼線。先が入る骨と一緒に動く */

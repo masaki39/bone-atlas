@@ -4142,6 +4142,9 @@ const INDEX_DIP: Local = [0.3, -19.2, 0.2];
 /** モデルの指は PIP 関節が約 21° 曲がっている */
 export const INDEX_REST = 21;
 
+/** 伸ばした PIP 関節を斜めに貫く鋼線。中節骨の横から入り、基節骨の中で止まる (PIP 関節の座標系。推定) */
+export const PIP_WIRE: [Local, Local] = [[7.5, -14, -1], [-1.8, 18, 1]];
+
 /** 示指の PIP 関節と DIP 関節の角度 (度。まっすぐが 0、曲げると正、反ると負)。スワンネック変形とボタン穴変形 */
 export function indexFingerPosture(side: Side, m: { pip: number; dip: number }): FractureSpec {
   const pip = { pivot: INDEX_PIP, rotate: [INDEX_REST - m.pip, 0, 0] as Local };

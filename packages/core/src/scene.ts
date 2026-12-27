@@ -624,6 +624,7 @@ export type ImplantSpec =
   | { kind: "buddyTape"; side: Side } // 第5趾を第4趾にまとめて巻くテープ
   | { kind: "metatarsalWire"; side: Side; ray: 2 | 3 | 4 } // 中足骨の骨幹部骨折を、根元の背側から骨頭まで髄腔を通して留める鋼線
   | { kind: "siliconePip"; side: Side } // 示指の PIP 関節のシリコン人工関節
+  | { kind: "centralSlipAnchor" | "centralSlipSuture" | "pipWire"; side: Side } // 中央索の修復 (示指): 中節骨の付け根のアンカー / 腱にかけた糸 / 伸ばした PIP 関節を斜めに貫く鋼線
   | { kind: "malletBlockWire" | "malletJointWire"; side: Side } // 骨性槌指 (示指): 骨片のすぐ近位から中節骨の頭へ入れる鋼線 / 指先から DIP 関節を貫く鋼線
   | { kind: "flexorCoreSuture" | "flexorEdgeSuture"; side: Side } // 示指の屈筋腱の縫合: 腱の芯を通る糸 / 縁をぐるりと縫う糸
   | { kind: "plcTunnels" | "plcGraft"; side: Side } // 膝の後外側支持組織の再建: 大腿骨 2・腓骨 1・脛骨 1 の骨孔と、スクリューで留めた 2 本の移植腱

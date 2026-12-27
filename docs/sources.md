@@ -534,6 +534,8 @@
 | 踵骨の疲労骨折の場所と写り方 | 後上方が最多。骨梁に直角の硬化。前方突起・内側結節にもできる | 一致 (全文) | [PMC5359760](https://pmc.ncbi.nlm.nih.gov/articles/PMC5359760) | `calcaneal-stress-fracture` |
 | 踵骨の疲労骨折のはじめの X 線 | 写らないことが多い | 一致 (全文)。検索結果の要約では 87% で写るとする総説もあり、割合は書いていない | [PMC12121967](https://pmc.ncbi.nlm.nih.gov/articles/PMC12121967)、[PMC10904895](https://pmc.ncbi.nlm.nih.gov/articles/PMC10904895) | `calcaneal-stress-fracture` |
 | ボタン穴変形を装具・ギプスで伸ばす期間 | 6〜12 週 | 一致 (全文) | [PMC4904247](https://pmc.ncbi.nlm.nih.gov/articles/PMC4904247) | `boutonniere-deformity` |
+| 中央索を骨の孔に縫い付けた成績 | 24 指で優 12・良 10 (91.7%)。固定せず術後 1 日目から動かした | 一致 (全文) | [PMC7863534](https://pmc.ncbi.nlm.nih.gov/articles/PMC7863534/) | `central-slip-repair` |
+| 中央索のけがの治療の根拠 | 全文を調べた 29 研究に無作為化試験はなく、開いたけが・閉じたけがとも治療の選び方の根拠は限られる | 抄録の抜粋で一致。手術を考える条件は教科書サイトの抜粋で、全文は未照合 | [PubMed 31042102](https://pubmed.ncbi.nlm.nih.gov/31042102/) | `central-slip-repair` |
 | スワンネック変形の起こる場所と手術 | DIP・PIP・MP・手首のどこからも起こる。浅指屈筋腱による腱固定 | 一致 (全文) | [PMC3086569](https://pmc.ncbi.nlm.nih.gov/articles/PMC3086569)、[PMC5287134](https://pmc.ncbi.nlm.nih.gov/articles/PMC5287134)、[PMC4153347](https://pmc.ncbi.nlm.nih.gov/articles/PMC4153347) | `swan-neck-deformity` |
 | 骨肉腫のよくできる場所と、生検の通り道の切除 | 大腿骨遠位・脛骨近位。通り道も一緒に切除 | 一致 (全文) | [PMC5890448](https://pmc.ncbi.nlm.nih.gov/articles/PMC5890448)、[PMC12659466](https://pmc.ncbi.nlm.nih.gov/articles/PMC12659466) | `distal-femoral-osteosarcoma` `distal-femoral-tumor-resection` |
 | 転移のない骨肉腫の 5 年生存率 | 約 70% | 一致 (全文) | [PMC12659466](https://pmc.ncbi.nlm.nih.gov/articles/PMC12659466)、[PMC11817002](https://pmc.ncbi.nlm.nih.gov/articles/PMC11817002) | `distal-femoral-osteosarcoma` |
