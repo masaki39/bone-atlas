@@ -78,6 +78,7 @@ export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   flavum: FLAVUM,
   root: { ff7a00: ["Compressed nerve root", "圧迫された神経根"], "*": ["Nerve roots", "神経根"] },
   ossification: ["Ossified ligament", "骨化した靱帯"],
+  oyl: ["Ossified ligament", "骨化した靱帯"],
   dish: ["Ossification along the front of the spine", "椎体の前の骨化"],
   abscess: ["Abscess", "膿瘍"],
   "epidural-abscess": ["Abscess", "膿瘍"],
