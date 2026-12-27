@@ -785,7 +785,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     summary: "肘が外へ反る力で、内側側副靱帯 (赤) と前腕の屈筋が付く内側上顆が、上腕骨からはがれる。肘の内側が開いた瞬間を、左肘の内側の斜め前から見た図。",
     points: [
       "小児の肘の骨折の 11〜20%。9〜14 歳の男子に多い",
-      "約半数は肘の脱臼を伴う。はがれた骨片が関節の中にはさまることがあり (15〜18%)、脱臼が自然に戻ると見落としやすい",
+      "30〜60% は肘の脱臼を伴う。はがれた骨片が関節の中にはさまることがあり (5〜18%)、脱臼が自然に戻ると見落としやすい",
       "内側上顆のすぐうしろを尺骨神経が通る。小指のしびれや力の入りにくさを確かめる",
       "関節にはさまっていなければ、ずれが 2 mm を超えていても 3〜4 週のギプスで、手術と変わらない成績だったという報告がある",
       "ギプスで治すと骨がつかないことが多い (最大 90% という報告) が、症状が出るのは一部",
@@ -805,7 +805,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       summary: "A valgus force pulls the medial epicondyle, where the ulnar collateral ligament (red) and the forearm flexors attach, off the humerus. The left elbow is drawn from the front and inner side at the moment its inner side opens.",
       points: [
         "11–20% of elbow fractures in children, most often in boys aged 9–14 years",
-        "About half come with an elbow dislocation. The fragment can be trapped in the joint (15–18%), and this is easily missed when the dislocation has reduced by itself",
+        "30–60% come with an elbow dislocation. The fragment can be trapped in the joint (5–18%), and this is easily missed when the dislocation has reduced by itself",
         "The ulnar nerve runs just behind the medial epicondyle. Check for numbness of the little finger and weakness of the hand",
         "If the fragment is not trapped, 3–4 weeks in a cast gave results similar to surgery in one report, even with more than 2 mm of displacement",
         "Without surgery the bone often does not unite (up to 90% in one report), but only some of these cause symptoms",

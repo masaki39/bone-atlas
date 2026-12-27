@@ -7,7 +7,33 @@ export interface Reference {
   status: ReferenceStatus;
   /** result of the check in full (Japanese) */
   note: string;
-  sources: { title: string; url: string }[];
+  sources: Source[];
+}
+
+export interface Source {
+  title: string;
+  url: string;
+  /** authors, title, journal and DOI, ready to paste under a figure. Absent for web pages and a few papers */
+  citation?: string;
+  doi?: string;
+}
+
+/** 1 本の書誌情報 (citations.json。`tools/citations.mjs` が作る)。分からない所は "" */
+export interface Citation {
+  authors: string;
+  title: string;
+  journal: string;
+  doi?: string;
+  retracted?: boolean;
+}
+
+/** 「著者. 題名. 雑誌. doi:…」。分からない所は省く */
+export function citationOf(url: string, list: Record<string, Citation>): Pick<Source, "citation" | "doi"> {
+  const id = /\/(PMC\d+)/.exec(url)?.[1];
+  const c = id && Object.hasOwn(list, id) ? list[id] : undefined;
+  if (!c) return {};
+  const parts = [c.authors, c.title, c.journal].filter(Boolean).map((x) => (/[.?!]$/.test(x) ? x : `${x}.`));
+  return { citation: [...parts, ...(c.doi ? [`doi:${c.doi}`] : [])].join(" "), ...(c.doi && { doi: c.doi }) };
 }
 
 /**
@@ -28,10 +54,10 @@ export function referenceStatus(note: string): ReferenceStatus {
 const plain = (s: string) => s.replace(/\*\*/g, "").trim();
 
 /** docs/sources.md を読み、症例の ID ごとに分ける */
-export function parseReferences(markdown: string): Map<string, Reference[]> {
+export function parseReferences(markdown: string, citations: Record<string, Citation> = {}): Map<string, Reference[]> {
   const out = new Map<string, Reference[]>();
   let head = "";
-  let last: Reference["sources"] = [];
+  let last: Source[] = [];
   for (const line of markdown.split("\n")) {
     if (!line.startsWith("| ") || line.startsWith("| 項目 |")) continue;
     const cells = line.replace(/^\|\s*|\s*\|\s*$/g, "").split(/\s*\|\s*/);
@@ -40,7 +66,7 @@ export function parseReferences(markdown: string): Map<string, Reference[]> {
     // 「同 …」は、直前の項目の続き
     const sub = /^同\s+(.+)$/.exec(name);
     if (!sub) head = plain(name);
-    const links = [...source.matchAll(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g)].map(([, title, url]) => ({ title, url }));
+    const links = [...source.matchAll(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g)].map(([, title, url]) => ({ title, url, ...citationOf(url, citations) }));
     const sources = source.startsWith("同上") ? last : links;
     last = sources;
     const row: Reference = { item: sub ? `${head}: ${plain(sub[1])}` : head, value: value === "—" ? "" : plain(value), status: referenceStatus(plain(note)), note: plain(note), sources };
