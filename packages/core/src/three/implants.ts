@@ -593,7 +593,7 @@ export class Implants {
     bursa: new THREE.MeshStandardMaterial({ color: 0xd98a7c, roughness: 0.35, transparent: true, opacity: 0.5, depthWrite: false }),
     bursaFluid: new THREE.MeshStandardMaterial({ color: 0xe6b04e, roughness: 0.4 }),
     crystal: new THREE.MeshStandardMaterial({ color: 0xf08c3c, roughness: 0.85 }),
-    tophus: new THREE.MeshStandardMaterial({ color: 0xe8c65a, roughness: 0.8 }),
+    tophus: new THREE.MeshStandardMaterial({ color: 0xe8c65a, roughness: 0.8, transparent: true, opacity: 0.6 }), // 下の骨の削れが見えるように透かす
     edema: new THREE.MeshStandardMaterial({ vertexColors: true, transparent: true, depthWrite: false, roughness: 0.7 }),
     tgct: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide }),
     drain: new THREE.MeshStandardMaterial({ color: 0x57b6c9, roughness: 0.35 }),

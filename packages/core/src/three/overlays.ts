@@ -508,7 +508,7 @@ export function addDdhOverlay(viewer: AtlasViewer, side: Side, kind: "ihdi" | "t
     const [x, y] = point(g);
     return Array.from({ length: 13 }, (_, i): Vec3 => [x + r * Math.cos((i * Math.PI) / 6), y + r * Math.sin((i * Math.PI) / 6), 0]);
   }, { color: 0xffd666, width: 5 });
-  viewer.addLabel("DDH point", (g) => { const [x, y] = point(g); return [x - s * 16, y - 12, 0]; }, () => (kind === "ihdi" ? (viewer.locale === "ja" ? "H 点" : "H-point") : viewer.locale === "ja" ? "骨端核" : "Ossific nucleus"));
+  viewer.addLabel("DDH point", (g) => { const [x, y] = point(g); return [x + s * 34, y + 20, 0]; }, () => (kind === "ihdi" ? (viewer.locale === "ja" ? "H 点" : "H-point") : viewer.locale === "ja" ? "骨端核" : "Ossific nucleus"));
   return () => {
     for (const id of ids) {
       viewer.removeOverlay(`ddh-${id}`);

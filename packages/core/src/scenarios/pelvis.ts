@@ -396,7 +396,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
     classification: true,
     name_ja: "Young–Burgess 分類 (骨盤輪損傷)",
     name_en: "Young–Burgess classification of pelvic ring injuries",
-    summary: "骨盤輪の損傷を、力の向きで分ける。前後から押されて開く APC、横から押されて閉じる LC、上へずれる VS の 3 つと、それらの混合型がある。前から見た図で、受傷側は左。",
+    summary: "骨盤輪の損傷を、力の向きで分ける。前後から押されて開く APC、横から押されて閉じる LC、上へずれる VS の 3 つと、それらの混合型がある。前から見た図で、受傷側は左。黄色は、腸骨の三日月骨折で仙骨の側に残る骨片。",
     points: ["APC: I 型は恥骨結合の開きが 2.5 cm 未満、II 型は 2.5 cm を超えて仙腸関節の前が開く、III 型は仙腸関節が後ろまで完全に離れる", "LC: 恥骨の枝が横向きに折れるのは共通。I 型は同じ側の仙骨の圧迫骨折、II 型は腸骨の骨折 (三日月骨折)、III 型はさらに反対側が開く", "VS: 半骨盤が上へずれる。恥骨の枝か恥骨結合、仙骨か仙腸関節のどこを通るかはさまざま", "死亡率は LC III 型と APC III 型で高いと報告されている。APC は血管の損傷や出血性ショックを伴いやすく、I 型から III 型へ向かうほど血圧が保ちにくい", "不安定な型 (APC II・III、LC II・III、VS、混合型) は、安定な型 (APC I、LC I) より死亡・腹部の損傷・輸血と結び付きが強い"],
     groups: GROUPS,
     focus: FOCUS,
@@ -411,7 +411,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
     assumptions: ["型を並べて見せるための図で、上から順に進むという意味ではない。混合型は描いていない", "骨片の動く角度と量、骨折線の位置", "恥骨結合の幅は、左右の上縁の目印どうしの距離。このモデルでは正常でも約 13 mm あるので、開いた量は受傷前との差で見る", "靱帯は描いていない"],
     en: {
       name: "Young–Burgess classification of pelvic ring injuries",
-      summary: "Pelvic ring injuries are grouped by the direction of the force: anteroposterior compression (APC) opens the ring, lateral compression (LC) closes it, and vertical shear (VS) shifts one side up. A combined type mixes them. Seen from the front, with the injury on the left.",
+      summary: "Pelvic ring injuries are grouped by the direction of the force: anteroposterior compression (APC) opens the ring, lateral compression (LC) closes it, and vertical shear (VS) shifts one side up. A combined type mixes them. Seen from the front, with the injury on the left. Yellow marks the crescent of ilium that stays with the sacrum.",
       points: ["APC: in type I the symphysis opens less than 2.5 cm; in type II it opens more and the front of the sacroiliac joint gaps; in type III the sacroiliac joint separates completely, front and back", "LC: horizontal fractures of the pubic rami are common to all. Type I adds a crush fracture of the sacrum on the same side, type II a fracture of the ilium (crescent fracture), and type III also opens the opposite side", "VS: one half of the pelvis shifts up. The injury may pass through the rami or symphysis, and through the sacrum or sacroiliac joint", "The highest mortality has been reported in LC III and APC III. APC injuries more often involve vascular injury and hemorrhagic shock, and instability of blood pressure increases from type I to III", "The unstable types (APC II and III, LC II and III, VS, combined) are linked more strongly than the stable ones (APC I, LC I) to death, abdominal injury and transfusion"],
       steps: ["APC I: slight opening of the symphysis", "APC II: front of the sacroiliac joint opens", "APC III: sacroiliac joint fully separated", "LC I: sacral crush fracture", "LC II: crescent fracture", "LC III: opposite side opens", "VS: vertical shift"],
       beforeLabel: "Before the injury",
@@ -842,8 +842,8 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
     focus: LP_FOCUS,
     view: "posterior",
     measures: m("PI", "SS"),
-    before: dissociated,
-    after: { fractures: spinopelvicDissociation(), implants: [...LP_SCREWS, ...bilateralRods()], overlays: ["pelvic"], ghost: ["hip_L", "hip_R"] },
+    before: { ...dissociated, overlays: undefined }, // うしろから見ると PI・SS の線は 1 本に重なる
+    after: { fractures: spinopelvicDissociation(), implants: [...LP_SCREWS, ...bilateralRods()], ghost: ["hip_L", "hip_R"] },
     steps: (before, after) => [
       { ...before, implants: LP_SCREWS, ghost: after.ghost },
       { ...after, implants: LP_SCREWS },
