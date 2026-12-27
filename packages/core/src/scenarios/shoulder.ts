@@ -105,7 +105,7 @@ const cervicalRibbed = (rib: 1 | 2 | 3 | 4, released = false) => outlet({ rib, .
 const WING_FOCUS = ["T1_body_center", "T10_body_center", "greater_tuberosity_L", "greater_tuberosity_R"];
 const winging = (palsy: boolean, m: Parameters<typeof scapularWinging>[1] = {}, more: JointLigamentSpec[] = []): SceneSpec => ({
   fractures: scapularWinging("L", m),
-  soft: { ...none, structures: ["ribs", "first_ribs", "sternum", "serratus_L"], ...(palsy ? { paralyzed: ["serratus_L"] } : {}) },
+  soft: { ...none, structures: ["ribs", "first_ribs", "sternum", "serratus_L"], paralysed: palsy ? ["serratus_L"] : undefined },
   jointLigaments: [{ kind: "longThoracicNerve", side: "L", ...(palsy ? { torn: true } : {}) }, ...more],
 });
 const WINGED = winging(true, { lift: 18, tilt: 12, medial: 16 });
