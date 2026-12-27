@@ -29,6 +29,7 @@ import { matte } from "./matte";
 import { layoutLabels } from "./labels";
 import {
   addAtlantoaxialOverlays, addMcRaeOverlays,
+  addFemoralVersionOverlays,
   addNeckShaftOverlays,
   addPauwelsOverlays,
   addLateralWallOverlays,
@@ -1008,6 +1009,8 @@ export class AtlasViewer {
       case "pauwels2L":
       case "pauwels3L":
         return addPauwelsOverlays(this, "L", Number(kind[7]) as 1 | 2 | 3);
+      case "femoralVersionL":
+        return addFemoralVersionOverlays(this, "L");
       case "neckShaftL":
         return addNeckShaftOverlays(this, "L");
       case "tipApexL":

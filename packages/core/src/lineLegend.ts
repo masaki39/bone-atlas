@@ -46,6 +46,10 @@ export const LINE_LEGEND: Record<OverlayKind, readonly Line[]> = {
     ["ffa940", "Weight-bearing line: femoral head to ankle", "荷重線: 骨頭から足関節"],
     ["40c4ff", "Tibial joint surface", "脛骨の関節面"],
   ],
+  femoralVersionL: [
+    ["ffa940", "Axis of the femoral neck", "大腿骨頸部の軸"],
+    ["40c4ff", "Transverse axis of the knee (through the epicondyles)", "膝の横軸 (内外の上顆を結ぶ線)"],
+  ],
   neckShaftL: [
     ["ffa940", "Axis of the neck", "頸部の軸"],
     ["40c4ff", "Axis of the shaft", "骨幹の軸"],

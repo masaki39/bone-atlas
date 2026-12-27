@@ -5780,6 +5780,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       "かけらが砕けていたり、戻せなかったりするときは、骨軟骨の移植などで面を作り直す",
     ],
     groups: ["femur"],
+    zoom: 1.3,
     focus: OCD_FOCUS,
     hidden: OCD_HIDDEN,
     section: { landmark: "knee_center_L", plane: "coronal", offset: -2, fill: true },
