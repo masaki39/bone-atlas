@@ -66,6 +66,7 @@ const RULES: Rule[] = [
   { ids: ["radial-styloid-fracture", "radial-styloid-screw-fixation"], parts: [["radius_L", 0]], name: ["Radial styloid", "橈骨茎状突起"] },
   { ids: ["volar-barton-fracture", "volar-barton-plating"], parts: [["radius_L", 0]], name: ["Volar rim fragment", "掌側の縁の骨片"] },
   { ids: ["ring-apophysis-fracture", "ring-apophysis-excision"], parts: [["L5", 0]], name: ["Fragment of the vertebral rim", "椎体の縁の骨片"] },
+  { ids: ["lumbosacral-transitional-vertebra", "transitional-process-resection"], parts: [["L5", 0]], name: ["Enlarged transverse process", "大きくなった横突起"] },
 ];
 
 /** 症例 ID → 骨片の色 */

@@ -69,8 +69,8 @@ class HipJoint {
     this.cartilage = mesh("hip-cartilage", COLS + 1, 2 * (ROWS + 1), materials.cartilage);
     this.femurSpurs = mesh("hip-femur-spurs", RING + 1, RADIAL, materials.bone, true);
     this.rimSpurs = mesh("hip-rim-spurs", RING + 1, RADIAL, materials.bone, true);
-    // 断面では骨と同じ色にする
-    this.femurSpurs.userData.bony = this.rimSpurs.userData.bony = true;
+    // 骨にめり込んだ所は、骨の切り口を上に見せる
+    this.femurSpurs.userData.drop = this.rimSpurs.userData.drop = 0.3;
   }
 
   shape(h: HipShape): void {
@@ -140,7 +140,7 @@ class HipJoint {
 export class HipJoints {
   readonly group = new THREE.Group();
   private readonly cartilageMaterial = MATERIALS.disc();
-  private readonly boneMaterial = MATERIALS.ossification();
+  private readonly boneMaterial = MATERIALS.spur();
   private readonly opacity = this.cartilageMaterial.opacity;
   private readonly joints: HipJoint[];
 
