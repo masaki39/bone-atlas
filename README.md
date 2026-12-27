@@ -37,6 +37,7 @@ No install and no build. This is a complete example:
 | `view` | `left`, `right`, `anterior`, `posterior`, `superior`, `inferior` |
 | `lang` | `en` or `ja` (default: the `lang` of the page) |
 | `loop` | repeats the animation |
+| `plain` | the picture only: no name, labels, measured values or measurement lines (the credit stays) |
 
 The size is set with CSS (`bone-atlas { height: 600px }`, 480 px by default). The credit to BodyParts3D is drawn on it; keep it visible.
 

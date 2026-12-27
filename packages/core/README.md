@@ -88,7 +88,7 @@ viewer.frameScenes([plif.before, plif.after], plif.focus); // camera that fits b
 viewer.setSection({ landmark: "L5_sup_post", toward: "L5_sup_ant", offset: 3, fill: true }); // axial cut along the L5 endplate
 ```
 
-`viewer.capture()` returns a canvas with the current picture, labels included (`snapshot()` leaves the labels out). Pass a canvas of your own to draw into it again and again, for example to record a video with `captureStream()` and `MediaRecorder`. With `{ size: [w, h], square: true }` a framed subject fills a panel of another shape, and `viewer.loading` tells whether models of extra structures are still on their way. `viewer.setPixelRatio(3)` makes the picture sharper, `setPixelRatio(null)` follows the screen again.
+`viewer.capture()` returns a canvas with the current picture, labels included (`snapshot()` leaves the labels out). Pass a canvas of your own to draw into it again and again, for example to record a video with `captureStream()` and `MediaRecorder`. With `{ size: [w, h], square: true }` a framed subject fills a panel of another shape, and `viewer.loading` tells whether models of extra structures are still on their way. `viewer.setPixelRatio(3)` makes the picture sharper, `setPixelRatio(null)` follows the screen again. `viewer.setAnnotations(false)` hides the labels and the measurement lines, on screen and in the picture.
 
 `viewer.exportGlb(name)` returns what is on screen as a GLB file (`Uint8Array`), to turn around in PowerPoint (*Insert > 3D Models*) or open in other 3D software. Bones that run off the screen are cut at its edge and closed, and sections stay cut. Labels and measurement lines are left out. The credit is written into the file; show it next to the model too.
 
@@ -131,7 +131,7 @@ Code: MIT. Models, landmark data, case text, pictures and videos: CC BY 4.0. See
 - 色: `caseLegend(scenario)` で、図の色が何を表すかを英日で引ける
 - シナリオ: `SCENARIOS` に 916 件 (前 → 後のアニメーション、要点、計測項目つき)。`category` (種類)・`topic` (小分類)・`region` (部位) で分類し、`groupScenarios()` で分類ごと、`groupByRegion()` で部位ごとにまとめる。`searchScenarios("TKA")` で検索 (略語・俗称も可。`named` が名前に合うもの、`close` は合うものがないときの近い症例、`mentioned` は説明の中に出るもの)、`relatedScenarios(id)` で疾患とその手術を、`classificationLinks(id)` で疾患とその分類をたどれる
 - 描画: 変化があったときだけ描く。three.js のオブジェクトを直接変えたら `viewer.requestRender()` を呼ぶ (毎フレーム描くには `{ continuous: true }`)
-- 画像・動画: `viewer.capture()` で、ラベルも入った今の画面を 2D のキャンバスに写す (同じキャンバスを渡して毎フレーム描けば `MediaRecorder` で録画できる)。モデルのクレジットを添える
+- 画像・動画: `viewer.capture()` で、ラベルも入った今の画面を 2D のキャンバスに写す (同じキャンバスを渡して毎フレーム描けば `MediaRecorder` で録画できる)。モデルのクレジットを添える。`viewer.setAnnotations(false)` で、文字と作図の線を消して絵だけにできる
 - 3D モデルの書き出し: `viewer.exportGlb(name)` で、画面に見えている立体を glb にする (PowerPoint の「3D モデル」など)。画面の外へ続く骨は縁で切ってふたをし、断面も切る。文字と作図の線は入らない
 - 途中で止める: `viewer.seekScene(before, after, 0.4)` (0–1)。スライダーから続けて呼ぶときは同じ `before` / `after` のオブジェクトを渡す (作り直しが起きない)
 

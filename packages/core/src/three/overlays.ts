@@ -1,6 +1,6 @@
 import { ddhLines, hPoint } from "../ddhGrades";
-import { acromiohumeralDistance, atlantodentalInterval, densAboveMcRae, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, endplateTilt, femoralAnteversion, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio, meyerdingGrade, slipPercent, SLIP_NOISE } from "../measures";
-import { fromLocal } from "../anatomy";
+import { acromiohumeralDistance, atlantodentalInterval, densAboveMcRae, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, endplateTilt, femoralAnteversion, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, localKyphosis, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio, meyerdingGrade, slipPercent, SLIP_NOISE } from "../measures";
+import { endplateKey, fromLocal } from "../anatomy";
 import { ao31AFracture, FEMORAL_LEAN, LATERAL_WALL, lateralWallEnd, lateralWallThickness, limbAxes, PAUWELS_ANGLES, PAUWELS_CENTER, tipApexDistance, type PauwelsType } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
 import { add, distance, dot, length, midpoint, normalize, scale, sub } from "../vec";
@@ -148,6 +148,14 @@ export function addSagittalCobbOverlays(viewer: AtlasViewer, id: string, upper: 
 /** 胸椎後弯 (T4–T12)。 */
 export const addKyphosisOverlays = (viewer: AtlasViewer) =>
   addSagittalCobbOverlays(viewer, "TK", "T4_sup", "T12_inf", (g) => `TK ${thoracicKyphosis(g).toFixed(1)}°`, 0x73d13d);
+
+/** 局所後弯 (上の椎体の上面と、下の椎体の下面)。負は前弯 */
+export const addLocalKyphosisOverlays = (viewer: AtlasViewer, upper: string, lower: string) =>
+  addSagittalCobbOverlays(viewer, "LK", `${upper}_sup`, `${endplateKey(lower)}_inf`, (g) => {
+    const v = localKyphosis(g, upper, lower);
+    const ja = viewer.locale === "ja";
+    return `${Math.abs(v) < 0.5 ? (ja ? "角度" : "Angle") : v < 0 ? (ja ? "前弯" : "Lordosis") : ja ? "後弯" : "Kyphosis"} ${Math.abs(v).toFixed(0)}° (${upper}–${lower})`;
+  }, 0x73d13d);
 
 /** 頸椎前弯 (C2–C7) と cSVA。 */
 export function addCervicalOverlays(viewer: AtlasViewer): () => void {

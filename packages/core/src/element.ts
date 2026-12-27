@@ -14,7 +14,7 @@ const STYLE = `:host{display:block;position:relative;height:480px;background:#0f
 #still{display:none}
 @media print{#still:not([hidden]){display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#still:not([hidden])~*{display:none}}
 #label{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:6px;background:#000a;font-weight:600;pointer-events:none}
-#label:empty{display:none}
+#label:empty,:host([plain]) #label:not(.notice){display:none}
 #credit{position:absolute;left:0;bottom:0;padding:2px 8px;font-size:10px;color:#c4cad1;background:#0009;pointer-events:none}`;
 
 /** 同時に動かしておく数。ブラウザの WebGL の上限 (Chrome で 16) を超えると古いものから消えるので、見えていないものを片付ける */
@@ -29,6 +29,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
  *   view   anterior / posterior / left / right / superior / inferior
  *   lang   en / ja (省略するとページの lang)
  *   loop   付けると繰り返し再生する
+ *   plain  付けると、文字 (症例の名前・部品の名前・計測値) と作図の線を消して絵だけにする。クレジットは残る
  * 画面の近くに来てから読み込み、見えてから再生する (隠れたスライドの中にあれば、開いたときに始まる)。また見えると、はじめから再生する。
  * window.BONE_ATLAS_DATA (data.js) があればそれを使い、ネットワークには出ない。なければ load() で読む。
  * picture は、3D を描けない環境 (WebGL が使えない) と印刷 (PDF) で代わりに見せる画像の URL。phase は before と after、ほかはすべての段階。
@@ -52,7 +53,7 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
   const seen = watch("-5%", (el, inside) => el.setSeen(inside));
 
   class BoneAtlasElement extends HTMLElement {
-    static observedAttributes = ["case", "phase", "view", "lang", "loop"];
+    static observedAttributes = ["case", "phase", "view", "lang", "loop", "plain"];
     /** 中で使っているビューア。画面の近くに来るまでと、離れて片付けたあとは undefined */
     viewer?: AtlasViewer;
     private run = 0;
@@ -158,6 +159,7 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
       console.error(e);
       this.asleep = true;
       const label = this.shadowRoot?.getElementById("label");
+      if (label) label.className = "notice";
       if (label) label.textContent = e instanceof Error ? e.message : String(e);
     }
 
@@ -179,6 +181,7 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
         this.viewer ??= new AtlasViewer(root.getElementById("view")!, { background: null, locale });
       } catch (e) {
         console.error(e);
+        label.className = "notice";
         label.textContent = locale === "ja" ? "このブラウザでは 3D を表示できません (WebGL が使えません)" : "This browser cannot show 3D (WebGL is off)";
         if (!picture) return;
         const img = document.createElement("img");
@@ -200,6 +203,8 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
       const data = await atlas();
       if (stale()) return;
       viewer.setLocale(locale);
+      viewer.setAnnotations(!this.hasAttribute("plain"));
+      label.className = "";
       // この症例に出る部位の骨だけを読む (全部で 3.3 MB、手の症例なら 0.5 MB)。すべてを読んだときと絵は変わらない
       await viewer.load(data, { groups: s.groups });
       if (stale()) return;

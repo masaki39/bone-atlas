@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
-/** 図だけのページ。iframe で貼る。属性 (phase・view・lang・loop) は URL の引数で渡し、画面の側で読む (ページは症例ごとに 1 つで済む) */
+/** 図だけのページ。iframe で貼る。属性 (phase・view・lang・loop・plain) は URL の引数で渡し、画面の側で読む (ページは症例ごとに 1 つで済む) */
 export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const s = Object.hasOwn(SCENARIO_BY_ID, id) ? SCENARIO_BY_ID[id] : undefined;
@@ -27,7 +27,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
 <noscript><img src="${SITE}/media/${id}/all.png" alt="${esc(s.text.en.name)}" style="width:100%"></noscript>
 <script>
 const el = document.querySelector("bone-atlas");
-for (const [k, v] of new URLSearchParams(location.search)) if (["phase", "view", "lang", "loop"].includes(k)) el.setAttribute(k, v);
+for (const [k, v] of new URLSearchParams(location.search)) if (["phase", "view", "lang", "loop", "plain"].includes(k)) el.setAttribute(k, v);
 if (el.lang) document.documentElement.lang = el.lang;
 </script>
 <script type="module" src="${CDN}"></script>

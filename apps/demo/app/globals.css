@@ -143,6 +143,7 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .tool-group:last-child { margin-left: auto; }
 .tools button { font-size: 13px; padding: 3px 10px; }
 .tool-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+.toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; font-size: 13px; cursor: pointer; }
 /* つながったボタン (視点) */
 .segmented { display: flex; }
 .segmented button { border-radius: 0; margin-left: -1px; }

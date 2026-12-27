@@ -20,7 +20,7 @@ ${embedCode("pso")}
 
 - \`case\`: a case ID (see Find a case). The ID is also the last part of a case page's URL (${SITE}${casePath("pso")}).
 - \`phase\`: \`before\`, \`after\` or \`0\`-\`100\` (percent). Without it the case plays from before to after. Every \`stages[].phase\` in the case's JSON works here.
-- \`view\`: \`left\`, \`right\`, \`anterior\`, \`posterior\`, \`superior\`, \`inferior\`. \`lang\`: \`en\` or \`ja\`. \`loop\`: repeats. A script can change any attribute later (buttons for the stages: \`el.setAttribute("phase", "50")\`).
+- \`view\`: \`left\`, \`right\`, \`anterior\`, \`posterior\`, \`superior\`, \`inferior\`. \`lang\`: \`en\` or \`ja\`. \`loop\`: repeats. \`plain\`: no labels, names or measurement lines, for adding your own text. A script can change any attribute later (buttons for the stages: \`el.setAttribute("phase", "50")\`).
 - Any number of them can go on one page: each loads when it comes near the screen and starts to play when it is seen (on a hidden slide, when the slide opens). The script tag is needed once. Saved as a PDF from Chrome, each becomes a still picture.
 - Where only a link or an iframe works (Notion, Google Sites, Moodle): ${SITE}${embedPath("pso")}. The attributes above work as URL parameters (\`?phase=after&lang=ja\`).
 - The size is set with CSS (\`bone-atlas { height: 600px }\`). The name of the stage and both credits are shown inside. The measured values are not: take them from the JSON below.

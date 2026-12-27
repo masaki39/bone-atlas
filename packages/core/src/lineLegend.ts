@@ -2,7 +2,7 @@
  * 作図の線の色の意味 (`three/overlays.ts` が引く線)。種類を足したら、ここにも色と名前を書く
  * (`test/legend.test.ts` が、描いている色と合っているかを確かめる)。
  */
-import type { OverlayKind } from "./scene";
+import { KYPHOSIS_RANGES, type OverlayKind } from "./scene";
 
 /** 色 (`rrggbb`)・英語・日本語 */
 type Line = readonly [color: string, en: string, ja: string];
@@ -22,6 +22,7 @@ const ddh = (point: Line): readonly Line[] => [["7fb4ff", "Reference lines on th
 const capitellum: Line = ["ffd666", "Center of the capitellum", "上腕骨小頭の中心"];
 
 export const LINE_LEGEND: Record<OverlayKind, readonly Line[]> = {
+  ...(Object.fromEntries(KYPHOSIS_RANGES.map((r) => [`LK-${r}`, [["73d13d", "Local kyphosis: endplates above and below", "局所後弯: 上下の終板"]]])) as unknown as Record<`LK-${(typeof KYPHOSIS_RANGES)[number]}`, readonly Line[]>),
   pelvic: [
     ["ffa940", "Pelvic incidence (PI)", "骨盤形態角 (PI)"],
     ["40c4ff", "S1 endplate and sacral slope (SS)", "S1 の上面と仙骨傾斜角 (SS)"],

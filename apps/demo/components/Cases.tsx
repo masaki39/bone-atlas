@@ -374,8 +374,11 @@ export function Cases() {
 
   // ---------------------------------------------------------------- 画像・動画の保存
 
+  /** 骨の名前・計測値・作図の線を見せるか。保存する画像と動画もこれに従う */
+  const [annotated, setAnnotated] = useState(true);
+  useEffect(() => viewer?.setAnnotations(annotated), [viewer, annotated]);
   const captionRef = useRef({ title: "", phase: "", credit: CREDIT });
-  captionRef.current = { title: tx.name, phase: phaseText, credit: CREDIT };
+  captionRef.current = { title: annotated ? tx.name : "", phase: phaseText, credit: CREDIT };
 
   const [imageWidth, setImageWidth] = useState<ImageWidth>(null);
   const [transparent, setTransparent] = useState(false);
@@ -624,6 +627,9 @@ export function Cases() {
                 ))}
               </div>
               <button onClick={fit} title={t("Fit the bones to the window", "骨を画面に収める")}><Icon name="fit" /> {t("Fit", "合わせる")}</button>
+              <label className="toggle" title={t("Show the labels, measured values and measurement lines. Saved pictures and videos follow this", "部品の名前・計測値・作図の線を見せる。保存する画像と動画も同じになる")}>
+                <input type="checkbox" checked={annotated} onChange={(e) => setAnnotated(e.target.checked)} /> {t("Text and lines", "文字と線")}
+              </label>
             </div>
             <div className="tool-group">
               <button className="shortcut-help" onClick={openHelp} title={t("Keyboard shortcuts (?)", "キーボード操作 (?)")} aria-label={t("Keyboard shortcuts", "キーボード操作")}><Icon name="keyboard" /></button>
