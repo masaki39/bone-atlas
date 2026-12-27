@@ -105,7 +105,7 @@ export function Comments({ page, target = "", context, comments, placeholder }: 
       {all === null && !error && <div className="muted small">{t("Loading…", "読み込み中…")}</div>}
       {open.length > 0 && (
         <>
-          <h4>{t("Open", "未対応")}</h4>
+          <h3>{t("Open", "未対応")}</h3>
           <ul>{open.map(item)}</ul>
         </>
       )}

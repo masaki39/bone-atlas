@@ -129,7 +129,8 @@ export default function EditorPage() {
         <AtlasCanvas onReady={onReady} />
       </div>
       <aside className="panel">
-        <h3>{t("Bone group", "骨のグループ")}</h3>
+        <h1>{t("Fix landmarks", "ランドマークの修正")}</h1>
+        <h2>{t("Bone group", "骨のグループ")}</h2>
         <div className="row">
           {atlas?.manifest.groups.map((g) => (
             <button key={g.id} className={group === g.id ? "active" : ""} onClick={() => { setGroup(g.id); setSelected(null); }}>
@@ -137,14 +138,14 @@ export default function EditorPage() {
             </button>
           ))}
         </div>
-        <h3>{t("View", "視点")}</h3>
+        <h2>{t("View", "視点")}</h2>
         <div className="row">
           {VIEWS.map(([v, en, ja]) => (
             <button key={v} onClick={() => viewer?.setView(v)}>{t(en, ja)}</button>
           ))}
         </div>
 
-        <h3>{t("How to", "使い方")}</h3>
+        <h2>{t("How to", "使い方")}</h2>
         <p className="muted" style={{ margin: 0 }}>
           {t("Click or tap near a dot, or use the list, to pick a landmark. Then click the bone surface to move it. Choose it again in the list to let go. Drag to rotate; scroll or pinch to zoom.", "点の近くをクリック (タップ) するか、一覧からランドマークを選びます。続けて骨の表面をクリックすると、そこへ移動します。一覧でもう一度選ぶと解除します。ドラッグで回転、ホイールか 2 本指で拡大。")}
         </p>
@@ -157,7 +158,7 @@ export default function EditorPage() {
         {/* 位置を直すほどでない指摘や、骨・計測への指摘もここから Issue にできる */}
         <Comments page="/editor" target={selected ?? group} comments={comments} />
 
-        <h3>{t("Landmarks", "ランドマーク")} ({landmarks.length})</h3>
+        <h2>{t("Landmarks", "ランドマーク")} ({landmarks.length})</h2>
         <ul className="lm-list">
           {landmarks.map((l) => (
             <li key={l.id} className={selected === l.id ? "selected" : ""} onClick={() => setSelected(selected === l.id ? null : l.id)}>
