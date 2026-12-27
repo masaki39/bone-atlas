@@ -47,6 +47,7 @@ import {
   addSvaOverlays,
 } from "./overlays";
 import { Rig } from "./rig";
+import { sceneToGlb } from "./exportGlb";
 import { SectionCaps } from "./section";
 import { SoftTissue } from "./soft";
 import { Structures } from "./structures";
@@ -1610,6 +1611,23 @@ export class AtlasViewer {
       this.resize();
       this.captureSize = null;
     }
+  }
+
+  /**
+   * 今の画面に見えている立体を glb (glTF 2.0) にする。PowerPoint の「3D モデル」などに入れて回せる。画面の外へ続く骨は画面の縁で切り、
+   * 断面もそのまま切る。文字と作図の線は入らない。The BodyParts3D credit is written into the file; show it next to the model as well.
+   */
+  exportGlb(name = "bone-atlas"): Uint8Array<ArrayBuffer> {
+    this.draw(); // 断面のふたを今の形に合わせる
+    this.camera.updateMatrixWorld();
+    const target = this.controls.target;
+    const half = this.camera.position.distanceTo(target) * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) / this.camera.zoom;
+    const frame = [half * this.camera.aspect, half].flatMap((r, i) => [1, -1].map((s) => {
+      const n = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, i).multiplyScalar(s);
+      return { n: n.toArray() as Vec3, d: n.dot(target) + r, cap: true };
+    }));
+    const section = this.renderer.clippingPlanes.map((p) => ({ n: p.normal.clone().negate().toArray() as Vec3, d: p.constant }));
+    return sceneToGlb(this.scene, { frame, section, center: target.toArray() as Vec3, name, copyright: `bone-atlas (https://bone-atlas.masaki39.net), CC BY 4.0. 3D models: ${this.atlas?.manifest.attribution ?? "BodyParts3D"}` });
   }
 
   /** 背景だけを変えて描き、画素を読む */
