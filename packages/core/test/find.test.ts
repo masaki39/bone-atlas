@@ -41,7 +41,7 @@ describe("searchScenarios", () => {
     const { named, mentioned } = searchScenarios("schatzker");
     expect([...named, ...mentioned].map((s) => s.id)).toContain("tibial-plateau-fracture");
     // 短い英字の語は、説明文の中の別の語 (that など) に当たらない
-    for (const [uk, us] of [["tumour", "tumor"], ["haematoma", "hematoma"], ["paediatric", "pediatric"], ["immobilisation", "immobilization"]])
+    for (const [uk, us] of [["tumour", "tumor"], ["haematoma", "hematoma"], ["paediatric", "pediatric"], ["immobilisation", "immobilization"], ["manoeuvre", "maneuver"], ["paralysed", "paralyzed"], ["hypophosphataemia", "hypophosphatemia"]])
       expect(searchScenarios(uk), uk).toEqual(searchScenarios(us));
     expect(ids("tumour").length).toBeGreaterThan(0);
     const all = searchScenarios("THA");
@@ -101,7 +101,7 @@ describe("classificationLinks", () => {
   });
 
   it("writes the English text with US spelling", () => {
-    const uk = /\b\w*(tumour|colour|centre|fibre|haemat|oedema|anaesth|paediatr|(immob|mob|stab)ilis(e|ing|ation))\w*/i;
+    const uk = /\b\w*(tumour|colour|centre|fibre|haemat|oedema|anaesth|paediatr|(immob|mob|stab|fert)ilis(e|ing|ation)|haemo|aemia|neighbour|favour|manoeuv|paralys(e|ing)|(random|cauter|morsel)is|modell|bevell|ageing)\w*/i;
     const found = SCENARIOS.flatMap((s) => JSON.stringify(s.text.en).match(uk)?.[0] ?? []);
     expect(found).toEqual([]);
     expect([...atlas.landmarks.values()].filter((l) => uk.test(l.name_en)).map((l) => l.id)).toEqual([]);

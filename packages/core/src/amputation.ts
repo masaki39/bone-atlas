@@ -18,11 +18,11 @@ const R = Math.SQRT1_2;
 const BEVEL: CutPlane = { n: [0, -R, R], k: R * (24 - (TRANSTIBIAL.tibia + TRANSTIBIAL.bevel)) };
 const gone = (bone: string, side: Side): FractureSpec => ({ bone: `${bone}_${side}`, fragments: [{ planes: [], removed: true }] });
 
-/** 下腿切断。bevelled: 脛骨の前の角を斜めに落とした状態 */
-export function transtibialAmputation(side: Side, bevelled = true): FractureSpec[] {
+/** 下腿切断。beveled: 脛骨の前の角を斜めに落とした状態 */
+export function transtibialAmputation(side: Side, beveled = true): FractureSpec[] {
   const { tibia, fibula } = TRANSTIBIAL;
   return [
-    { bone: `tibia_${side}`, osteotomy: true, fragments: [below(tibia), ...(bevelled ? [{ planes: [BEVEL], removed: true }] : []), { planes: [] }] },
+    { bone: `tibia_${side}`, osteotomy: true, fragments: [below(tibia), ...(beveled ? [{ planes: [BEVEL], removed: true }] : []), { planes: [] }] },
     { bone: `fibula_${side}`, frame: `tibia_${side}`, osteotomy: true, fragments: [below(fibula), { planes: [] }] },
     ...footMoved(side, { planes: [], removed: true }),
   ];

@@ -36,7 +36,7 @@ const septicFacet = (cleared = false): SceneSpec => withRoots({
   },
 }, ["L4", "L5"], [{ root: "L5", by: "recess", side: "L" }]);
 const FACET_WINDOW: SceneSpec["cuts"] = [{ bone: "L4", kind: "laminotomy", side: "L", part: "inferior" }, { bone: "L5", kind: "laminotomy", side: "L", part: "superior" }];
-const FACET_VIEW = { groups: LUMBAR, hidden: ["hip_L", "hip_R", "sacrum"], focus: ["L4"], view: "superior", section: { landmark: "L4_inf_post", offset: 1, fill: true }, measures: [] } satisfies Partial<ScenarioDef>;
+const FACET_VIEW = { groups: LUMBAR, hidden: ["hip_L", "hip_R", "sacrum"], focus: ["L4"], view: "superior", section: { landmark: "L4_inf_post", offset: 4, fill: true }, measures: [] } satisfies Partial<ScenarioDef>;
 
 /** Lee 分類。L4/5 の左の椎間孔の断面に根を描く */
 const lee = (grade: LeeGrade): SceneSpec => ({ soft: { cord: false }, implants: [{ kind: "foramenSection", grade }] });
@@ -564,7 +564,7 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
       points: [
         "A lamina is removed between L4 and S1 and the dura is opened in the midline. The filum is found under the microscope",
         "It is stimulated electrically before division. No response in the leg or anal muscles shows that it is not a nerve root",
-        "The filum is cauterised and divided, and the dura is closed watertight",
+        "The filum is cauterized and divided, and the dura is closed watertight",
         "Pain and weakness are reported to improve in 60–80%. Bladder trouble recovers less often",
         "In a series of 95 children, bladder tests improved in 48% and leg function in 42% of those with symptoms. Complications occurred in 12%, all managed without invasive treatment",
         "Fluid leaks in 5–15%. Scarring can tether the cord again",

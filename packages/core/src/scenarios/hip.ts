@@ -1278,7 +1278,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "手術前",
     afterLabel: "置換後",
     assumptions: [STEP_ASSUMPTION, "沈みこむ深さ (20 mm) と向き", "移植骨は、カップと寛骨臼の底のあいだを埋める形とした", "カップ・ステム・骨頭の形と寸法、頸部を切る高さ"],
-    en: { name: "Total hip arthroplasty for protrusio acetabuli (left, medial bone graft)", summary: "The removed femoral head is morselised and packed into the sunken acetabular floor (orange). The cup is then placed in its natural position, moving the hip center back laterally. The pelvis is shown see-through from the front.", points: ["The deeply set head is hard to dislocate, and force can cause a fracture. The neck may be cut first and the head removed afterwards", "The thin floor is not reamed deeply. The rim is reamed so that the cup is supported at the periphery", "The medial defect is packed with bone made from the removed femoral head", "Restoring the natural hip center is recommended, although one series found similar results when the cup was well fixed but slightly medial", "A reinforcement component is used when the rim is too deficient to support the cup", "In 129 hips treated with bone graft and a cemented cup, 93.1% had not needed cup revision at 15 years"], beforeLabel: "Before surgery", afterLabel: "Replaced", steps: ["Cut the neck, remove the head and retract the femur", "Pack the sunken floor with bone from the femoral head", "Insert the cup so that it is held at the acetabular rim", "Insert the stem and fit the head", "Reduce the hip and check leg length and stability"], assumptions: [STEP_ASSUMPTION_EN, "The depth (20 mm) and direction of the protrusion", "The graft is drawn as filling the space between the cup and the acetabular floor", "The shape and size of the cup, stem and head, and the level of the neck cut"] },
+    en: { name: "Total hip arthroplasty for protrusio acetabuli (left, medial bone graft)", summary: "The removed femoral head is morselized and packed into the sunken acetabular floor (orange). The cup is then placed in its natural position, moving the hip center back laterally. The pelvis is shown see-through from the front.", points: ["The deeply set head is hard to dislocate, and force can cause a fracture. The neck may be cut first and the head removed afterwards", "The thin floor is not reamed deeply. The rim is reamed so that the cup is supported at the periphery", "The medial defect is packed with bone made from the removed femoral head", "Restoring the natural hip center is recommended, although one series found similar results when the cup was well fixed but slightly medial", "A reinforcement component is used when the rim is too deficient to support the cup", "In 129 hips treated with bone graft and a cemented cup, 93.1% had not needed cup revision at 15 years"], beforeLabel: "Before surgery", afterLabel: "Replaced", steps: ["Cut the neck, remove the head and retract the femur", "Pack the sunken floor with bone from the femoral head", "Insert the cup so that it is held at the acetabular rim", "Insert the stem and fit the head", "Reduce the hip and check leg length and stability"], assumptions: [STEP_ASSUMPTION_EN, "The depth (20 mm) and direction of the protrusion", "The graft is drawn as filling the space between the cup and the acetabular floor", "The shape and size of the cup, stem and head, and the level of the neck cut"] },
   },
   {
     id: "femoral-head-osteonecrosis",
@@ -3198,7 +3198,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       summary: "The nail is left in place and a plate is added on the lateral side to stop rotational play. The screws pass in front of and behind the nail.",
       points: [
         "Used for nonunion without infection, to stop motion at the fracture. The nail stays in, so length and alignment are kept",
-        "In a review of 21 papers, 99.8% united after augmentation plating and 74% after exchange for a larger nail. In a randomised trial the difference at 12 months was smaller: 100% against 89.65%",
+        "In a review of 21 papers, 99.8% united after augmentation plating and 74% after exchange for a larger nail. In a randomized trial the difference at 12 months was smaller: 100% against 89.65%",
         "Fibrous tissue is removed from the fracture and the flared callus is trimmed for the plate. The trimmed bone can be used as graft",
         "Bone graft, for example from the iliac crest, is often added in atrophic nonunion",
         "Exchange nailing reams the canal further and uses a nail about 1–2 mm thicker, without opening the fracture",
@@ -3375,7 +3375,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     topic: "correction",
     region: "hip",
     name_ja: "外傷性股関節後方脱臼の徒手整復 (左、Allis 法)",
-    name_en: "Closed reduction of a traumatic posterior hip dislocation (left, Allis manoeuvre)",
+    name_en: "Closed reduction of a traumatic posterior hip dislocation (left, Allis maneuver)",
     summary: "骨頭が寛骨臼のうしろの上に外れている。膝を曲げたまま股関節を 90° まで曲げ、大腿骨を前へ引き上げて、骨頭を寛骨臼に戻す。左の外側から見た図。",
     points: [
       "外傷性の脱臼の大半 (約 95%) は後方。脚は屈曲・内転・内旋し、短く見える",
@@ -3397,7 +3397,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     afterLabel: "整復後",
     assumptions: [STEP_ASSUMPTION, "脱臼した骨頭の位置と下肢の角度 (屈曲 25°・内転 12°・内旋 30°)", "整復の途中での骨頭の通り道", "坐骨神経・関節包・筋と、下腿は描いていない"],
     en: {
-      name: "Closed reduction of a traumatic posterior hip dislocation (left, Allis manoeuvre)",
+      name: "Closed reduction of a traumatic posterior hip dislocation (left, Allis maneuver)",
       summary: "The head lies behind and above the acetabulum. With the knee bent, the hip is flexed to 90° and the femur is pulled forward to bring the head back into the socket. Seen from the left side.",
       points: [
         "Most traumatic dislocations (about 95%) are posterior. The limb is flexed, adducted, internally rotated and looks short",
@@ -3444,7 +3444,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
         "External rotation of a flexed, abducted hip drives the head downward (obturator type). In extension it goes upward (pubic type)",
         "The head can be dented against the edge of the bone (15–35%). CT after the reduction looks for a dent, a fracture and fragments in the joint",
         "Aim to reduce within 6 hours to lower the risk of osteonecrosis. Rule out a femoral neck fracture beforehand",
-        "There is no single agreed manoeuvre. If the head does not go back, options include briefly exaggerating the external rotation to free it, or open reduction",
+        "There is no single agreed maneuver. If the head does not go back, options include briefly exaggerating the external rotation to free it, or open reduction",
       ], steps: ["Hold the pelvis and pull along the femur, keeping the hip flexed and abducted", "Adduct gently under traction to bring the head outside the anteroinferior rim", "Add internal rotation so that the head returns to the socket", "Extend the hip slowly, keeping the traction"], beforeLabel: "Dislocated", afterLabel: "Reduced", assumptions: [STEP_ASSUMPTION_EN, "The position of the dislocated head and the angles of the limb (35° flexion, 40° abduction, 40° external rotation)", "The path of the head during the reduction", "A dent in the head, the capsule, the muscles, the femoral vessels and nerve and the lower leg are not drawn"] },
   },
   {
@@ -4089,7 +4089,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "羊飼いの杖変形",
     assumptions: ["曲がりの角度と範囲、病巣の広さ", "骨の膨らみと、皮質が薄くなる変化は描いていない"],
-    en: { name: "Fibrous dysplasia of the femur (left, shepherd's crook deformity)", summary: "Bone is replaced by fibrous tissue and immature bone and becomes weak (purple-gray). Body weight bows the proximal femur outwards, reducing the neck-shaft angle and shortening the leg. The left femur is seen from the front.", points: ["It is caused by a GNAS mutation that arises after fertilisation, so it is not inherited", "Disease in a single bone is more common and is often found by chance. Disease in several bones is more likely to deform", "The combination with skin pigmentation and endocrine disease is called McCune-Albright syndrome", "A shepherd's crook deformity was present in 9 of 75 proximal femoral lesions, more often when several bones were involved", "Deformity tends to progress when the neck-shaft angle is below 120°"], beforeLabel: "Normal", afterLabel: "Shepherd's crook deformity", assumptions: ["The angle and extent of the bow and the size of the lesion", "Expansion of the bone and thinning of the cortex are not drawn"] },
+    en: { name: "Fibrous dysplasia of the femur (left, shepherd's crook deformity)", summary: "Bone is replaced by fibrous tissue and immature bone and becomes weak (purple-gray). Body weight bows the proximal femur outwards, reducing the neck-shaft angle and shortening the leg. The left femur is seen from the front.", points: ["It is caused by a GNAS mutation that arises after fertilization, so it is not inherited", "Disease in a single bone is more common and is often found by chance. Disease in several bones is more likely to deform", "The combination with skin pigmentation and endocrine disease is called McCune-Albright syndrome", "A shepherd's crook deformity was present in 9 of 75 proximal femoral lesions, more often when several bones were involved", "Deformity tends to progress when the neck-shaft angle is below 120°"], beforeLabel: "Normal", afterLabel: "Shepherd's crook deformity", assumptions: ["The angle and extent of the bow and the size of the lesion", "Expansion of the bone and thinning of the cortex are not drawn"] },
   },
   {
     id: "shepherds-crook-correction",

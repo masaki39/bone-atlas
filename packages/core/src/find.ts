@@ -26,7 +26,7 @@ export function groupByRegion(list: readonly Scenario[] = SCENARIOS): RegionGrou
 /** 全角・半角、大文字・小文字、ひらがな・カタカナの違いを無視する。 */
 /** 英式のつづりで打っても見つかるように、両方を米式にそろえる */
 const BRITISH: [RegExp, string][] = [
-  [/(tum|col|lab)our/g, "$1or"],
+  [/(tum|col|lab|neighb|fav)our/g, "$1or"],
   [/(cent|fib|met)re/g, "$1er"],
   [/haem/g, "hem"],
   [/oedem/g, "edem"],
@@ -35,7 +35,11 @@ const BRITISH: [RegExp, string][] = [
   [/anaesth/g, "anesth"],
   [/paed/g, "ped"],
   [/ischaem/g, "ischem"],
-  [/(bil|al)is(e|ing|ation)/g, "$1iz$2"],
+  [/aemia/g, "emia"],
+  [/manoeuvre/g, "maneuver"],
+  [/paralys(e|ing)/g, "paralyz$1"],
+  [/bevell/g, "bevel"],
+  [/(bil|al|random|cauter|morsel)is(e|ing|ation)/g, "$1iz$2"],
 ];
 const american = (s: string) => BRITISH.reduce((t, [from, to]) => t.replace(from, to), s);
 const normalize = (s: string) =>

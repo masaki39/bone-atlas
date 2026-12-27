@@ -52,7 +52,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     "Cervical lordosis, thoracic kyphosis and lumbar lordosis balance each other, and the C7 plumb line falls over the sacrum. As lordosis is lost with age, SVA moves forward.",
     ["PI−LL < 10°, SVA < 40 mm, PT < 20° (SRS-Schwab)", "Pelvic retroversion and knee flexion can make SVA look smaller. TPA combines trunk inclination and pelvic retroversion, so it also picks up deformity hidden by compensation"],
     "Young adult",
-    "Ageing",
+    "Aging",
   ),
 
   // ---------------------------------------------------------------- lumbar disease
@@ -408,7 +408,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   bkp: t(
     "Balloon kyphoplasty (BKP)",
     "A balloon inserted through the pedicles is inflated to lift the collapsed body, and the cavity is filled with bone cement.",
-    ["The balloon first makes a cavity, so thicker cement can go in at low pressure. Cement leaks from about 6–9% of treated vertebrae, mostly without symptoms", "If the wall next to the canal (posterior wall) is broken, cement can leak into the canal more easily", "Part of the lost height returns, and pain often eases from the day after surgery", "A neighbouring vertebra may fracture afterwards (about one in ten), so treatment of osteoporosis continues"],
+    ["The balloon first makes a cavity, so thicker cement can go in at low pressure. Cement leaks from about 6–9% of treated vertebrae, mostly without symptoms", "If the wall next to the canal (posterior wall) is broken, cement can leak into the canal more easily", "Part of the lost height returns, and pain often eases from the day after surgery", "A neighboring vertebra may fracture afterwards (about one in ten), so treatment of osteoporosis continues"],
     "Wedge fracture",
     "After BKP",
     ["Balloon inflation and cement filling are separate steps; they are drawn here as one movement"],

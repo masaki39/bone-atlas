@@ -105,7 +105,7 @@ const cervicalRibbed = (rib: 1 | 2 | 3 | 4, released = false) => outlet({ rib, .
 const WING_FOCUS = ["T1_body_center", "T10_body_center", "greater_tuberosity_L", "greater_tuberosity_R"];
 const winging = (palsy: boolean, m: Parameters<typeof scapularWinging>[1] = {}, more: JointLigamentSpec[] = []): SceneSpec => ({
   fractures: scapularWinging("L", m),
-  soft: { ...none, structures: ["ribs", "first_ribs", "sternum", "serratus_L"], ...(palsy ? { paralysed: ["serratus_L"] } : {}) },
+  soft: { ...none, structures: ["ribs", "first_ribs", "sternum", "serratus_L"], ...(palsy ? { paralyzed: ["serratus_L"] } : {}) },
   jointLigaments: [{ kind: "longThoracicNerve", side: "L", ...(palsy ? { torn: true } : {}) }, ...more],
 });
 const WINGED = winging(true, { lift: 18, tilt: 12, medial: 16 });
@@ -445,7 +445,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨片の形と大きさ", "骨片のずれ (上へ 6 mm、後ろへ 5 mm、内へ 4 mm、10° 回転)", "棘下筋・小円筋も骨片を引くが、描いたのは棘上筋だけ"],
     en: {
       name: "Greater tuberosity fracture of the humerus (left)",
-      summary: "Only the greater tuberosity, where the rotator cuff attaches, breaks off. The supraspinatus and its neighbours pull it up and back, narrowing the space under the acromion (translucent bone), where it catches as the arm is raised. The left shoulder is seen from the front.",
+      summary: "Only the greater tuberosity, where the rotator cuff attaches, breaks off. The supraspinatus and its neighbors pull it up and back, narrowing the space under the acromion (translucent bone), where it catches as the arm is raised. The left shoulder is seen from the front.",
       points: [
         "Reports range from 1% to 20% of proximal humerus fractures. It often accompanies an anterior shoulder dislocation (5–57%)",
         "Small displacement is easily missed on X-ray. CT or MRI helps to confirm it",
@@ -3250,7 +3250,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     assumptions: ["肩甲骨の動く角度 (内側の縁が後ろへ 18°、下の角が後ろへ 12°・内側へ 16°)", "長胸神経の通り道と太さ。前鋸筋のモデルの表面に沿わせて引いた", "腕は下げたまま描いた。僧帽筋・菱形筋などは描いていない"],
     en: {
       name: "Scapular winging (left, long thoracic nerve palsy)",
-      summary: "Serratus anterior holds the inner border of the scapula against the chest wall. When its nerve, the long thoracic nerve (yellow, orange when damaged), is paralysed, the inner border and lower tip of the scapula lift off the back like a wing.",
+      summary: "Serratus anterior holds the inner border of the scapula against the chest wall. When its nerve, the long thoracic nerve (yellow, orange when damaged), is paralyzed, the inner border and lower tip of the scapula lift off the back like a wing.",
       points: [
         "The long thoracic nerve arises from C5–C7 and runs a long way down the side of the chest on the surface of serratus anterior. Lying so shallow, it is easily hurt by a blow, by stretching or during surgery",
         "The scapula shifts inwards and upward and its lower tip moves toward the spine. Pushing against a wall makes the winging obvious",
@@ -3291,7 +3291,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION, "移した筋と腱の通り道・幅・厚み", "肩甲骨の動く角度。手術後はもとの位置まで戻ると仮定した", "腱を通す孔と、残した鎖骨から起こる部分は描いていない"],
     en: {
       name: "Pectoralis major transfer for scapular winging (left)",
-      summary: "The part of pectoralis major that arises from the sternum is released from the humerus, lengthened with a hamstring tendon and attached to the lower tip of the scapula. It takes over from the paralysed serratus anterior and holds the scapula to the chest wall.",
+      summary: "The part of pectoralis major that arises from the sternum is released from the humerus, lengthened with a hamstring tendon and attached to the lower tip of the scapula. It takes over from the paralyzed serratus anterior and holds the scapula to the chest wall.",
       points: [
         "Considered for long-standing palsy when the nerve has not recovered. If the nerve is only compressed, it may be freed first",
         "In a report of 26 patients, forward elevation of the arm improved from 112° to 149° on average",
@@ -3330,7 +3330,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     assumptions: ["肩の下がる角度と肩甲骨の動く角度 (鎖骨が下へ 8°・前へ 6°、肩甲骨の上の角が外へ 8°・内側の縁が後ろへ 10°・下の角が後ろへ 5°)", "僧帽筋の形と厚み。元のデータにないので、付く骨の位置に合わせて引いた", "腕は下げたまま描いた。副神経は描いていない"],
     en: {
       name: "Scapular winging from trapezius palsy (left, accessory nerve)",
-      summary: "Trapezius runs from the neck and back to the clavicle and the scapular spine and holds the shoulder up. When the accessory nerve is injured and the muscle is paralysed, the shoulder droops and the scapula slides outwards and lifts.",
+      summary: "Trapezius runs from the neck and back to the clavicle and the scapular spine and holds the shoulder up. When the accessory nerve is injured and the muscle is paralyzed, the shoulder droops and the scapula slides outwards and lifts.",
       points: [
         "Surgery is the most common cause: the accessory nerve is injured during neck lymph node biopsy or neck dissection",
         "The scapula slides outwards and its upper corner tips further out than its lower tip (some authors describe the lower tip turning outwards instead). In long thoracic nerve palsy it moves inwards instead",

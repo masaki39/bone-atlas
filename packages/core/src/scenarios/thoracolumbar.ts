@@ -229,7 +229,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     assumptions: ["折れる場所 (前外側と後外側) と、胸壁が落ち込む量 (15 mm)", "肩甲骨と上腕骨、筋、肺は描いていない"],
     en: {
       name: "Flail chest (left ribs 4–7)",
-      summary: "Three or more neighbouring ribs each break in two or more places, and the chest wall between the breaks (orange) moves apart from the rest. It is drawn in on breathing in and moves out on breathing out. Seen from the front left.",
+      summary: "Three or more neighboring ribs each break in two or more places, and the chest wall between the breaks (orange) moves apart from the rest. It is drawn in on breathing in and moves out on breathing out. Seen from the front left.",
       points: [
         "Definition: three or more consecutive ribs, each broken in at least two places",
         "Movement of this segment against the rest of the chest is called paradoxical motion. It is not always obvious even when imaging meets the definition",
@@ -276,7 +276,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
         "Considered for flail chest on imaging, paradoxical motion, displaced moving fractures, or when rib fractures prevent weaning from the ventilator",
         "Done within 72 hours of injury when possible, and later if benefit is still expected",
         "Not done during ongoing shock or with a non-survivable brain injury",
-        "In flail chest, mortality was lower with surgery (risk ratio 0.41). This pools randomised and observational studies",
+        "In flail chest, mortality was lower with surgery (risk ratio 0.41). This pools randomized and observational studies",
         "Longer plates spread the load and reduce stress at the fracture and at the plate ends",
       ],
       steps: ["Bring the segment back into place", "Fix it with plates and screws across the fractures"],
@@ -658,7 +658,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     en: { name: "Reduction and posterior fixation of a fracture-dislocation (T12/L1)", summary: "Screws are placed above and below from the back. The locked facet and the lamina are removed to give the cord room, and rods bring the spine back into line. Finally a cage and bone are placed between the vertebrae. Seen from the left.", points: [
         "The aims are to realign the spine, relieve pressure on the nerves, hold the spine firmly and get the patient up early",
         "Pulling the spine back with fragments or a locked facet in the way can injure the cord, so the area is exposed first",
-        "Three to five segments are fixed. Many favour a long construct with two vertebrae held above and below",
+        "Three to five segments are fixed. Many favor a long construct with two vertebrae held above and below",
         "The dura is often torn and is sutured when a tear is seen. In a report of 30 patients, 5 had a fluid leak that delayed drain removal",
         "In the same report, kyphosis improved from a mean of 14° to −1°, and 90% fused within a year",
         "The 20 patients with complete paralysis before surgery did not recover. The 10 with incomplete injury improved by one grade on average",
@@ -1015,7 +1015,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       points: ["A slip of 50% or more is high grade (III 50–75%, IV 75–100%)", "Lumbosacral kyphosis, not only the slip, drives progression and symptoms", "With a retroverted pelvis (high PT, low SS) reduction is considered. With a balanced pelvis (low PT, high SS), fusion without reduction is acceptable", "The detached arch stays behind with the sacrum"],
       beforeLabel: "Lysis only",
       afterLabel: "High-grade slip",
-      assumptions: ["L5 tilt (24°), pelvic retroversion (16°) and lordosis added above the slip (26°)", "Rounding of the sacral dome and wedging of L5, typical of this disease, are not modelled; the model's PI is ordinary, not high", "Before the slip this model already reads about −22% at L5/S1, so the displacement drawn is larger than the measured slip"],
+      assumptions: ["L5 tilt (24°), pelvic retroversion (16°) and lordosis added above the slip (26°)", "Rounding of the sacral dome and wedging of L5, typical of this disease, are not modeled; the model's PI is ordinary, not high", "Before the slip this model already reads about −22% at L5/S1, so the displacement drawn is larger than the measured slip"],
     },
     assumptions: ["L5 の前傾 (24°)、骨盤の後傾 (16°)、すべりの上で増やした前弯 (26°)", "この疾患に特徴的な仙骨上縁の円形化と L5 の台形化は作っていない。骨格の PI も高くなく、ふつうの値", "この骨格はすべりのない状態でも L5/S1 のすべり率が約 −22% と出る。描いた移動量は計測値より大きい"],
   },
@@ -1142,7 +1142,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       points: ["PJA = angle between the lower endplate of the upper instrumented vertebra (UIV) and the upper endplate two levels above (here T8–T10)", "PJK: a PJA of at least 10° that is also at least 10° more than before surgery (Glattes)", "When fracture, fixation failure or deficit needs revision it is called proximal junctional failure", "Overcorrection, osteoporosis and older age are risk factors"],
       beforeLabel: "After fusion",
       afterLabel: "PJK",
-      assumptions: ["Wedging of T9 (30%) and flexion of the T9/10 (6°) and T8/9 (2°) discs", "Compensation by the neck and hips is not modelled, so SVA is larger than in a patient who compensates"],
+      assumptions: ["Wedging of T9 (30%) and flexion of the T9/10 (6°) and T8/9 (2°) discs", "Compensation by the neck and hips is not modeled, so SVA is larger than in a patient who compensates"],
     },
     assumptions: ["T9 の楔状化 (30%)、T9/10 (6°) と T8/9 (2°) の屈曲", "頸椎や股関節による代償は入れていないので、代償のある患者より SVA が大きく出る"],
   },
@@ -1797,7 +1797,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       name: "Congenital scoliosis (L1 hemivertebra)",
       summary: "The left half of a vertebra never formed, and the right half remains as a wedge. The spine bends there, and the parts above and below bend the other way to keep balance. Seen from the front, so the patient's right is on the left of the picture.",
       points: [
-        "When the discs above and below are both present (fully segmented), only the wedge side keeps growing and the curve tends to progress. When the bone is joined to its neighbours, it progresses less",
+        "When the discs above and below are both present (fully segmented), only the wedge side keeps growing and the curve tends to progress. When the bone is joined to its neighbors, it progresses less",
         "About a quarter do not progress, a quarter progress slowly, and half progress quickly and need treatment",
         "20–40% also have an abnormality of the cord (tethered cord, syrinx, split cord), so MRI is done before surgery",
         "Up to 20% have a kidney or urinary tract abnormality, and heart defects also occur, so ultrasound is used to look for them",

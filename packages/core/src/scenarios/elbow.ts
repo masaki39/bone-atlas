@@ -1824,7 +1824,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
         "There may be more than one site of compression, so the nerve is checked from the ligament of Struthers to the superficialis arch and all sites are opened",
         "Besides the open approach, it can be done with an endoscope through a small incision",
         "Compression at the elbow is sometimes the hidden reason why carpal tunnel surgery does not help",
-        "No randomised trial has compared surgery with treatment without surgery, so the size of any benefit is unknown",
+        "No randomized trial has compared surgery with treatment without surgery, so the size of any benefit is unknown",
       ], beforeLabel: "Before surgery", afterLabel: "Released", assumptions: ["How far the divided bands separate, and the recovery of the nerve's thickness", "The deep head of the pronator teres is drawn as removed. In practice it is detached, or only its fibrous band is cut", "The course and size of the median and anterior interosseous nerves, muscles and bands", "The belly of the flexor digitorum superficialis, the brachial artery and the biceps are not drawn"] },
   },
   {
