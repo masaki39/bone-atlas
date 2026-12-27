@@ -837,7 +837,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       "硬膜を開くと、髄液の漏れや、皮膚の下に髄液がたまる合併症が増える",
     ],
     groups: CERVICAL,
-    focus: ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "T1"],
+    focus: ["C1", "C2", "C3", "C4"],
     view: "left",
     section: MIDSAGITTAL,
     measures: [],

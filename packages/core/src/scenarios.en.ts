@@ -193,7 +193,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   ),
   "ovf-types": t(
     "Vertebral fracture shapes (wedge, biconcave, crush)",
-    "T12 wedge, L1 biconcave (both endplates depressed), L2 crush.",
+    "T12 wedge, L1 biconcave (both endplates depressed), L2 crush. Cut down the middle and seen from the left.",
     ["Wedge: only the front collapses. Biconcave: the middle. Crush: the whole body", "Severity is graded by the height lost (Genant): 20–25% mild, 25–40% moderate, over 40% severe", "A biconcave vertebra keeps its front and back walls, so the middle height is measured", "In a crush fracture the back wall is lower too; check that no fragment enters the canal"],
     "Normal",
     "Fractures",
@@ -262,7 +262,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   laminotomy: t(
     "Spinous process-splitting laminotomy (L4/5, bilateral)",
     "The L4 spinous process is split in the midline, detached from the lamina at its base and opened to both sides. Through the gap the edges of the laminae are drilled and the ligamentum flavum is removed to decompress the dural sac. The halves are sutured back together at the end.",
-    ["The paraspinal muscles stay attached to the split halves, so they are not stripped", "Leave about 5 mm of the upper lamina laterally, and widen the window toward the canal like a trumpet", "Keep at least half of each facet to avoid instability", "Resected bone is shown in red"],
+    ["The paraspinal muscles stay attached to the split halves, so they are not stripped", "Leave about 5 mm of the upper lamina laterally, and widen the window toward the canal like a trumpet", "Keep at least half of each facet to avoid instability", "Resected bone is shown in red", "Only L4/5 is decompressed. The stenosis at L3/4 remains, so the L4 root, which passes there, keeps the color of a compressed root (orange)"],
     "Stenosis",
     "After laminotomy",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The opening of the spinous process (11 mm and 12° per side), the depth at which it is detached, the height of the window and the flare (0.45 mm per mm of depth) were chosen for illustration"],
@@ -271,7 +271,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   ulbd: t(
     "Unilateral laminotomy for bilateral decompression (ULBD, left L4/5)",
     "Working from the left only, the lamina is drilled, then the base of the spinous process is undercut to remove the inner part of the opposite lamina and the ligamentum flavum on both sides. Done with a microscope, a tubular retractor or endoscopes (such as UBE).",
-    ["Paraspinal muscle is detached on one side only; the spinous process and the back of the opposite lamina stay", "On the far side only the inner bone is drilled, out to the lateral recess", "Take care not to remove too much of the facet on the side of approach"],
+    ["Paraspinal muscle is detached on one side only; the spinous process and the back of the opposite lamina stay", "On the far side only the inner bone is drilled, out to the lateral recess", "Take care not to remove too much of the facet on the side of approach", "Only L4/5 is decompressed. The stenosis at L3/4 remains, so the L4 root, which passes there, keeps the color of a compressed root (orange)"],
     "Stenosis",
     "Decompressed on both sides",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Depth (5 mm at the midline) and width (13 mm from the midline) of the undercut on the far side, and the shape of the near window"],

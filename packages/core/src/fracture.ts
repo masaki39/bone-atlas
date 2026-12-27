@@ -3679,7 +3679,7 @@ export const DRUJ_SCREWS: Record<1 | 2, [Local, Local]> = { 1: [[-32.3, -39.5, 4
 export function drujArthritis(side: Side, m: { wear?: number; cut?: "fusion" | "resection"; closed?: boolean } = {}): FractureSpec[] {
   const w = m.wear ?? 0;
   const distal = (u: number): CutPlane[] => [{ n: [0, -1, 0], k: -u }];
-  const radius: FractureSpec = { bone: `radius_${side}`, bump: { center: [-13.5, -40, -0.5], dir: [-0.5, 0.2, -0.85], half: 60, radius: 6.5, rise: 3, swell: true, fine: true, amount: m.cut === "resection" || m.closed ? 0 : w }, fragments: [{ planes: [] }] };
+  const radius: FractureSpec = { bone: `radius_${side}`, bump: { center: [-13.5, -40, -0.5], dir: [-0.5, 0.2, -0.85], half: 60, radius: 6.5, rise: 3, swell: true, fine: true, amount: m.closed ? 0 : w }, fragments: [{ planes: [] }] };
   const spur = { center: [-20.5, -32, 4] as Local, dir: [0.75, 0.45, -0.48] as Local, half: 60, radius: 6, rise: 3, swell: true, fine: true, amount: m.closed ? 0 : w };
   if (!m.cut) return [radius, { bone: `ulna_${side}`, bump: spur, fragments: [{ planes: [], pivot: [-20, 195, 0], rotate: [0, 0, 0.42 * w] }] }];
   const removed = m.cut === "resection";
@@ -5090,6 +5090,11 @@ export function crescentFracture(side: Side, m: { inward?: number; medial?: numb
 }
 
 export type YoungBurgessType = "APC1" | "APC2" | "APC3" | "LC1" | "LC2" | "LC3" | "VS";
+/** 腸骨の三日月骨折は前からは割れ目が見えないので、仙骨に付いて残るうしろの骨片に色を付ける */
+function crescentTinted(): FractureSpec {
+  const f = crescentFracture("L", { inward: 11, medial: 3, up: 2 });
+  return { ...f, fragments: f.fragments.map((x, i) => (i === 0 ? { ...x, tint: DELBET_TINT } : x)) };
+}
 /**
  * 骨盤輪損傷の Young–Burgess 分類 (左が受傷側)。APC: 前後から押されて開く (1: 恥骨結合だけ、2: 仙腸関節の前も、3: 後ろまで離れる)、
  * LC: 横から押されて閉じる (1: 仙骨の圧迫骨折、2: 腸骨の三日月骨折、3: 反対側が開く)、VS: 上へずれる。動く量は推定。
@@ -5105,9 +5110,9 @@ export function youngBurgessInjury(type: YoungBurgessType): FractureSpec[] {
     case "LC1":
       return fragilityPelvicFracture("L", { inward: 6, out: -3 });
     case "LC2":
-      return [crescentFracture("L", { inward: 11, medial: 3, up: 2 })];
+      return [crescentTinted()];
     case "LC3":
-      return [crescentFracture("L", { inward: 11, medial: 3, up: 2 }), ...openBookInjury("R", 13)];
+      return [crescentTinted(), ...openBookInjury("R", 13)];
     case "VS":
       return verticalShearInjury({ up: 22, back: 8 });
   }

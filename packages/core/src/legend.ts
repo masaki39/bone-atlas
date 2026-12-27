@@ -371,6 +371,7 @@ export const LEGEND_CASES: Record<string, Record<string, Name>> = {
   "risser-classification": { e9b949: ["Ossified part of the apophysis", "骨化した骨端"], "9cc9e6": ["Part that is still cartilage", "まだ軟骨の部分"] },
   "tile-classification": { "8fc1e3": ["Fragment that leaves the ring stable", "骨盤の輪が安定した骨片"], e9b949: ["Side unstable in rotation", "回旋に不安定な側"], d9776c: ["Side also unstable vertically", "上下にも不安定な側"] },
   "letournel-classification": { d9534f: ["Posterior wall", "後壁"], "5b9bd5": ["Posterior column", "後柱"], b07cc6: ["Anterior wall", "前壁"], e8a33d: ["Anterior column", "前柱"], "7bbf6a": ["Lower half of a transverse fracture", "横骨折の下半分"] },
+  "young-burgess-classification": { e9b949: ["Crescent fragment of the ilium", "腸骨の三日月形の骨片"] },
   "thompson-epstein-classification": { e9b949: ["Fragments of the rim", "縁の骨片"], d9534f: ["Broken floor of the acetabulum", "割れた臼底"], "7fb069": ["Fragment of the femoral head", "骨頭の骨片"], "8fc1e0": ["Femur (see-through)", "大腿骨 (透かした)"] },
   "acetabular-posterior-wall-fracture": { e9b949: ["Fragment of the rim", "縁の骨片"], "8fc1e0": ["Femur (see-through)", "大腿骨 (透かした)"] },
   "evans-jensen-classification": { e9b949: ["Head side", "骨頭の側"], "5b9bd5": ["Greater trochanter", "大転子"], d9534f: ["Lesser trochanter", "小転子"] },

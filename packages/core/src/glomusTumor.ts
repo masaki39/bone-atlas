@@ -15,9 +15,9 @@ export const FINGERTIP_LANDMARKS: Landmark[] = [
 ];
 
 /** 爪の範囲 (指の中心線の割合と、背側の真ん中からの角度) */
-const NAIL = { from: 0.8, to: 0.965, half: 0.95 };
+const NAIL = { from: 0.84, to: 0.965, half: 0.95 };
 /** 爪床を切り開く範囲。width は開いたときの半分の幅 (角度) */
-const SLIT = { from: 0.825, to: 0.925, width: 0.3 };
+const SLIT = { from: 0.832, to: 0.925, width: 0.3 };
 /** 腫瘍の直径の平均は 3.8〜6.1 mm と報告されている */
 const TUMOR = { t: 0.872, radius: 2.3, rise: 1 };
 /** 外した爪を置く位置 (橈側と遠位へ) */

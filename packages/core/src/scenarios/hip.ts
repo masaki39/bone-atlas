@@ -3109,7 +3109,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     view: "left",
     measures: [],
     before: gluteus(true),
-    after: { ...gluteus(false), ghost: ["femur_L"], implants: [{ kind: "gluteusAnchors", side: "L" }] },
+    after: { ...gluteus(false), ghost: ["femur_L", "hip_L"], implants: [{ kind: "gluteusAnchors", side: "L" }] },
     beforeLabel: "手術前",
     afterLabel: "修復後",
     assumptions: ["中殿筋の通り道・幅・厚さと、縮む量", "アンカーの本数 (2 本)・太さ (4.8 mm)・位置・向きと、糸のかけ方"],
