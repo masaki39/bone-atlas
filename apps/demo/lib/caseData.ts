@@ -11,8 +11,9 @@ import { SITE } from "@/lib/site";
 import citations from "@/lib/citations.json";
 
 let references: Map<string, Reference[]> | undefined;
-/** 文献と照らした記録。ビルドのときに docs/sources.md を読む (ページは静的なので、公開後には読まない) */
-const referencesOf = (id: string) => (references ??= parseReferences(readFileSync(path.join(process.cwd(), "../../docs/sources.md"), "utf8"), citations)).get(id) ?? [];
+/** 文献と照らした記録。ビルドのときに docs/sources.md と英訳を読む (ページは静的なので、公開後には読まない) */
+const referencesOf = (id: string) => (references ??= parseReferences(doc("sources.md"), citations, JSON.parse(doc("sources.en.json")))).get(id) ?? [];
+const doc = (name: string) => readFileSync(path.join(process.cwd(), "../../docs", name), "utf8");
 
 let atlas: Atlas | undefined;
 const asset = (name: string) => JSON.parse(readFileSync(path.join(process.cwd(), "../../assets", name), "utf8"));

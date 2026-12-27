@@ -8,7 +8,14 @@ export interface Reference {
   /** result of the check in full (Japanese) */
   note: string;
   sources: Source[];
+  /** the same three texts in English */
+  en?: ReferenceText;
 }
+
+export type ReferenceText = Pick<Reference, "item" | "value" | "note">;
+
+/** 英訳 (docs/sources.en.json) を引く鍵。日本語を直すと鍵が変わり、古い英訳は使われない */
+export const referenceKey = (r: ReferenceText) => [r.item, r.value, r.note].join(" | ");
 
 export interface Source {
   title: string;
@@ -51,10 +58,12 @@ export function referenceStatus(note: string): ReferenceStatus {
   return /抜粋|抄録|要旨だけ|要約/.test(note) ? "partly" : "full-text";
 }
 
-const plain = (s: string) => s.replace(/\*\*/g, "").trim();
+const LINK = /\[([^\]]+)\]\((https?:[^)\s]+)\)/g;
+/** 画面に出す文: 太字とリンクの記号を取る */
+const plain = (s: string) => s.replace(/\*\*/g, "").replace(LINK, "$1").trim();
 
 /** docs/sources.md を読み、症例の ID ごとに分ける */
-export function parseReferences(markdown: string, citations: Record<string, Citation> = {}): Map<string, Reference[]> {
+export function parseReferences(markdown: string, citations: Record<string, Citation> = {}, english: Record<string, ReferenceText> = {}): Map<string, Reference[]> {
   const out = new Map<string, Reference[]>();
   let head = "";
   let last: Source[] = [];
@@ -64,12 +73,17 @@ export function parseReferences(markdown: string, citations: Record<string, Cita
     if (cells.length !== 5) throw new Error(`docs/sources.md: 5 列でない行: ${line.slice(0, 80)}`);
     const [name, value, note, source, cases] = cells;
     // 「同 …」は、直前の項目の続き
-    const sub = /^同\s+(.+)$/.exec(name);
+    const sub = /^同(?:\s+|、)(.+)$/.exec(name);
     if (!sub) head = plain(name);
-    const links = [...source.matchAll(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g)].map(([, title, url]) => ({ title, url, ...citationOf(url, citations) }));
+    const linksIn = (s: string): Source[] => [...s.matchAll(LINK)].map(([, title, url]) => ({ title, url, ...citationOf(url, citations) }));
+    const links = linksIn(source);
     const sources = source.startsWith("同上") ? last : links;
     last = sources;
-    const row: Reference = { item: sub ? `${head}: ${plain(sub[1])}` : head, value: value === "—" ? "" : plain(value), status: referenceStatus(plain(note)), note: plain(note), sources };
+    // 判定の文の中で挙げた文献も、出典に並べる
+    const more = linksIn(note).filter((x) => !sources.some((y) => y.url === x.url));
+    const row: Reference = { item: sub ? `${head}: ${plain(sub[1])}` : head, value: value === "—" ? "" : plain(value), status: referenceStatus(plain(note)), note: plain(note), sources: [...sources, ...more] };
+    const key = referenceKey(row);
+    if (Object.hasOwn(english, key)) row.en = english[key];
     for (const [, id] of cases.matchAll(/`([\w-]+)`/g)) out.set(id, [...(out.get(id) ?? []), row]);
   }
   return out;

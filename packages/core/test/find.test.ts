@@ -71,8 +71,13 @@ describe("名前がすべては合わないとき", () => {
   it("続けて書いた正式名や文でも、近い症例を近い順に出す", () => {
     for (const [q, id] of [
       ["腰椎ヘルニア", "lumbar-disc-herniation"], ["頸椎ヘルニア", "cervical-disc-herniation"], ["前十字靱帯損傷", "acl-tear"], ["ACL再建", "acl-reconstruction"], ["腰椎変性すべり症", "degenerative-spondylolisthesis"],
-      ["後方椎体間固定術", "plif"], ["前方椎体間固定術", "alif"], ["鏡視下腱板修復術", "rotator-cuff-repair"], ["オスグッド・シュラッター病", "osgood-schlatter"], ["リスフラン関節脱臼骨折", "lisfranc-injury"], ["surgery for hallux valgus", "hallux-valgus"], ["cervical laminoplasty", "laminoplasty-open-door"],
+      ["後方椎体間固定術", "plif"], ["前方椎体間固定術", "alif"], ["鏡視下腱板修復術", "rotator-cuff-repair"], ["オスグッド・シュラッター病", "osgood-schlatter"], ["リスフラン関節脱臼骨折", "lisfranc-injury"], ["surgery for hallux valgus", "hallux-valgus-osteotomy"], ["cervical laminoplasty", "laminoplasty-open-door"],
     ]) expect(close(q)[0], q).toBe(id);
+    for (const [q, id, not] of [["膝の手術", "total-knee-arthroplasty", "knee-osteoarthritis"], ["足首の骨折", "ankle-fracture", "distal-radius-fracture"], ["かかとの骨折", "calcaneal-fracture", "calcaneal-plating"], ["hip surgery", "total-hip-arthroplasty", "hip-osteoarthritis"], ["指の骨折", "proximal-phalanx-fracture", "ankle-fracture"]]) {
+      expect(close(q), q).toContain(id);
+      expect(close(q), q).not.toContain(not);
+    }
+    for (const [q, id] of [["broken heel", "calcaneal-fracture"], ["broken neck", "odontoid-fracture"], ["dislocated shoulder", "anterior-shoulder-dislocation"], ["TEA", "total-elbow-arthroplasty"], ["arthritis knee", "knee-osteoarthritis"]]) expect(ids(q)[0], q).toBe(id);
     expect(close("how to fix a tibial shaft fracture").slice(0, 3)).toContain("tibial-shaft-nailing");
   });
 

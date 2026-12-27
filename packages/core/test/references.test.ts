@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import citations from "../../../apps/demo/lib/citations.json";
-import { type Citation, citationOf, parseReferences, referenceStatus } from "../../../apps/demo/lib/references";
+import english from "../../../docs/sources.en.json";
+import { type Citation, citationOf, parseReferences, type ReferenceText, referenceKey, referenceStatus } from "../../../apps/demo/lib/references";
 import { SCENARIO_BY_ID, SCENARIOS } from "../src/scenarios";
 
 const markdown = readFileSync(new URL("../../../docs/sources.md", import.meta.url), "utf8");
@@ -38,6 +39,18 @@ describe("文献と照らした記録 (docs/sources.md) と症例のひも付け
     expect(citationOf("https://www.srs.org/Patients", list)).toEqual({});
   });
 
+  it("どの行にも英訳があり、数が合っている (足したら node tools/sources-en.mjs)", () => {
+    const list: Record<string, ReferenceText> = english;
+    const rows = new Map([...all.values()].flat().map((r) => [referenceKey(r), r]));
+    expect([...rows.keys()].filter((k) => !list[k])).toEqual([]);
+    expect(Object.keys(list).filter((k) => !rows.has(k))).toEqual([]);
+    for (const [k, en] of Object.entries(list)) {
+      expect(`${en.item}${en.value}${en.note}`, k).not.toMatch(/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/);
+      expect(!en.value, k).toBe(!rows.get(k)!.value);
+    }
+    expect([...parseReferences(markdown, {}, list).values()].flat().every((r) => r.en)).toBe(true);
+  });
+
   it("判定の書き方から状態を決める", () => {
     expect(referenceStatus("一致 (全文)")).toBe("full-text");
     expect(referenceStatus("一致")).toBe("excerpt");
@@ -48,7 +61,7 @@ describe("文献と照らした記録 (docs/sources.md) と症例のひも付け
 });
 
 /** PMC の公開データに書誌情報がないもの */
-const NO_CITATION = "PMC2724614 PMC2899364 PMC2899841 PMC3048241 PMC3048639 PMC3364343 PMC3508210 PMC3591834 PMC4115818 PMC4363805 PMC4709312 PMC4958379 PMC6126677 PMC6919349 PMC7371079 PMC8046678".split(" ");
+const NO_CITATION = "PMC3048241 PMC3048639 PMC4363805 PMC4709312 PMC6919349".split(" ");
 
 /** 行のない症例はない。足した症例には必ず行を書く */
 const MISSING: string[] = [];

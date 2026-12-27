@@ -170,7 +170,7 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
           })}
           {close.length > 0 && (
             <section>
-              <h2><span>{t("Similar names", "名前の近い症例")}</span></h2>
+              <h2><span>{t("Closest cases", "近い症例")}</span></h2>
               {items(close)}
             </section>
           )}

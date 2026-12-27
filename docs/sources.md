@@ -37,7 +37,7 @@
 | PJK の定義 (Glattes) | PJA 10° 以上、かつ術前より 10° 以上 | 一致 (全文。15°・20° とする著者もいる) | [PMC9260397](https://pmc.ncbi.nlm.nih.gov/articles/PMC9260397), [PMC8837553](https://pmc.ncbi.nlm.nih.gov/articles/PMC8837553) | `proximal-junctional-kyphosis` |
 | 頸椎椎間孔拡大術の椎間関節切除 | 半分まで | 一致 (AO。25% 未満が安全とする総説もある) | [AO Surgery Reference](https://surgeryreference.aofoundation.org/spine/degenerative/cervical/disc-herniation/posterior-microscopic-tubular-cervical-foraminotomy), [Spinal Cord](https://www.nature.com/articles/3101477) | `posterior-cervical-foraminotomy` |
 | 腰椎椎間板ヘルニアの自然退縮 | 保存療法で 6 割ほど | **修正** (「多くは」→ メタ解析で 63%、全文。型別の膨隆 13%・遊離 93% は抄録) | [PMC7419225](https://pmc.ncbi.nlm.nih.gov/articles/PMC7419225), [PubMed 37486886](https://pubmed.ncbi.nlm.nih.gov/37486886/) | `lumbar-disc-herniation` |
-| ALIF ケージの前弯角 | 8–12°、大きいもので 20–30° | **修正** (12–20° →。15° を超えると角度どおりの前弯が得られず、沈下が多いとする報告がある) | [PubMed 34798612](https://pubmed.ncbi.nlm.nih.gov/34798612/) (角度の比較。沈下の報告は検索の抜粋で見ただけで、論文は特定できていない) | `alif` |
+| ALIF ケージの前弯角 | 8–12°、大きいもので 20–30° | **修正** (12–20° → 8–12°。15° を超えると角度どおりの前弯が得られず、沈下が多いとする報告がある) | [PubMed 34798612](https://pubmed.ncbi.nlm.nih.gov/34798612/) (角度の比較。沈下の報告は検索の抜粋で見ただけで、論文は特定できていない) | `alif` |
 | MED の円筒レトラクター | 16–18 mm | 一致 (全文) | [PMC3931158](https://pmc.ncbi.nlm.nih.gov/articles/PMC3931158), [PMC6136013](https://pmc.ncbi.nlm.nih.gov/articles/PMC6136013) | `med` |
 | FESS の器具 | 8 mm | 一致 (作業用の筒の外径。機種により 9 mm 前後) | [PMC6126677](https://pmc.ncbi.nlm.nih.gov/articles/PMC6126677), [JoVE 66124](https://www.jove.com/t/66124) | `fess` |
 | 変性側弯の側方すべり | L3/4 に多い | 一致 (一般の X 線で側方すべりの 48% が L3/4) | [PMC3048241](https://pmc.ncbi.nlm.nih.gov/articles/PMC3048241) | `degenerative-scoliosis` |
