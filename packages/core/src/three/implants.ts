@@ -6156,8 +6156,8 @@ export class Implants {
       if (along.z < 0) along.negate();
       const band = (from: number, to: number) => g.add(new THREE.Mesh(bellyTube([from, (from + to) / 2, to].map((t) => ({ p: a.clone().lerp(b, t), w: 5, h: 0.8 })), along, [0.4, 0.4]), this.materials.tendon));
       if (released && ray === 3) {
-        band(0, 0.4);
-        band(0.6, 1);
+        band(0, 0.22);
+        band(0.78, 1);
       } else band(0, 1);
     }
     this.attach(ctx, `metatarsal3_${side}`, ctx.local(`morton_nerve6_${side}`), g);

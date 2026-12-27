@@ -1408,7 +1408,7 @@ export function coxaVara(side: Side, m: { cut?: "cut" | "wedge" | "closed" } = {
         : []),
       { planes: [{ n, k }], ...move },
       { planes: [{ n, k: k - thickness }], material: "cartilage", ...move },
-      { planes: [{ n: limb.n, k: limb.k }, ...VARA_LOW], ...move },
+      { planes: [{ n: limb.n, k: limb.k }, ...VARA_LOW], native: true, ...move },
       { planes: [{ n: limb.n, k: limb.k - limb.thickness }, ...VARA_LOW], material: "cartilage", ...move },
       { planes: [], ...move },
     ],
@@ -2666,7 +2666,7 @@ export function navicularBodyFracture(side: Side, amount = 1): FractureSpec {
 }
 
 /** 後距踵関節面の外側の骨片。底は関節面に平行 */
-const HEEL_FACET: CutPlane[] = [{ n: [1, 0, 0], k: -9 }, { n: [0, 0.83, 0.558], k: -7.5 }, { n: [0, 0, 1], k: -10 }, { n: [0, 0, -1], k: -17 }];
+const HEEL_FACET: CutPlane[] = [{ n: [1, 0, 0], k: -9 }, { n: [0, 0.83, 0.558], k: -7.5 }, { n: [0, 0, 1], k: -10 }, { n: [0, 0, -1], k: -17 }, { n: [0, 1, 0], k: -15 }]; // 最後の面は、外側の壁の下のほうが小さく切り取られるのを防ぐ
 /** 載距突起を含む内側の骨片 (距骨に付いて動かない) */
 const HEEL_SUSTENTACULUM: CutPlane[] = [{ n: [-1, 0, 0], k: 9 }, { n: [0, 0, 1], k: -8 }, { n: [0, 1, 0], k: -24 }];
 /** 踵骨隆起の骨片と前方の骨片を分ける面 */

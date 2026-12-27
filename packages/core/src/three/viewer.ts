@@ -1339,7 +1339,7 @@ export class AtlasViewer {
       mesh.name = `${id}:${label}`;
       mesh.userData.bone = id;
       mesh.userData.piece = removed ? "removed" : label;
-      if (part?.material || part?.tint) mesh.userData.part = true;
+      if (part?.material || part?.tint || part?.native) mesh.userData.part = true;
       mesh.visible = !this.hidden.has(id);
       if (removed) mesh.renderOrder = 3;
       this.segmentForLabel(id, label).add(mesh);
