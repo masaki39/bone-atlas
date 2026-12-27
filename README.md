@@ -76,7 +76,7 @@ Units are millimeters. +X is the patient's left, +Y up, +Z forward, and the orig
 
 Give the agent the URL of this repository, for example: *"Read https://github.com/masaki39/bone-atlas and make a slide that shows a PSO with `<bone-atlas>`."* The IDs are in [docs/scenarios.md](docs/scenarios.md) and the functions in [packages/core/README.md](packages/core/README.md).
 
-**Claude artifacts and offline pages** cannot load files from this CDN path. Put the files next to the page instead; no install is needed:
+**Claude artifacts and offline pages** cannot load files from this CDN path. Put the files next to the page instead; no install is needed. The page also works when it is opened as a file, without a server:
 
 ```sh
 git clone https://github.com/masaki39/bone-atlas
@@ -85,7 +85,7 @@ node bone-atlas/tools/cdn.mjs --pack my-page   # writes bone-atlas.js and data.j
 
 ```html
 <script src="data.js"></script>
-<script type="module" src="bone-atlas.js"></script>
+<script src="bone-atlas.js"></script>
 <bone-atlas case="pso"></bone-atlas>
 ```
 

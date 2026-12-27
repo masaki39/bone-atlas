@@ -2,9 +2,12 @@
 //   node tools/embed-check.mjs
 // 縦に並べたページと、1 枚ずつ見せるスライドの両方で、画面に出したものが描かれ、WebGL が尽きず、読み込みに失敗しないこと。
 // WebGL のない環境で、落ちずに理由か画像を出すこと。
-import { createReadStream, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { createReadStream, existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
+import { tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
+import { pathToFileURL } from "node:url";
 import { chromium } from "./shot-page.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -77,6 +80,16 @@ for (const mode of ["deck", "scroll"]) {
   }
   check(!errors.length, `${mode}: no errors ${errors.slice(0, 2).join(" / ")}`);
   await page.close();
+}
+// ネットワークのない所で、書き出したファイルをそのまま開く (file://)
+const pack = mkdtempSync(join(tmpdir(), "bone-atlas-"));
+execFileSync(process.execPath, [join(root, "tools/cdn.mjs"), "--pack", pack]);
+writeFileSync(join(pack, "index.html"), '<!doctype html><script src="data.js"></script><script src="bone-atlas.js"></script><bone-atlas case="plif" phase="after"></bone-atlas>');
+{
+  const page = await browser.newPage();
+  await page.route("http*://**", (r) => r.abort());
+  await page.goto(pathToFileURL(join(pack, "index.html")).href);
+  check((await drawn(page, 0)) && (await page.evaluate(() => window.BoneAtlas.SCENARIOS.length > 0)), "offline: the packed files work when the page is opened as a file");
 }
 await browser.close();
 

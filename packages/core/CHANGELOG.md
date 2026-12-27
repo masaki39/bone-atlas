@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `tools/cdn.mjs --pack` writes `bone-atlas.js` as a plain script, so a page opened as a file (`file://`, no server) works. Browsers block module scripts there. The library is `window.BoneAtlas`.
 - `<bone-atlas>` prints: a page saved as a PDF shows the picture of the stage (`phase`) or of all stages instead of an empty box. The picture is loaded from the review site only when printing.
 - `<bone-atlas>` no longer keeps a long page from scrolling: the wheel and a vertical swipe scroll the page; Ctrl or ⌘ + wheel and a pinch zoom.
 - `<bone-atlas>` loads when it comes near the screen and plays when it is seen, so a case on a hidden slide starts when the slide opens and plays again on the next visit. At most six viewers are kept, so a page can hold any number of cases (before, more than about 16 broke the first ones). `element.viewer` is undefined until then.

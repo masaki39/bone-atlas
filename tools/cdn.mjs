@@ -2,7 +2,7 @@
 //   node tools/cdn.mjs           作り直す
 //   node tools/cdn.mjs --check   いまのソースと違っていれば失敗する (CI 用。書き換えない)
 //   node tools/cdn.mjs --pack DIR   ネットワークを使えない場所用に、bone-atlas.js と data.js を DIR に出す (pnpm install は要らない)
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -18,6 +18,19 @@ export function dataScript() {
   const models = Object.fromEntries([...manifest.bones, ...(manifest.structures ?? [])].map((b) => [b.id, readFileSync(path(`assets/${b.file}`)).toString("base64")]));
   const overrides = existsSync(path("assets/landmarks.manual.json")) ? json("assets/landmarks.manual.json") : {};
   return `window.BONE_ATLAS_DATA=${JSON.stringify({ manifest, models, overrides })};\n`;
+}
+
+/**
+ * ES モジュールを、ふつうの <script> で読める形にする (公開している関数などは window.BoneAtlas に入る)。
+ * ファイルをそのまま開いたページ (file://) では、ブラウザがモジュールの読み込みを止めるため。esbuild がなくても動くように、出力の文字列を直す。
+ */
+export function classicScript(js) {
+  const list = [...js.matchAll(/\bexport\{([^{}]*)\};/g)];
+  if (list.length !== 1) throw new Error(`expected one export list in cdn/bone-atlas.js, found ${list.length}`);
+  const [whole, names] = list[0];
+  const members = names.split(",").map((x) => x.trim().split(/\s+as\s+/)).map(([local, name = local]) => `${name}:${local}`);
+  const body = js.slice(0, list[0].index) + `window.BoneAtlas={${members}};` + js.slice(list[0].index + whole.length);
+  return `(()=>{"use strict";${body.replaceAll("import.meta.url", "(document.currentScript?.src||location.href)")}\n})();\n`;
 }
 
 async function bundle() {
@@ -43,7 +56,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (mode === "--pack") {
     if (!dir) throw new Error("usage: node tools/cdn.mjs --pack DIR");
     mkdirSync(dir, { recursive: true });
-    cpSync(OUT, join(dir, "bone-atlas.js"));
+    writeFileSync(join(dir, "bone-atlas.js"), classicScript(readFileSync(OUT, "utf8")));
     writeFileSync(join(dir, "data.js"), dataScript());
     console.log(`wrote bone-atlas.js and data.js to ${dir}`);
   } else {
