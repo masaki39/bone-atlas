@@ -33,6 +33,8 @@ export interface ScenarioDef {
   focus?: string[];
   /** focus で決まる枠を、この倍率だけ寄せる (その向きでは余りが大きいとき。中央の正方形からはみ出さない範囲で) */
   zoom?: number;
+  /** すべての段階に描く作図。段階ごとに変えるものは SceneSpec.overlays に書く */
+  overlays?: SceneSpec["overlays"];
   hidden?: string[];
   section?: SectionSpec;
   view: ScenarioView;

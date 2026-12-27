@@ -31,6 +31,7 @@ export const LINE_LEGEND: Record<OverlayKind, readonly Line[]> = {
   lordosis: [["f759ab", "Lumbar lordosis (LL): top of L1 and top of S1", "腰椎前弯 (LL): L1 と S1 の上面"]],
   kyphosis: [["73d13d", "Thoracic kyphosis (TK): top of T4 and bottom of T12", "胸椎後弯 (TK): T4 の上面と T12 の下面"]],
   sva: [["ffd666", "Plumb line from C7 and its distance from S1 (SVA)", "C7 からの垂線と、S1 からの距離 (SVA)"]],
+  cobbT12L2: [["36cfc9", "Cobb angle: top of T12 and bottom of L2", "Cobb 角: T12 の上面と L2 の下面"]],
   coronal: [["36cfc9", "Cobb angle: the two most tilted endplates", "Cobb 角: 最も傾いた 2 つの終板"]],
   cervical: [
     ["9254de", "Cervical lordosis: bottom of C2 and bottom of C7", "頸椎前弯: C2 と C7 の下面"],
@@ -45,6 +46,11 @@ export const LINE_LEGEND: Record<OverlayKind, readonly Line[]> = {
   legAxisL: [
     ["ffa940", "Weight-bearing line: femoral head to ankle", "荷重線: 骨頭から足関節"],
     ["40c4ff", "Tibial joint surface", "脛骨の関節面"],
+  ],
+  symphysis: [["ffa940", "Width of the pubic symphysis", "恥骨結合の幅"]],
+  ulnarVarianceL: [
+    ["ffa940", "Level of the radius at its ulnar corner", "橈骨の尺側の角の高さ"],
+    ["40c4ff", "Level of the ulnar head", "尺骨頭の高さ"],
   ],
   femoralVersionL: [
     ["ffa940", "Axis of the femoral neck", "大腿骨頸部の軸"],

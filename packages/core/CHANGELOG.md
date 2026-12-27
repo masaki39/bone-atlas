@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New overlays: `symphysis` (width of the pubic symphysis), `ulnarVarianceL` (ulnar variance) and `cobbT12L2` (Cobb angle at fixed levels). Ten cases defined by such a measurement now show it in the picture.
 - New overlay `femoralVersionL`: the axis of the femoral neck, the transverse axis of the knee and the angle between them. Excessive anteversion is now seen from above.
 - Ossified ligaments (OPLL, OYL, DISH, calcified disc) are green and the bone spurs of the hip orange; they used to have the color of bone. The enlarged process of a transitional vertebra is yellow.
 - Loose fragments of about 90 more fracture cases are colored (`fragments.ts`), with the names in the legend; the acetabular columns use the colors of the Letournel figure.

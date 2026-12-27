@@ -30,6 +30,8 @@ import { layoutLabels } from "./labels";
 import {
   addAtlantoaxialOverlays, addMcRaeOverlays,
   addFemoralVersionOverlays,
+  addSymphysisOverlays,
+  addUlnarVarianceOverlays,
   addNeckShaftOverlays,
   addPauwelsOverlays,
   addLateralWallOverlays,
@@ -1009,6 +1011,12 @@ export class AtlasViewer {
       case "pauwels2L":
       case "pauwels3L":
         return addPauwelsOverlays(this, "L", Number(kind[7]) as 1 | 2 | 3);
+      case "cobbT12L2":
+        return addCoronalCobbOverlays(this, ["T12", "L2"], true);
+      case "symphysis":
+        return addSymphysisOverlays(this);
+      case "ulnarVarianceL":
+        return addUlnarVarianceOverlays(this, "L");
       case "femoralVersionL":
         return addFemoralVersionOverlays(this, "L");
       case "neckShaftL":
