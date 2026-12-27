@@ -15,11 +15,13 @@ export interface AtlasCanvasProps {
   className?: string;
   /** 読み込み中に見せる画像 (遅い回線では 3D が出るまで 10 秒ほどかかる) */
   poster?: string;
+  /** 3D を表示できないとき (WebGL が使えない、モデルを読めない) に見せる画像 */
+  still?: string;
 }
 
-export function AtlasCanvas({ groups, bones, options, onReady, className, poster }: AtlasCanvasProps) {
+export function AtlasCanvas({ groups, bones, options, onReady, className, poster, still }: AtlasCanvasProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<"webgl" | "load" | null>(null);
   const [loading, setLoading] = useState(true);
   const onReadyRef = useRef(onReady);
   onReadyRef.current = onReady;
@@ -29,7 +31,15 @@ export function AtlasCanvas({ groups, bones, options, onReady, className, poster
 
   useEffect(() => {
     const el = ref.current!;
-    const viewer = new AtlasViewer(el, { locale, ...options });
+    let viewer: AtlasViewer;
+    try {
+      viewer = new AtlasViewer(el, { locale, ...options });
+    } catch (e) {
+      // WebGL のない環境では作れない。ページごと落とさず、画像と文章は読めるようにする
+      console.error(e);
+      setError("webgl");
+      return;
+    }
     viewerRef.current = viewer;
     let cleanup: void | (() => void);
     let disposed = false;
@@ -40,7 +50,11 @@ export function AtlasCanvas({ groups, bones, options, onReady, className, poster
         cleanup = onReadyRef.current(viewer, atlas);
         setLoading(false);
       })
-      .catch((e: unknown) => setError(String(e)));
+      .catch((e: unknown) => {
+        if (disposed) return;
+        console.error(e);
+        setError("load");
+      });
     return () => {
       disposed = true;
       if (cleanup) cleanup();
@@ -61,7 +75,18 @@ export function AtlasCanvas({ groups, bones, options, onReady, className, poster
           <span>{poster ? t("Loading the 3D view…", "3D を読み込み中…") : t("Loading…", "読み込み中…")}</span>
         </div>
       )}
-      {error && <div className="canvas-status error">{error}</div>}
+      {error && (
+        <div className="canvas-status failed">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {still && <img src={still} alt="" />}
+          <p role="alert">
+            {error === "webgl"
+              ? t("This browser cannot show 3D (WebGL is off).", "このブラウザでは 3D を表示できません (WebGL が使えません)。")
+              : t("The 3D models could not be loaded. Please reload the page.", "3D モデルを読み込めませんでした。ページを開き直してください。")}
+            {still && t(" Here are the stages as a picture.", "代わりに、各段階の画像を出しています。")}
+          </p>
+        </div>
+      )}
     </div>
   );
 }
