@@ -22,8 +22,8 @@ const PATH: { on: Carrier; at: Local }[] = [
   { on: "hand", at: [25, -294, 88] },
   { on: "finger5", at: [22.3, -310.2, 91.2] },
   { on: "finger5", at: [20.3, -322.6, 98.3] },
-  { on: "middle5", at: [17.7, -336.6, 106.1] },
-  { on: "middle5", at: [16.3, -343.9, 110.5] },
+  { on: "middle5", at: [17.6, -336.6, 104.4] },
+  { on: "middle5", at: [16.8, -343.8, 107] },
 ];
 export const superficialisPath = (stage: CamptodactylyStage): Local[] => PATH.map(({ on, at }) => carried(POSTURES[stage], on, at));
 /** 切り離す範囲 (道のりの割合) */

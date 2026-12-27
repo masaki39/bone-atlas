@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- In a spine operation, bone removed in an earlier step is no longer drawn in red over the later steps.
+- New overlay `ilioischialBrokenL` (the ilioischial line interrupted at the acetabulum).
 - A step that cuts the bone but has not moved it yet draws the cut as a red line (`FractureSpec.osteotomy`; `"shape"` leaves it out). `legend` names it, marked `line: true`.
 - `viewer.capture` takes `keepOut`: areas where text will be written later, kept free of labels. Measuring lines stay visible in a cut-away view.
 - Cases of one limb seen from the left hide the other limb behind it (`hidden`).

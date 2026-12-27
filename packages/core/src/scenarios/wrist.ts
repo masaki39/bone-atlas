@@ -78,7 +78,7 @@ const SCAPHOCAPITATE_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "carpal_tun
 /** 遠位橈尺関節症と 2 つの手術 (左)。手の甲の側から見る */
 const DRUJ_FOCUS = ["ulnar_shortening_plate5_L", "radial_styloid_L", "ulnar_styloid_L", "scaphoid_screw_entry_L"];
 const drujWorn: SceneSpec = { soft: none, showResected: false, fractures: drujArthritis("L", { wear: 1 }), implants: (["drujRadius", "drujUlna"] as const).map((at) => ({ kind: "wornJoint", side: "L", at })) };
-const sauveKapandji = (closed: boolean, screws: number): SceneSpec => ({ soft: none, showResected: false, fractures: drujArthritis("L", { wear: 1, cut: "fusion", closed }), implants: ([1, 2] as const).slice(0, screws).map((index) => ({ kind: "drujScrew", side: "L", index })) });
+const sauveKapandji = (closed: boolean, screws: number): SceneSpec => ({ soft: none, showResected: false, fractures: drujArthritis("L", { wear: 1, cut: "fusion", closed }), implants: [...(closed ? [] : drujWorn.implants!), ...([1, 2] as const).slice(0, screws).map((index) => ({ kind: "drujScrew" as const, side: "L" as const, index }))] });
 const IMPACTION_FOCUS = ["ulnar_shortening_plate1_L", "radial_styloid_L", "ulnar_styloid_L", "scaphoid_screw_entry_L"];
 const USO_CUT = 3;
 const impaction: SceneSpec = {

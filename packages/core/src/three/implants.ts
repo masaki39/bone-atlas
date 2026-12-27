@@ -471,7 +471,7 @@ const ACTUATOR = { radius: 4.5, length: 70, at: 0.55 };
 const FEMORAL_TUMOR: [Vec3, Vec3][] = [[[-4, -371, -2], [23, 23, 12]], [[-29, -367, -7], [19, 20, 19]]];
 
 /** 合指症の皮膚の色 (皮弁と植皮は見分けるための色) */
-const SKIN_COLORS: Record<SkinKind, number> = { skin: 0xf0c6ac, nail: 0xfff0ea, raw: 0xb4473c, flap: 0xf0a04b, graft: 0x6fb7a6, bed: 0xe8948c };
+const SKIN_COLORS: Record<SkinKind, number> = { skin: 0xf0c6ac, nail: 0xf7d3c8, raw: 0xb4473c, flap: 0xf0a04b, graft: 0x6fb7a6, bed: 0xe8948c };
 const legMaterial = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetUnits: 400 }); // 骨にめり込んだ壁の縁が、骨の切り口に線になって出ないように奥へずらす
 
 /** 同じ点の数の輪を順につなぎ、両端をふさいだ立体 */
@@ -579,7 +579,7 @@ export class Implants {
     sheathPus: new THREE.MeshStandardMaterial({ color: 0xd9c34a, roughness: 0.4, transparent: true, opacity: 0.62, depthWrite: false }),
     irrigation: new THREE.MeshStandardMaterial({ color: 0x4aa3d8, roughness: 0.35 }),
     skinDepth: new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, side: THREE.DoubleSide }),
-    fingerSkin: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, transparent: true, opacity: 0.72, side: THREE.DoubleSide }),
+    fingerSkin: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, transparent: true, side: THREE.DoubleSide }),
     floatingSkin: new THREE.MeshStandardMaterial({ color: 0xf0c6ac, roughness: 0.7, transparent: true, opacity: 0.72 }),
     skinFlap: new THREE.MeshStandardMaterial({ color: 0xf0a04b, roughness: 0.7, side: THREE.DoubleSide }),
     /** 爪の板 */
@@ -3823,8 +3823,9 @@ export class Implants {
   private fingerSkin({ positions, kinds, index }: SkinMesh, at: (p: Local) => Vec3): THREE.Mesh[] {
     const geom = new THREE.BufferGeometry();
     geom.setAttribute("position", new THREE.Float32BufferAttribute(positions.flatMap(at), 3));
-    const color = Object.fromEntries(Object.entries(SKIN_COLORS).map(([k, c]) => [k, new THREE.Color(c).toArray()]));
-    geom.setAttribute("color", new THREE.Float32BufferAttribute(kinds.flatMap((k) => color[k]), 3));
+    const color = Object.fromEntries(Object.entries(SKIN_COLORS).map(([k, c]) => [k, [...new THREE.Color(c).toArray(), k === "nail" ? 0.95 : 0.72]]));
+    // 爪は透かさない (透かすと背景の色が混ざって灰色になり、血のめぐりの悪い指先に見える)
+    geom.setAttribute("color", new THREE.Float32BufferAttribute(kinds.flatMap((k) => color[k]), 4));
     geom.setIndex(index);
     geom.computeVertexNormals();
     // 先に奥行きだけを描いて、重なった面のうち外側の 1 枚だけを透かして見せる
@@ -6912,12 +6913,21 @@ export class Implants {
     const g = new THREE.Group();
     g.name = `common-peroneal-nerve-${side}`;
     const tube = (q: Vec3[], radius: (t: number) => number, material: THREE.Material = this.materials.nerve, from = 0, to = 1) => {
-      const curve = new THREE.CatmullRomCurve3(q.map((x) => v3(fromLocal(f, x))), false, "centripetal");
+      const curve = new THREE.CatmullRomCurve3(q.map(settle), false, "centripetal");
       const n = Math.max(12, Math.round(120 * (to - from)));
       const ts = Array.from({ length: n + 1 }, (_, i) => from + ((to - from) * i) / n);
       const mesh = new THREE.Mesh(buildTube(ts.map((t) => curve.getPointAt(t)), ts.map(radius), 16, 2), material);
       mesh.userData.part = true;
       g.add(mesh);
+    };
+    // 腓骨頭がずれているときは、腓骨頭のまわりだけが一緒に動き、大腿の高さではもとの位置に残る
+    const fibula = ctx.segmentFor(`fibula_${side}`, fromLocal(f, [44, -35, -21]));
+    const tibia = ctx.segmentFor(`tibia_${side}`, fromLocal(f, [0, -20, 0]));
+    for (const x of [fibula, tibia]) x.updateWorldMatrix(true, false);
+    const still = fibula.matrixWorld.clone().invert().multiply(tibia.matrixWorld);
+    const settle = (q: Vec3): THREE.Vector3 => {
+      const p = v3(fromLocal(f, q));
+      return p.clone().lerp(p.clone().applyMatrix4(still), Math.min(1, Math.max(0, (q[1] + 15) / 55)));
     };
     const main: Vec3[] = [[8, 105, -34], [16, 70, -42], [26, 38, -42], [35, 12, -38], [40.5, -8, -34.5], [43.5, -23, -29], [44.5, -35, -21.5], [43, -45, -13], [39.5, -53, -7.5]];
     // 絞られる所は、道のりの 88% の所 (筋の起始の縁の下)
@@ -7961,12 +7971,12 @@ export class Implants {
       }
     }
     if (insertional) {
-      // 腱の中の石灰化 (うしろの面からすこし見える。数と大きさは推定)
+      // 腱の中の石灰化 (うしろの面からわずかに見える。数と大きさは推定)
       for (const [x, y, r] of [[0.1, -1, 2.6], [-0.35, -6, 2.1], [0.45, -8, 1.8]]) {
         const q = tendonAt(a.path, a.path[10].p.y + y);
         const spot = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), this.materials.paleTendon);
         spot.scale.set(1, 1.5, 0.8);
-        spot.position.copy(q.p).add(new THREE.Vector3(x * q.w, 0, -q.h * 0.72));
+        spot.position.copy(q.p).add(new THREE.Vector3(x * q.w, 0, -q.h * 0.45));
         g.add(spot);
       }
     }
@@ -9069,8 +9079,9 @@ export class Implants {
     t.name = `${which}-graft-tibia-${side}`;
     const [a, b] = [p.tibia, p.entry.clone().addScaledVector(down, -2)];
     t.add(cylinderBetween(a, b, 3.5, this.materials.ligament));
-    const beside = p.left.clone().addScaledVector(down, -p.left.dot(down)).normalize().multiplyScalar(3.4);
-    t.add(cylinderBetween(b.clone().add(beside), b.clone().add(beside).addScaledVector(down, -22), 3.5, this.materials.peek, 3));
+    // 固定のスクリューは骨孔の中で、移植腱と骨孔の壁の間に入る
+    const beside = p.left.clone().addScaledVector(down, -p.left.dot(down)).normalize().multiplyScalar(2);
+    t.add(cylinderBetween(b.clone().add(beside), b.clone().add(beside).addScaledVector(down, -22), 2.6, this.materials.peek, 2.2));
     this.attach(ctx, tibia, p.tibia.toArray(), t);
     const middle = new Strut({ a: { bone: femur, p: p.femur.toArray() }, b: { bone: tibia, p: p.tibia.toArray() }, normal: [0, 0, 1], width: 7, thickness: 7, material: this.materials.ligament, round: true });
     middle.mesh.name = `${which}-graft-${side}`;

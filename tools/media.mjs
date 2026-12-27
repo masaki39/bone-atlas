@@ -120,8 +120,16 @@ async function video(page, id, moves, file) {
   if (code) throw new Error(`ffmpeg failed: ${id}`);
 }
 
-/** 色数を減らして 1/5 ほどにする (骨の濃淡は見分けがつかない) */
-const small = (b64) => sharp(Buffer.from(b64, "base64")).png({ palette: true, quality: 90, effort: 7, dither: 0.6 }).toBuffer();
+/** 色数を減らして 1/5 ほどにする。小さい所だけに使う色 (壊死した骨の紫など) が抜けると、灰色の点々が病変のように見えるので、元と大きく違う点が多いときは色数を減らしすぎない (3 割ほど大きくなる) */
+const small = async (b64) => {
+  const png = Buffer.from(b64, "base64");
+  const reduced = (quality) => sharp(png).png({ palette: true, quality, effort: 7, dither: 0.6 }).toBuffer();
+  const out = await reduced(90);
+  const [a, b] = await Promise.all([png, out].map((x) => sharp(x).ensureAlpha().raw().toBuffer()));
+  let off = 0;
+  for (let k = 0; k < a.length; k += 4) if (a[k + 3] > 128 && Math.max(Math.abs(a[k] - b[k]), Math.abs(a[k + 1] - b[k + 1]), Math.abs(a[k + 2] - b[k + 2])) > 24) off++;
+  return off > a.length / 4 / 10000 ? reduced(100) : out;
+};
 const hash = (b64) => createHash("sha1").update(b64).digest("hex");
 const queue = [...ids];
 await Promise.all(
