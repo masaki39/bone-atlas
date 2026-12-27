@@ -13,9 +13,11 @@ export interface AtlasCanvasProps {
   /** 読み込み完了時に呼ばれる。戻り値の関数はアンマウント時に呼ばれる。 */
   onReady: (viewer: AtlasViewer, atlas: Atlas) => void | (() => void);
   className?: string;
+  /** 読み込み中に見せる画像 (遅い回線では 3D が出るまで 10 秒ほどかかる) */
+  poster?: string;
 }
 
-export function AtlasCanvas({ groups, bones, options, onReady, className }: AtlasCanvasProps) {
+export function AtlasCanvas({ groups, bones, options, onReady, className, poster }: AtlasCanvasProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -51,7 +53,14 @@ export function AtlasCanvas({ groups, bones, options, onReady, className }: Atla
 
   return (
     <div ref={ref} className={className ?? "canvas"}>
-      {loading && !error && <div className="canvas-status">{t("Loading…", "読み込み中…")}</div>}
+      {loading && !error && (
+        <div className="canvas-status">
+          {/* 飾りの下絵なので alt は空。大きさは決まっているので next/image は使わない */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {poster && <img src={poster} alt="" />}
+          <span>{poster ? t("Loading the 3D view…", "3D を読み込み中…") : t("Loading…", "読み込み中…")}</span>
+        </div>
+      )}
       {error && <div className="canvas-status error">{error}</div>}
     </div>
   );
