@@ -39,7 +39,11 @@
 
 大きさは CSS で決める（`bone-atlas { height: 600px }`。既定は 480 px）。BodyParts3D のクレジットは画面に出るので、隠さずに使う。
 
+1 ページに何個でも置ける（HTML のスライドに 1 枚 1 個など）。画面の近くに来たものから読み込み、見えたときに再生を始めるので、隠れたスライドの症例は、開いたときに動き出す。横になぞると回り、Ctrl（⌘）+ ホイールとピンチで拡大する。Chrome で印刷するか PDF にすると、段階の画像に置き換わる（ネットワークが要る）。
+
 `@main` は最新版を指す。CDN のキャッシュのため、反映に半日ほどかかることがある。発表用など、変わっては困るページでは `main` をコミットのハッシュに置き換える。
+
+リンクか iframe しか貼れない所（Notion、Google サイト、Moodle など）では、`https://bone-atlas.masaki39.net/embed/pso` を使う。上の属性は引数で渡せる: `/embed/pso?phase=after&lang=ja`
 
 細かく操作するときは、同じファイルをモジュールとして読む。three.js とライブラリの全機能が入っている:
 
@@ -57,11 +61,21 @@
 </script>
 ```
 
+### 骨とランドマークだけを使う
+
+自分の 3D の画面には、モデルと座標を直接読む（キー不要、どのサイトからも読める）。
+
+- `https://bone-atlas.masaki39.net/atlas/manifest.json`: 骨（`bones[].file`）とランドマーク（`id`・`bone`・`name_en`・`name_ja`・`position`）
+- `https://bone-atlas.masaki39.net/atlas/models/femur_L.glb` など: glTF のモデル。1 体の骨格の中の位置に置いてある
+- `https://bone-atlas.masaki39.net/atlas/landmarks.manual.json`: 手で直した点（`id` ごと）。manifest より優先する
+
+単位は mm。+X が患者の左、+Y が上、+Z が前で、原点は左右の大腿骨頭の中心の中点。自動で置いた点や、図のために決めた点が多いので、数値を使う前に確かめる。BodyParts3D のクレジットを付ける。
+
 ### Claude Code などから使う
 
 このリポジトリの URL を渡して頼む。例:「https://github.com/masaki39/bone-atlas を読んで、`<bone-atlas>` で PSO を見せるスライドを作って」。ID は [docs/scenarios.md](docs/scenarios.md)、関数は [packages/core/README.md](packages/core/README.md) にある。
 
-**Claude のアーティファクトとオフラインのページ**では、この CDN のファイルを読めない。代わりにファイルをページの隣に置く（インストールは要らない）:
+**Claude のアーティファクトとオフラインのページ**では、この CDN のファイルを読めない。代わりにファイルをページの隣に置く（インストールは要らない）。サーバーがなくても、ファイルをそのまま開けば動く:
 
 ```sh
 git clone https://github.com/masaki39/bone-atlas
@@ -70,7 +84,7 @@ node bone-atlas/tools/cdn.mjs --pack my-page   # bone-atlas.js と data.js を�
 
 ```html
 <script src="data.js"></script>
-<script type="module" src="bone-atlas.js"></script>
+<script src="bone-atlas.js"></script>
 <bone-atlas case="pso" lang="ja"></bone-atlas>
 ```
 
@@ -99,7 +113,7 @@ viewer.seekScene(before, after, 0.4);
 
 ## 確認用サイト
 
-https://bone-atlas.masaki39.net では、症例をそれぞれの URL（`/cases/<id>`）で見られる。ライブラリを直すための場所でもあり、おかしい所を書くと GitHub の Issue になる。AI が開発しているため、誤りがあるかもしれない。AI エージェントには [`/llms.txt`](https://bone-atlas.vercel.app/llms.txt) を渡せばよい。
+https://bone-atlas.masaki39.net では、症例をそれぞれの URL（`/cases/<id>`）で見られる。ライブラリを直すための場所でもあり、おかしい所を書くと GitHub の Issue になる。AI が開発しているため、誤りがあるかもしれない。AI エージェントには [`/llms.txt`](https://bone-atlas.masaki39.net/llms.txt) を渡せばよい。
 
 ```sh
 pnpm install
@@ -116,7 +130,15 @@ GitHub のアカウントがあれば誰でもコメントできる（症例と�
 プログラムや AI は、症例を JSON で引ける（キー不要、どのサイトからも読める）。
 
 - [`/data/cases.json`](https://bone-atlas.masaki39.net/data/cases.json) 全症例の `id`・部位・分類・名前・要約
-- [`/data/cases/<id>.json`](https://bone-atlas.masaki39.net/data/cases/pso.json) 1 症例の要点・推定値 (`estimates`)・出典と照合の程度 (`references`)・段階ごとの URL・画像・埋め込みコード・関連する症例
+- [`/data/cases/<id>.json`](https://bone-atlas.masaki39.net/data/cases/pso.json) 1 症例の要点・図の色の意味 (`legend`)・推定値 (`estimates`)・出典と照合の程度 (`references`)・段階ごとの URL・画像・埋め込みコード・関連する症例
+
+画像と動画にも決まった URL がある。PowerPoint やページにそのまま使える（クレジットは入っている）。
+
+- `/media/<id>/<段階>.png` 1 つの段階（1920×1080）。`<段階>-clear.png` は背景が透明。`<段階>` は `before`・`after` か、JSON の `stages` の数（[例](https://bone-atlas.masaki39.net/media/pso/after.ja.png)）
+- `/media/<id>/all.png` すべての段階を名前つきで並べた 1 枚（[例](https://bone-atlas.masaki39.net/media/schatzker-classification/all.ja.png)）
+- `/media/<id>/animation.mp4` 前から後までの動画（1280×720、H.264）。段階ごとに止まる
+- 拡張子の前に `.ja` を付けると、日本語のラベルになる。症例の JSON に全部の URL がある
+- 見せたい所は中央の正方形に収まっているので、そこで切り抜いて並べられる。クレジットが切れるときは、スライドに書く
 
 ID・URL・項目の名前は変えない。変えるときは `schemaVersion` を上げる。
 
