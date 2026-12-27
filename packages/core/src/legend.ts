@@ -293,6 +293,7 @@ export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   flexorSheath: { d9c34a: PUS, "4aa3d8": ["Irrigation catheter", "洗浄の管"] },
   camptodactyly: { d8482f: ["Tight superficial flexor tendon", "突っ張る浅指屈筋腱"], "*": ["Superficial flexor tendon", "浅指屈筋腱"] },
   triggerThumb: { d8705c: ["Flexor pollicis longus tendon", "長母指屈筋腱"], e8dcc0: ["Pulleys", "滑車"], f2cf5b: ["Radial digital nerve", "橈側の指神経"] },
+  superficialisSling: { "*": ["Slip of the flexor digitorum superficialis", "浅指屈筋腱の片方の束"] },
   extensorHood: { "7fb6d6": ["Lateral bands", "側索"], "*": ["Central slip", "中央索"] },
   terminalExtensor: { f0c6ac: SKIN, "*": ["Extensor tendon", "伸筋腱"] },
   thumbExtensor: { "7fb6d6": ["Extensor indicis tendon", "示指伸筋腱"], "*": ["Extensor pollicis longus tendon", "長母指伸筋腱"] },

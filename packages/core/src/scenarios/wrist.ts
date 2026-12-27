@@ -312,6 +312,11 @@ const doyle = (type?: DoyleType): SceneSpec => ({ soft: none, jointLigaments: [{
 const wehbe = (type: WehbeType): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "terminalExtensor", side: "L", doyle: type === "III" ? "IVA" : type === "II" ? "IVC" : "IVB" }], fractures: wehbeFracture("L", type) });
 const raThumb = (type: RheumatoidThumbType): SceneSpec => ({ soft: none, showResected: false, fractures: rheumatoidThumb("L", type) });
 const hood = (pip: number, dip: number, state: { torn?: boolean; swollen?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "extensorHood", side: "L", ...state }], fractures: [indexFingerPosture("L", { pip, dip })] });
+/** スワンネック変形と、浅指屈筋腱の片方の束 */
+const sling = (pip: number, dip: number, state: { released?: boolean; moved?: boolean }, swollen = false): SceneSpec => {
+  const s = hood(pip, dip, swollen ? { swollen } : {});
+  return { ...s, jointLigaments: [...s.jointLigaments!, { kind: "superficialisSling", side: "L", ...state }] };
+};
 const malletBroken: SceneSpec = { ...MALLET, fractures: malletFracture("L", { flexion: 32, gap: 1.8, sublux: 1 }) };
 
 /** 示指の DIP 関節の変形性関節症 */
@@ -5109,6 +5114,48 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Swan-neck deformity",
       assumptions: ["The joint angles (25° of PIP hyperextension and 45° of DIP flexion) and the centers of rotation", "The width, thickness and path of the extensor mechanism and how far the lateral bands slip. Flexor tendons, volar plate and the ligaments linking the bands are not drawn"],
+    },
+  },
+  {
+    id: "superficialis-sling",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "浅指屈筋腱による腱固定 (スワンネック変形、左の示指)",
+    name_en: "Superficialis sling for swan-neck deformity (left index)",
+    summary: "掌側を通る浅指屈筋腱の 2 本の束のうち 1 本を手前で切り、先の付着は残したまま、切った端を基節骨へ留める。第2関節 (PIP 関節) の掌側に反りを止める綱ができる。緑が使う束、赤と青は甲側の腱。橈側から見た図。",
+    points: [
+      "関節がまだやわらかく、曲げた位置へ戻せる変形が対象。固まった関節や、軟骨がすり減った関節には向かない",
+      "PIP 関節がすこし曲がった位置で張って留める。ゆるいと反りが戻り、きつすぎると伸びなくなる",
+      "端の留め方は、腱鞘 (滑車) に通して縫う方法や、骨にアンカーで留める方法などさまざま",
+      "指先の関節の曲がり (槌指) は、この手術だけでは治らないことがある",
+    ],
+    groups: GROUPS,
+    zoom: 1.4,
+    focus: HOOD_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: sling(-25, 45, {}, true),
+    after: { ...sling(20, 10, { moved: true }), ghost: ["finger2_L"], implants: [{ kind: "slingAnchor", side: "L" }] },
+    steps: () => [{ ...sling(20, 10, { released: true }), ghost: ["finger2_L"] }, { ...sling(20, 10, { released: true }), ghost: ["finger2_L"], implants: [{ kind: "slingAnchor", side: "L" }] }],
+    stepLabels: ["関節を曲げ、腱の片方の束を手前で切る", "基節骨の掌側にアンカーを入れる", "束の端を張って、骨に留める"],
+    beforeLabel: "手術前",
+    afterLabel: "腱固定後",
+    assumptions: [STEP_ASSUMPTION, "手術前と手術後の関節の角度 (PIP 関節の反り 25° → 屈曲 20°、DIP 関節の屈曲 45° → 10°)", "束を切る高さ、留める位置、アンカーの大きさ", "側索は手術でもとの位置へ戻ったものとして描いた。深指屈筋腱、もう片方の束、滑車は描いていない"],
+    en: {
+      name: "Superficialis sling for swan-neck deformity (left index)",
+      summary: "One of the two slips of the flexor digitorum superficialis, on the palmar side, is cut proximally and left attached distally. Its cut end is fixed to the proximal phalanx, forming a tether on the palmar side of the middle finger joint (PIP) that stops hyperextension. The slip is green; the dorsal tendons are red and blue. Seen from the radial side.",
+      points: [
+        "For a deformity that is still supple and can be brought back into flexion. It does not suit a stiff joint or one with worn cartilage",
+        "The slip is tensioned with the PIP joint slightly flexed. If it is loose, hyperextension returns; if it is too tight, the joint cannot extend",
+        "The end is fixed in various ways, such as passing it through the tendon sheath (pulley) and sewing it, or anchoring it to bone",
+        "Flexion of the fingertip joint (mallet) may not be corrected by this operation alone",
+      ],
+      steps: ["Flex the joint and cut one slip of the tendon proximally", "Place an anchor in the palmar side of the proximal phalanx", "Tension the end of the slip and fix it to the bone"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After tenodesis",
+      assumptions: [STEP_ASSUMPTION_EN, "The joint angles before and after surgery (PIP 25° of hyperextension to 20° of flexion, DIP 45° to 10° of flexion)", "The level where the slip is cut, where it is fixed and the size of the anchor", "The lateral bands are drawn as returned to their place. The profundus tendon, the other slip and the pulleys are not drawn"],
     },
   },
   {
