@@ -202,6 +202,11 @@ export async function saveImage(viewer: AtlasViewer, caption: Caption, name: str
   await savePng(picture, name);
 }
 
+/** 今の画面に見えている立体を glb で保存する (PowerPoint の「3D モデル」用) */
+export function saveModel(viewer: AtlasViewer, title: string, name: string): void {
+  download(new Blob([viewer.exportGlb(title)], { type: "model/gltf-binary" }), `${name}.glb`);
+}
+
 /**
  * 再生している画面を録画する。play は再生を始め、最後まで進んだら true、途中で止まったら false を返す。
  * 途中で止まったときは保存せずに false を返す。

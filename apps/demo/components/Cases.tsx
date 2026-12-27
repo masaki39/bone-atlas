@@ -10,7 +10,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { Comments } from "@/components/Comments";
 import { Icon } from "@/components/Icon";
 import { References } from "@/components/References";
-import { recordVideo, saveImage, saveSheet, videoType, type ImageWidth } from "@/lib/capture";
+import { recordVideo, saveImage, saveModel, saveSheet, videoType, type ImageWidth } from "@/lib/capture";
 import { useComments } from "@/lib/useComments";
 import { ALL_CASE_IDS } from "@/lib/caseSearch";
 import { DEFAULT_ID, embedCode } from "@/lib/cases";
@@ -396,6 +396,20 @@ export function Cases() {
     }
   };
 
+  /** 今見えている立体を glb で保存する。再生の途中なら、その形のまま */
+  const onSaveModel = () => {
+    if (!viewer || saving) return;
+    setSaveError(null);
+    stopAt(pos.current);
+    try {
+      const at = mode === "before" || mode === "after" ? mode : `${Math.round(pos.current * 100)}`;
+      saveModel(viewer, tx.name, `${s.id}-${at}`);
+    } catch (e) {
+      console.error(e);
+      setSaveError("failed");
+    }
+  };
+
   /** すべての段階を、今の視点のまま 1 枚に並べて保存する */
   const onSaveSheet = async () => {
     if (!viewer || saving) return;
@@ -609,6 +623,12 @@ export function Cases() {
                       </button>
                       <button disabled={!viewer || saving !== null} onClick={onSaveSheet} title={t("Every stage side by side in one 16:9 picture", "すべての段階を 16:9 の 1 枚に並べる")}>
                         <Icon name="sheet" /> {s.classification ? t("Save all types in one", "全部の型を 1 枚に") : steps ? t("Save all steps in one", "全部の手順を 1 枚に") : t("Save before and after in one", "前後を 1 枚に")}
+                      </button>
+                    </section>
+                    <section>
+                      <h3>{t("3D model (GLB)", "3D モデル (GLB)")}</h3>
+                      <button disabled={!viewer || saving !== null} onClick={onSaveModel} title={t("Only what is on screen, without text and lines. In PowerPoint: Insert > 3D Models", "見えている範囲だけ。文字と線は入らない。PowerPoint では「挿入」→「3D モデル」")}>
+                        <Icon name="model" /> {t("Save this shape in 3D", "今の形を 3D で保存")}
                       </button>
                     </section>
                     <section>
