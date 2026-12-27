@@ -36,7 +36,7 @@ const septicFacet = (cleared = false): SceneSpec => withRoots({
   },
 }, ["L4", "L5"], [{ root: "L5", by: "recess", side: "L" }]);
 const FACET_WINDOW: SceneSpec["cuts"] = [{ bone: "L4", kind: "laminotomy", side: "L", part: "inferior" }, { bone: "L5", kind: "laminotomy", side: "L", part: "superior" }];
-const FACET_VIEW = { groups: LUMBAR, hidden: ["hip_L", "hip_R", "sacrum"], focus: ["L4"], view: "superior", section: { landmark: "L4_inf_post", offset: 4, fill: true }, measures: [] } satisfies Partial<ScenarioDef>;
+const FACET_VIEW = { groups: LUMBAR, hidden: ["hip_L", "hip_R", "sacrum"], focus: axialFocus("L4"), view: "superior", section: { landmark: "L4_inf_post", offset: 4, fill: true }, measures: [] } satisfies Partial<ScenarioDef>;
 
 /** Lee 分類。L4/5 の左の椎間孔の断面に根を描く */
 const lee = (grade: LeeGrade): SceneSpec => ({ soft: { cord: false }, implants: [{ kind: "foramenSection", grade }] });
@@ -425,6 +425,7 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
     groups: ["thoracic"],
     hidden: ["T10", "T11", "T12"],
     focus: axialFocus("T9"),
+    zoom: 1.2,
     view: "superior",
     section: { landmark: "T9_canal_ant", offset: -3, fill: true },
     measures: [],
@@ -593,6 +594,7 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
     groups: LUMBAR,
     hidden: ["hip_L", "hip_R", "sacrum"],
     focus: axialFocus("L3"),
+    zoom: 1.2,
     view: "superior",
     section: { landmark: "L3_inf_post", offset: 5, fill: true },
     measures: [],

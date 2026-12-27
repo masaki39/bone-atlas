@@ -271,13 +271,14 @@ const ao33 = (type?: Ao33Type): SceneSpec => ({ soft: none, ...(type && { fractu
 
 /** 下腿の区画 (左)。ふくらはぎの太い所の輪切りを、膝の側から足先へ向かって見る */
 const compartments = (state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, toesUp: true, jointLigaments: [{ kind: "legCompartments", side: "L", ...state }] });
-const COMPARTMENT: Pick<ScenarioDef, "region" | "groups" | "focus" | "hidden" | "section" | "view" | "measures"> = {
+const COMPARTMENT: Pick<ScenarioDef, "region" | "groups" | "focus" | "zoom" | "hidden" | "section" | "view" | "measures"> = {
   region: "knee",
   groups: ["leg"],
   focus: ["leg_crest4_L", "leg_medial4_L", "leg_fibula_front4_L", "calf_back_L"],
   hidden: ["femur_L", "femur_R", "patella_L", "patella_R", "tibia_R", "fibula_R"],
   section: { landmark: "leg_crest4_L", fill: true },
   view: "superior",
+  zoom: 1.15,
   measures: [],
 };
 
@@ -3677,6 +3678,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     groups: GROUPS,
     focus: [...MENISCUS_FOCUS, "meniscus_root_entry_L"],
     hidden: MENISCUS_HIDDEN,
+    zoom: 1.15,
     view: "superior",
     measures: [],
     before: rootTorn,
@@ -5168,6 +5170,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     hidden: [...RIGHT_LEG, "femur_L", "patella_L", "fibula_L", ...["talus", "calcaneus", "navicular", "cuboid"].map((b) => `${b}_L`)],
     focus: ["leg_crest5_L", "leg_medial5_L", "leg_lateral5_L"],
     section: { landmark: "leg_crest5_L", fill: true },
+    zoom: 1.3,
     view: "superior",
     measures: [],
     before: ciernyMader(0),
@@ -5647,6 +5650,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     focus: PF_FOCUS,
     hidden: PF_HIDDEN,
     section: PF_SECTION,
+    zoom: 1.3,
     view: "superior",
     measures: [],
     before: PF,
@@ -5730,6 +5734,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     groups: ["femur"],
     focus: OCD_FOCUS,
     hidden: OCD_HIDDEN,
+    zoom: 1.45,
     view: "inferior",
     measures: [],
     before: OCD,
@@ -6214,6 +6219,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     groups: GROUPS,
     focus: TROCHLEA_FOCUS,
     hidden: TROCHLEA_HIDDEN,
+    zoom: 1.2,
     view: "inferior",
     measures: [],
     before: trochlea({ medial: 0 }),
@@ -6251,6 +6257,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     groups: GROUPS,
     focus: TROCHLEA_FOCUS,
     hidden: TROCHLEA_HIDDEN,
+    zoom: 1.2,
     view: "inferior",
     measures: [],
     before: trochlea({}),
@@ -6284,6 +6291,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     groups: GROUPS,
     focus: TROCHLEA_FOCUS,
     hidden: TROCHLEA_HIDDEN,
+    zoom: 1.15,
     view: "inferior",
     measures: [],
     before: trochlea(DYSPLASTIC),

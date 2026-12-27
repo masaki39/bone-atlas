@@ -45,6 +45,8 @@ export interface Scenario {
   groups: string[];
   /** bones to frame (default: every visible bone but the femurs) */
   focus?: string[];
+  /** bring the camera this many times closer than `focus` would (when the view leaves much room around the picture) */
+  zoom?: number;
   /** bones of `groups` to hide */
   hidden?: string[];
   /** axial section, for `viewer.setSection` */
@@ -64,6 +66,9 @@ export function displayScenario(s: Scenario): Scenario {
   const see = (x: SceneSpec): SceneSpec => ({ ...x, ghost: [...(x.ghost ?? []), "hip_R", "hip_L"] });
   return { ...s, before: see(s.before), after: see(s.after), steps: s.steps?.map(see) };
 }
+
+/** The margin to pass to `viewer.frameScenes` for a scenario. */
+export const frameMargin = (s: Pick<Scenario, "focus" | "zoom">): number => (s.focus ? 1.25 : 1.05) / (s.zoom ?? 1);
 
 /** Every state of a scenario in order: before, the steps (if any), after. `text.steps[i]` names the move from stage i to i + 1. */
 export const scenarioStages = (s: Pick<Scenario, "before" | "steps" | "after">): SceneSpec[] => [s.before, ...(s.steps ?? []), s.after];
@@ -714,6 +719,7 @@ const DEFS: ScenarioDef[] = [
     groups: TL,
     hidden: ["hip_L", "hip_R", "sacrum"],
     focus: axialFocus("L1"),
+    zoom: 1.2,
     view: "superior",
     section: { landmark: "L1_canal_ant", offset: -5, fill: true },
     measures: [L.canal("L1"), L.bodyHeight("L1")],
@@ -811,6 +817,7 @@ const DEFS: ScenarioDef[] = [
     summary: "非対称な椎間板変性で腰椎に側弯と側方すべりが生じ、前弯も失われる。",
     points: ["中年以降に、椎間板と椎間関節が左右で違う傷み方をして曲がる", "カーブの頂点の近くで椎骨が横へずれる (側方すべり)。L3/4 に多い", "へこんだ側 (凹側) は椎間孔がつぶれ、神経根が圧迫されて足が痛む", "腰の痛みや生活のしにくさには、Cobb 角よりも横から見たバランスがよく関わる"],
     groups: LUMBAR,
+    zoom: 1.35,
     view: "posterior",
     measures: m("Cobb", "LL", "C7-CSVL"),
     before: { overlays: ["coronal"] },

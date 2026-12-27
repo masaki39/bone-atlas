@@ -464,6 +464,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     ],
     groups: ["cervical"],
     focus: ["C1", "C2", "C3", "C4", "C5", "C6", "C7"],
+    zoom: 1.35,
     view: "left",
     // すべり率は出さない: C6 上終板の後縁の自動推定点が椎体の後壁より前にあり、正常でも −26% と読めるため
     measures: [L.segmentalLordosis("C5")],

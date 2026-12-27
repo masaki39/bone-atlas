@@ -30,6 +30,8 @@ export interface ScenarioDef {
   points: string[];
   groups: string[];
   focus?: string[];
+  /** focus で決まる枠を、この倍率だけ寄せる (その向きでは余りが大きいとき。中央の正方形からはみ出さない範囲で) */
+  zoom?: number;
   hidden?: string[];
   section?: SectionSpec;
   view: ScenarioView;

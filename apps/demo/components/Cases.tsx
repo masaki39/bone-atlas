@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { caseLegend, CATEGORY_NAME, TOPIC_NAME, classificationLinks, displayScenario, formatMeasure, measureLabel, measureName, REGION_NAME, relatedScenarios, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
+import { caseLegend, CATEGORY_NAME, TOPIC_NAME, classificationLinks, displayScenario, formatMeasure, frameMargin, measureLabel, measureName, REGION_NAME, relatedScenarios, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { CaseList } from "@/components/CaseList";
@@ -830,7 +830,7 @@ function controlUses(target: EventTarget | null, key: string): boolean {
 /** 前と後の両方が収まるようにカメラを合わせる。骨の指定がなければ大腿骨以外の表示中の骨 */
 function frameScenario(v: AtlasViewer, s: Scenario) {
   const bones = s.focus ?? v.loadedBones.filter((b) => v.isBoneVisible(b) && !b.startsWith("femur"));
-  v.frameScenes(scenarioStages(s), bones, s.focus ? 1.25 : 1.05);
+  v.frameScenes(scenarioStages(s), bones, frameMargin(s));
 }
 
 function fmt(m: Scenario["measures"][number], v: number | undefined) {

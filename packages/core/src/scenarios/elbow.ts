@@ -2309,6 +2309,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     groups: GROUPS,
     focus: ["humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L", "capitellum_center_L"],
     hidden: [...HIDDEN, "radius_L", "ulna_L"],
+    zoom: 1.25,
     view: "inferior",
     measures: [],
     before: dubberley(),

@@ -13,6 +13,7 @@ const AXIAL = {
   hidden: ["hip_L", "hip_R", "sacrum"],
   focus: ["L4"],
   view: "superior" as const,
+  zoom: 1.5,
   // スクリューの軸を含む面
   section: { landmark: "L4_screw_entry_L", toward: "L4_screw_tip_L", fill: true },
   measures: [L.canal("L4")],
@@ -26,6 +27,7 @@ const C5_AXIAL = {
   groups: ["cervical"],
   focus: ["C5"],
   view: "superior" as const,
+  zoom: 1.15,
   section: { landmark: "C5_screw_entry_L", toward: "C5_screw_tip_L", fill: true },
   measures: [L.canal("C5")],
 };
