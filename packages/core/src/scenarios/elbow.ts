@@ -2862,7 +2862,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     stepLabels: ["上腕を押さえ、前腕を長軸の方向に引く", "引いたまま曲げはじめ、肘頭を前へ押して、鉤状突起を滑車の下へくぐらせる", "さらに曲げると、滑車がはまって戻る", "曲げ伸ばしして、外れずに動く範囲を確かめる"],
     beforeLabel: "脱臼",
     afterLabel: "整復後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "前腕がずれる量・引く距離 (24 mm)・曲げる角度 (45°・70°) と、整復の途中の通り道", "靱帯の付着部・幅と、切れる場所。内側の靱帯・関節包・筋・神経・血管は描いていない"],
+    assumptions: [STEP_ASSUMPTION, "前腕がずれる量・引く距離 (24 mm)・曲げる角度 (45°・70°) と、整復の途中の通り道", "靱帯の付着部・幅と、切れる場所。内側の靱帯・関節包・筋・神経・血管は描いていない"],
     en: {
       name: "Closed reduction of a posterior elbow dislocation (left)",
       summary: "The upper arm is held while the forearm is pulled lengthwise to bring the coronoid below the humerus. The elbow is then bent while the olecranon is pushed forward, and the joint slips back. The left elbow is seen from the outer side (front on the left).",
@@ -2875,7 +2875,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       steps: ["Hold the upper arm and pull the forearm lengthwise", "Start to bend under traction and push the olecranon forward, so that the coronoid passes below the trochlea", "Bend further until the trochlea drops back into the joint", "Move the elbow to find the range in which it stays in place"],
       beforeLabel: "Dislocated",
       afterLabel: "Reduced",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The displacement of the forearm, the traction (24 mm), the angles of bending (45° and 70°) and the path during the reduction", "The attachments and width of the ligament and the site of the tear. The medial ligament, capsule, muscles, nerves and vessels are not drawn"],
+      assumptions: [STEP_ASSUMPTION_EN, "The displacement of the forearm, the traction (24 mm), the angles of bending (45° and 70°) and the path during the reduction", "The attachments and width of the ligament and the site of the tear. The medial ligament, capsule, muscles, nerves and vessels are not drawn"],
     },
   },
 ];

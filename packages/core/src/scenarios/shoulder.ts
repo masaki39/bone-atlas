@@ -1,4 +1,4 @@
-import { robinsonFracture, type RobinsonType, shoulderFusion } from "../fracture";
+import { inferiorShoulderDislocation, robinsonFracture, type RobinsonType, shoulderFusion } from "../fracture";
 import { ao12Fracture, type AoShaftType } from "../fracture";
 import { CUFF_Z, type EllmanType, type GoutallierStage } from "../crossSection";
 import { samilsonShoulder, type SamilsonGrade } from "../fracture";
@@ -4101,7 +4101,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     stepLabels: ["骨頭の内反を戻し、大結節と骨幹を合わせる", "骨頭のてっぺんから釘を入れ、骨折部を越えて骨幹まで進める", "骨頭に 3 本、骨幹に 2 本の横止めスクリューを入れる"],
     beforeLabel: "手術前",
     afterLabel: "固定後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "釘の長さ (約 170 mm)・太さ・通り道と、スクリューの本数・向き・長さは、このモデルの骨に合わせて決めた値", "腱板と、結節に掛ける糸は描いていない"],
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "釘の長さ (約 170 mm)・太さ・通り道と、スクリューの本数・向き・長さは、このモデルの骨に合わせて決めた値", "腱板と、結節に掛ける糸は描いていない"],
     en: {
       name: "Intramedullary nailing of a proximal humerus fracture (left)",
       summary: "A short nail is passed into the canal through the top of the humeral head. Screws in several directions hold the head and the greater tuberosity.",
@@ -4114,7 +4114,47 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       steps: ["Correct the varus tilt of the head and align the tuberosity and shaft", "Pass the nail through the top of the head, across the fracture and into the shaft", "Insert three locking screws into the head and two into the shaft"],
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The length (about 170 mm), diameter and course of the nail and the number, direction and length of the screws are chosen to fit this model", "The rotator cuff and the sutures around the tuberosity are not drawn"],
+      assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The length (about 170 mm), diameter and course of the nail and the number, direction and length of the screws are chosen to fit this model", "The rotator cuff and the sutures around the tuberosity are not drawn"],
+    },
+  },
+  {
+    id: "inferior-shoulder-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "肩関節の下方脱臼 (左、直立脱臼)",
+    name_en: "Inferior shoulder dislocation (left, luxatio erecta)",
+    summary: "腕を強く上げさせる力で、上腕骨の頭が関節窩の下へ外れる。腕が頭の横に上がったまま下ろせない。",
+    points: [
+      "肩の脱臼の約 0.5% とまれ。腕を上げたままの姿勢で、見ただけで疑える",
+      "上げた腕がさらに押されると、上腕骨が肩峰をてこにして下へ外れる。上げた腕に真っすぐ力がかかって外れることもある",
+      "大結節骨折、腱板断裂、神経の傷みを伴いやすい。38 肩ほどの集まりでは、21% に神経の症状、61% に骨の傷があった",
+      "神経の症状の多くは回復する。整復の前とあとに、腋窩神経・指の動き・脈を確かめる",
+      "鎮静して、上げた腕の向きに引きながら戻す",
+    ],
+    groups: GROUPS,
+    focus: [...JOINT_FOCUS, "clavicle_medial_end_L"],
+    hidden: OTHER_SHOULDER,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: { soft: none, fractures: [inferiorShoulderDislocation("L")] },
+    beforeLabel: "正常",
+    afterLabel: "下方脱臼",
+    assumptions: ["腕の角度 (135° 上げた位置) と、骨頭のずれ (下へ 36 mm、内側へ 10 mm)", "肩甲骨は動かしていない。実際は腕と一緒に上へ回る", "大結節骨折と腱板断裂は描いていない"],
+    en: {
+      name: "Inferior shoulder dislocation (left, luxatio erecta)",
+      summary: "A force that drives the raised arm further up pushes the humeral head below the glenoid. The arm stays up beside the head and cannot be lowered.",
+      points: [
+        "Rare, about 0.5% of shoulder dislocations. The raised, fixed arm suggests it at a glance",
+        "Forced further up, the humerus levers on the acromion and the head goes down. A direct load along a raised arm can also cause it",
+        "Greater tuberosity fracture, cuff tear and nerve injury are common. In a series of about 38 shoulders, 21% had nerve signs and 61% bony injury",
+        "Most nerve signs recover. Check the axillary nerve, finger movement and pulse before and after reduction",
+        "Under sedation, it is reduced with traction in line with the raised arm",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Inferior dislocation",
+      assumptions: ["The arm position (raised 135°) and the displacement of the head (36 mm down, 10 mm medially)", "The scapula is not moved. In reality it rotates upward with the arm", "Greater tuberosity fracture and cuff tear are not drawn"],
     },
   },
 ];

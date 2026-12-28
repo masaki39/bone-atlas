@@ -1,4 +1,4 @@
-import { type WehbeType, wehbeFracture } from "../fracture";
+import { torusFracture, type WehbeType, wehbeFracture } from "../fracture";
 import { rheumatoidThumb, type RheumatoidThumbType } from "../fracture";
 import { doyleFracture, type DoyleType } from "../fracture";
 import { nalebuffFinger, type NalebuffStage } from "../swanNeck";
@@ -62,6 +62,7 @@ const PLATE = { kind: "growthPlate", side: "L" } as const;
 const physeal = (m: Parameters<typeof distalRadiusPhysealFracture>[1] = {}): SceneSpec => ({ fractures: distalRadiusPhysealFracture("L", m), soft: none, implants: [PLATE] });
 const slipped = physeal({ dorsal: 23, shift: 8 });
 const PHYSIS_FOCUS = ["volar_plate1_L", "radius_physis_pin1_L", "ulnar_styloid_L", "scaphoid_screw_entry_L"];
+const TORUS_FOCUS = ["volar_plate1_L", "radius_physis_pin1_L", "ulnar_styloid_L"];
 const CHILD = ["大人の骨の形で描いている。子どもの骨は小さく、骨端の形も異なる", "Drawn with adult bones. A child's bones are smaller and the epiphysis has a different shape"];
 
 const SCAPHOID_FOCUS = ["volar_plate4_L", "radial_styloid_L", "ulnar_styloid_L", "scaphoid_screw_entry_L"];
@@ -1130,7 +1131,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     stepLabels: ["手を引いて、関節面の傾きと長さを戻す", "皮膚の上から 3 本の鋼線を入れる"],
     beforeLabel: "手術前",
     afterLabel: "固定後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "鋼線の本数・位置・向き・太さ (1.6 mm)。皮膚とギプスは描いていない"],
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "鋼線の本数・位置・向き・太さ (1.6 mm)。皮膚とギプスは描いていない"],
     en: {
       name: "Pinning of a distal radius fracture (left)",
       summary: "The hand is pulled to reduce the fracture, and three wires are placed through the skin to hold it. No open incision is needed and the operation is short.",
@@ -1144,7 +1145,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       steps: ["Pull the hand to restore the tilt and length of the joint surface", "Place three wires through the skin"],
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The position of the fracture line and the displacement", "The number, position, direction and diameter (1.6 mm) of the wires. The skin and the cast are not drawn"],
+      assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the displacement", "The number, position, direction and diameter (1.6 mm) of the wires. The skin and the cast are not drawn"],
     },
   },
   {
@@ -2556,7 +2557,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     stepLabels: ["中指を、中手骨の底から取り除く (赤)", "示指を中指の中手骨の底へ移す", "鋼線で留める"],
     beforeLabel: "手術前",
     afterLabel: "手術後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "巨指症の大きさと曲がりは、病気の図と同じ推定", "中手骨を切る高さ、移した示指の向き、鋼線の本数と向き", "皮膚・脂肪・神経と、作り直す靱帯は描いていない。示指を移さず、環指を寄せる方法もある"],
+    assumptions: [STEP_ASSUMPTION, "巨指症の大きさと曲がりは、病気の図と同じ推定", "中手骨を切る高さ、移した示指の向き、鋼線の本数と向き", "皮膚・脂肪・神経と、作り直す靱帯は描いていない。示指を移さず、環指を寄せる方法もある"],
     en: {
       name: "Ray resection for macrodactyly (left middle finger, index transposition)",
       summary: "An oversized middle finger is removed through the base of its metacarpal. The index finger (orange) is moved onto the base of the middle metacarpal to close the gap. Shown from the back of the hand.",
@@ -2570,7 +2571,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       steps: ["Remove the middle finger through the base of its metacarpal (red)", "Move the index finger onto the base of the middle metacarpal", "Hold it with wires"],
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The size and curve of the enlarged finger are the same estimates as in the disease scenario", "The level of the metacarpal cut, the direction of the moved index finger and the number and direction of the wires", "Skin, fat, nerves and the rebuilt ligament are not drawn. Another option is to bring the ring finger across without moving the index finger"],
+      assumptions: [STEP_ASSUMPTION_EN, "The size and curve of the enlarged finger are the same estimates as in the disease scenario", "The level of the metacarpal cut, the direction of the moved index finger and the number and direction of the wires", "Skin, fat, nerves and the rebuilt ligament are not drawn. Another option is to bring the ring finger across without moving the index finger"],
     },
   },
   {
@@ -6401,6 +6402,43 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the displacement", "The length, width and course of the plate and the position and diameter (2.7 mm) of the screws. The extensor tendons are not drawn"],
+    },
+  },
+  {
+    id: "torus-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "小児の橈骨遠位の隆起骨折 (左、バックル骨折)",
+    name_en: "Torus (buckle) fracture of the distal radius in a child (left)",
+    summary: "柔らかい子どもの骨が縦に押されて、背側の皮質が輪のように盛り上がる。折れ目はつながったままでずれない。親指の側の真横から見た図 (右が手の甲の側)。",
+    points: [
+      "手をついて転んだ子どもの、手首の近くの痛みと軽い腫れで疑う。子どもの手首でもっとも多い骨折のひとつ",
+      "X 線の側面像で、背側の皮質の小さなふくらみやくびれを探す。皮質が切れていれば、別の型 (若木骨折) として扱う",
+      "ずれないので、整復も手術も要らない",
+      "4〜15 歳の 965 人の比較試験では、包帯だけですぐ帰した群と、しっかり固定した群で、3 日後の痛みは同じだった (3.21 と 3.14)。合併症も 1.0% と 0.6% で差がなかった",
+    ],
+    groups: GROUPS,
+    focus: TORUS_FOCUS,
+    view: "left",
+    measures: [],
+    before: { soft: none },
+    after: { soft: none, fractures: [torusFracture("L")] },
+    beforeLabel: "正常",
+    afterLabel: "隆起骨折",
+    assumptions: [CHILD[0], "盛り上がりの高さ (3 mm)、広がり、位置 (手首から約 2.5 cm)。実際はもっと小さいことが多い"],
+    en: {
+      name: "Torus (buckle) fracture of the distal radius in a child (left)",
+      summary: "A child's soft bone is pressed lengthwise and the dorsal cortex bulges like a ring. The bone stays in continuity and does not displace. Seen from the thumb side (the back of the hand is on the right).",
+      points: [
+        "Suspect it in a child with pain and slight swelling near the wrist after a fall on the hand. It is one of the most common wrist fractures in children",
+        "On the lateral radiograph look for a small bulge or kink in the dorsal cortex. A break in the cortex makes it a different type (greenstick)",
+        "It does not displace, so neither reduction nor surgery is needed",
+        "In a randomized trial of 965 children aged 4–15, pain at 3 days was the same with a soft bandage and immediate discharge as with rigid immobilization (3.21 vs 3.14). Complications did not differ (1.0% vs 0.6%)",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torus fracture",
+      assumptions: [CHILD[1], "The height (3 mm), extent and site (about 2.5 cm from the wrist) of the bulge. It is often smaller in reality"],
     },
   },
 ];
