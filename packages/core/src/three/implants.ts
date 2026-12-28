@@ -8,6 +8,7 @@ import { grafSection, type GrafType } from "../graf";
 import { FOREARM_COMPARTMENTS, FOREARM_Y, forearmSection, type ForearmStage } from "../forearmCompartments";
 import { type BilskyGrade, BILSKY_OFFSET, bilskySection, canalSection, CUFF_Z, discSection, type DiscShape, ellmanSection, FORAMEN_X, foramenSection, supraspinatusSection, SUPRASPINATUS_X, type EllmanType, type GoutallierStage, type LeeGrade, type Point2, type SchizasGrade } from "../crossSection";
 import * as THREE from "three";
+import { CLAW_ANCHOR, CLAW_FINGERS, clawKnots, clawPulley, type ClawStage, clawTendon } from "../clawHand";
 import { type CamptodactylyStage, RELEASED, superficialisPath } from "../camptodactyly";
 import { giantFingerSkin, type MacrodactylyStage } from "../macrodactyly";
 import { CLEFT_WIRES } from "../cleftHand";
@@ -2294,6 +2295,8 @@ export class Implants {
         return this.addTransverseScapularLigament(ctx, spec.side, !!spec.torn);
       case "macrodactyly":
         return this.addMacrodactyly(ctx, spec.side, spec.giant ?? "normal");
+      case "clawHand":
+        return this.addClawHand(ctx, spec.side, spec.claw ?? "normal");
       case "camptodactyly":
         return this.addCamptodactyly(ctx, spec.side, spec.campto ?? "normal");
       case "crownedDens":
@@ -4209,6 +4212,31 @@ export class Implants {
     g.name = `macrodactyly-${side}`;
     g.add(...this.fingerSkin(giantFingerSkin(stage), (p) => fromLocal(f, p)));
     this.attach(ctx, `metacarpal4_${side}`, ctx.local(`metacarpal4_head_${side}`), g);
+  }
+
+  /** 鷲手の環指と小指の浅指屈筋腱と A1 滑車。ラッソ法では、腱が滑車を回って自分に縫い付く */
+  private addClawHand(ctx: SceneContext, side: Side, stage: ClawStage): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const at = (p: Local) => v3(fromLocal(f, p));
+    const g = new THREE.Group();
+    g.name = `claw-hand-${side}`;
+    for (const k of CLAW_FINGERS) {
+      const line = new THREE.CatmullRomCurve3(clawTendon(k, stage).map(at), false, "centripetal").getSpacedPoints(120);
+      g.add(new THREE.Mesh(bellyTube(line.map((p): BellyPoint => ({ p, w: 1.8, h: 1 })), v3(f.left), [0.8, 0.8], 1, 4), this.materials.tendon));
+      const { center, along } = clawPulley(k, stage);
+      const ring = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 6.5, 32, 1, true), this.materials.pulley);
+      ring.position.copy(at(center));
+      ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), at(along).sub(at([0, 0, 0])).normalize());
+      g.add(ring);
+      if (stage === "lasso") for (const p of clawKnots(k)) {
+        const knot = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.4, 8, 24), this.materials.polyethylene);
+        knot.position.copy(at(p));
+        knot.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), v3(f.up));
+        g.add(knot);
+      }
+    }
+    this.attach(ctx, `metacarpal4_${side}`, fromLocal(f, CLAW_ANCHOR), g);
   }
 
   /** 屈指症の、小指の浅指屈筋の腱 */

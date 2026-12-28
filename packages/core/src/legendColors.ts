@@ -814,6 +814,8 @@ export const LEGEND_COLORS: Record<string, string> = {
   "intersection-syndrome": "firstCompartment:d8705c firstCompartment:f2cf5b firstCompartment:e8dcc0 wristExtensors:a8483f wristExtensors:eadfc4 wristExtensors:b5524a firstCompartment:d8482f",
   "forearm-compartment-syndrome": "forearmSection:e3bd9a forearmSection:f0ece2 forearmSection:db8494 forearmSection:94508f forearmSection:e0913c forearmSection:c8453f forearmSection:d0332f forearmSection:f2cf5b forearmSection:ff7a00",
   "forearm-fasciotomy": "forearmSection:e3bd9a forearmSection:f0ece2 forearmSection:db8494 forearmSection:94508f forearmSection:e0913c forearmSection:c8453f forearmSection:d0332f forearmSection:ff7a00 forearmSection:f2cf5b",
+  "ulnar-claw-hand": "clawHand:d8705c clawHand:e8dcc0",
+  "zancolli-lasso": "clawHand:d8705c clawHand:e8dcc0 clawHand:e9e4d3",
   "odontoid-fracture": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff bone:ff4d4f",
   "odontoid-classification": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff bone:e9b949",
   "hangman-fracture": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff bone:ff4d4f disc:5f7f93",

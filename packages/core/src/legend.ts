@@ -295,6 +295,7 @@ export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   ringFlexor: { e8dcc0: ["Pulleys", "滑車"], "*": ["Flexor tendons", "屈筋腱"] },
   ringFdpSuture: SUTURE,
   flexorSheath: { d9c34a: PUS, "4aa3d8": ["Irrigation catheter", "洗浄の管"] },
+  clawHand: ["Superficial flexor tendon and A1 pulley", "浅指屈筋腱と A1 滑車"],
   camptodactyly: { d8482f: ["Tight superficial flexor tendon", "突っ張る浅指屈筋腱"], "*": ["Superficial flexor tendon", "浅指屈筋腱"] },
   triggerThumb: { d8705c: ["Flexor pollicis longus tendon", "長母指屈筋腱"], e8dcc0: ["Pulleys", "滑車"], f2cf5b: ["Radial digital nerve", "橈側の指神経"] },
   inducedMembrane: { "*": ["Membrane formed around the cement", "セメントのまわりにできた膜"] },

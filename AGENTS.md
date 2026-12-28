@@ -60,6 +60,7 @@
 | `glomusTumor.ts` | 環指の爪・爪床と、爪の下のグロムス腫瘍、縦に切り開いた傷。指先のランドマークもここ |
 | `triggerThumb.ts` | 小児の強剛母指の長母指屈筋腱・こぶ・3 つの滑車・橈側の指神経。IP 関節の角度に合わせて、腱とこぶが一緒に動く |
 | `camptodactyly.ts` / `macrodactyly.ts` | 屈指症の小指の形 (`radialPalsy.ts` の `handPosture`) と浅指屈筋の腱 / 巨指症の中指の骨と皮膚の大きさ |
+| `clawHand.ts` | 尺骨神経麻痺の鷲手 (環指と小指) の関節の角度、浅指屈筋腱と A1 滑車、ラッソ法の通り道。動きの間の形は `radialPalsy.ts` の `handBetween` |
 | `cleftHand.ts` | 裂手の欠ける骨と指の傾き、示指を中指の中手骨へ移す動きと鋼線 |
 | `fibularHemimelia.ts` | 腓骨列欠損 (Achterman–Kalamchi 分類) の腓骨の残り方、脛骨の短さと曲がり、足の傾き |
 | `crystalDeposits.ts` | 偽痛風の石灰化の粒 (歯突起のまわりと半月板)、環椎横靱帯の通り道 |
