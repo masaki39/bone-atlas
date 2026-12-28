@@ -1,6 +1,7 @@
 import { BONE_DEFECT, LAPIDUS_SCREWS, PIP_WIRE, SLING_END } from "../fracture";
 import { type EnnekingStage, ennekingStageSection } from "../ennekingStage";
 import { type EnnekingMargin, ennekingSection } from "../ennekingMargin";
+import { MOREL_Z, type MorelStage, morelSection } from "../morelLavallee";
 import { HEALING_Z, type HealingStage, healingSection } from "../fractureHealing";
 import { type LodwickType, lodwickSection } from "../lodwick";
 import { type MeniscalTear, type TearPoint, meniscalTearPieces } from "../meniscalTears";
@@ -576,6 +577,11 @@ export class Implants {
     cutLine: new THREE.MeshStandardMaterial({ color: 0xd81e2c, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -600 }),
     reactiveZone: new THREE.MeshStandardMaterial({ color: 0xf0a24a, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -200 }),
     sectionMuscle: new THREE.MeshStandardMaterial({ color: 0xa8615a, roughness: 0.85 }),
+    degloveFluid: new THREE.MeshStandardMaterial({ color: 0x7d2328, roughness: 0.5 }),
+    pseudocapsule: new THREE.MeshStandardMaterial({ color: 0x8c6bb0, roughness: 0.8 }),
+    skinBand: new THREE.MeshStandardMaterial({ color: 0xe8b591, roughness: 0.8 }),
+    perforator: new THREE.MeshStandardMaterial({ color: 0xd8202a, roughness: 0.6 }),
+    drainTube: new THREE.MeshStandardMaterial({ color: 0x5fb8c9, roughness: 0.4 }),
     hematoma: new THREE.MeshStandardMaterial({ color: 0xa83232, roughness: 0.7 }),
     softCallus: new THREE.MeshStandardMaterial({ color: 0x8fc4e8, roughness: 0.6 }),
     hardCallus: new THREE.MeshStandardMaterial({ color: 0xe0a04c, roughness: 0.85 }),
@@ -1618,6 +1624,8 @@ export class Implants {
         return this.addDiscSection(ctx, spec.shape);
       case "campanacciSection":
         return this.addCampanacciSection(ctx, spec.grade);
+      case "morelSection":
+        return this.addMorelSection(ctx, spec.stage);
       case "healingSection":
         return this.addHealingSection(ctx, spec.stage);
       case "lodwickSection":
@@ -5732,6 +5740,23 @@ export class Implants {
       { shapes: [...s.cortex, ...s.rim].map(down), material: this.materials.corticalBand },
       { shapes: s.tumor.length ? [down(s.tumor)] : [], material: this.materials.tumorFlat },
     ], 0.04);
+  }
+
+  /** 股関節の外側の前額断に、皮下が筋膜からはがれた病変を描く。骨の外なので、層の間は広めにとる */
+  private addMorelSection(ctx: SceneContext, stage: MorelStage): void {
+    const s = morelSection(stage);
+    const down = (p: Point2[]) => p.map(([x, y]): Point2 => [x, -y]);
+    this.addPlanar(ctx, "femur_L", "morel-section", new THREE.Vector3(0, 0, MOREL_Z), [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)], [
+      { shapes: s.muscle.map(down), material: this.materials.sectionMuscle },
+      { shapes: s.fat.map(down), material: this.materials.fat },
+      { shapes: s.fluid.map(down), material: this.materials.degloveFluid },
+      { shapes: s.capsule.map(down), material: this.materials.pseudocapsule },
+      { shapes: s.fascia.map(down), material: this.materials.corticalBand },
+      { shapes: s.skin.map(down), material: this.materials.skinBand },
+      { shapes: s.lobules.map(down), material: this.materials.fat },
+      { shapes: s.vessels.map(down), material: this.materials.perforator },
+      { shapes: s.drain.map(down), material: this.materials.drainTube },
+    ], 0.12);
   }
 
   /** 大腿骨の骨幹の縦断に、骨折の治り方の模式図を描く。骨の切り口 (面の 0.15 mm 下) より手前に収めるので、ない層は詰める */

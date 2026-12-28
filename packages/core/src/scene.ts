@@ -2,6 +2,7 @@ import type { ClawStage } from "./clawHand";
 import type { BoneLesion } from "./boneLesions";
 import type { EnnekingStage } from "./ennekingStage";
 import type { EnnekingMargin } from "./ennekingMargin";
+import type { MorelStage } from "./morelLavallee";
 import type { HealingStage } from "./fractureHealing";
 import type { LodwickType } from "./lodwick";
 import type { MeniscalTear } from "./meniscalTears";
@@ -615,6 +616,7 @@ export type ImplantSpec =
   | { kind: "bilskySection"; grade: BilskyGrade } // T10 の輪切りに描く腫瘍・硬膜管・脊髄 (Bilsky 分類)。体の一部
   | { kind: "discSection"; shape: DiscShape } // L4/5 の正中の縦断に描く椎間板と硬膜管 (ヘルニアの形)。体の一部
   | { kind: "campanacciSection"; grade: CampanacciGrade } // 左の大腿骨遠位の前額断に描く皮質と骨巨細胞腫 (Campanacci 分類)。体の一部
+  | { kind: "morelSection"; stage: MorelStage } // 股関節の外側の前額断に描く、皮膚・脂肪・筋膜・筋と、はがれた所の液 (モレル・ラバレー病変)
   | { kind: "healingSection"; stage: HealingStage } // 大腿骨の骨幹の縦断に描く、骨折の治り方の模式図 (仮骨・プレートなど)
   | { kind: "lodwickSection"; type: LodwickType } // 同じ断面に描く、骨の壊れ方の型 (Lodwick 分類)。体の一部
   | { kind: "ennekingSection"; margin: EnnekingMargin } // 同じ断面に描く、腫瘍の切除縁の 4 つの型。体の一部と切る線

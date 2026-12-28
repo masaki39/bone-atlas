@@ -88,6 +88,7 @@ export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
   [["breastbone fracture", "胸骨の骨折", "sternum fracture"], ["胸骨骨折"]],
   [["骨癒合", "bone healing", "bone union", "secondary healing", "indirect healing", "間接治癒", "二次性骨癒合", "callus", "仮骨"], ["骨折の治り方"]],
   [["primary healing", "primary bone healing", "一次性骨癒合", "cutting cone", "絶対的安定性", "absolute stability"], ["直接治癒"]],
+  [["degloving", "closed degloving", "デグロービング", "剥脱損傷", "morel lavallee"], ["モレル・ラバレー病変"]],
   [["patella baja", "patella infera", "膝蓋骨低位"], ["膝蓋骨の高さ", "伸展拘縮"]],
   [["patella alta", "膝蓋骨高位", "insall-salvati", "caton-deschamps", "caton"], ["膝蓋骨の高さ", "脛骨粗面の遠位"]],
   [["arthrofibrosis", "関節線維症"], ["伸展拘縮"]],
