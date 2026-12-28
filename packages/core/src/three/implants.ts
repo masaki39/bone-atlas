@@ -30,6 +30,7 @@ import { ADDUCTUS_WIRES, adductusGraft } from "../fracture";
 import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
+import { HALO_PINS, HALO_RING, HALO_RODS, haloAt, haloPin, vestPanel } from "../haloVest";
 import { HUMERAL_NAIL, HUMERAL_NAIL_LOCKS, HUMERAL_NAIL_RADIUS, SHORT_HUMERAL_NAIL, SHORT_HUMERAL_NAIL_LOCKS } from "../humeralNail";
 import { alongPath, type FlexorSheathState, SHEATH_SPAN, sheathSac } from "../flexorSheath";
 import { FLOATING_SKIN, POLLEX_WIRE } from "../pollicization";
@@ -548,6 +549,7 @@ export class Implants {
     rod: MATERIALS.rod(),
     peek: MATERIALS.peek(),
     carbon: MATERIALS.carbon(),
+    vest: new THREE.MeshStandardMaterial({ color: 0xcfdbe6, roughness: 0.8, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false }), // ハローのベスト。中の胸郭が見えるように透かす
     cement: MATERIALS.cement(),
     polyethylene: MATERIALS.polyethylene(),
     tube: MATERIALS.tube(),
@@ -860,6 +862,9 @@ export class Implants {
       case "labrumSutures":
       case "slapAnchors":
       case "slapSutures":
+      case "haloRing":
+      case "haloVest":
+      case "haloRods":
       case "tmtGraft":
       case "closingWedgePlate":
       case "tibialFixatorPins":
@@ -1387,6 +1392,7 @@ export class Implants {
         return this.addCruciate(ctx, spec.kind, spec.side, !!spec.torn);
       case "achilles":
         if (spec.kuwada) return this.addKuwada(ctx, spec.side, spec.kuwada);
+        if (spec.hemi) return this.addAchillesLengthening(ctx, spec.side, spec.hemi === "slid");
         return this.addAchilles(ctx, spec.side, !!spec.torn || !!spec.released, !!spec.swollen, !!spec.released);
       case "heelBursa":
         return this.addHeelBursa(ctx, spec.side);
@@ -1766,6 +1772,10 @@ export class Implants {
         return this.addFibularNail(ctx, spec.side, spec.kind === "fibularNailLocks");
       case "c1RingRod":
         return this.addC1RingRod(ctx);
+      case "haloRing":
+      case "haloVest":
+      case "haloRods":
+        return this.addHalo(ctx, spec.kind);
       case "tmtGraft":
         return this.addTmtGraft(ctx, spec.side);
       case "closingWedgePlate":
@@ -6134,6 +6144,45 @@ export class Implants {
     });
   }
 
+  /** ハローベスト。輪とピンと支柱は環椎 (頭と一緒に動く) に、ベストは胸椎に付ける */
+  private addHalo(ctx: SceneContext, part: "haloRing" | "haloVest" | "haloRods"): void {
+    const g = new THREE.Group();
+    g.name = { haloRing: "halo-ring", haloVest: "halo-vest", haloRods: "halo-rods" }[part];
+    if (part === "haloRing") {
+      const loop = new THREE.CatmullRomCurve3(Array.from({ length: 48 }, (_, i) => v3(haloAt(i * 7.5))), true);
+      const ring = new THREE.Mesh(new THREE.TubeGeometry(loop, 160, 5, 12, true), this.materials.carbon);
+      g.add(ring);
+      for (const p of HALO_PINS) {
+        const [a, b] = haloPin(p).map(v3);
+        const neck = b.clone().lerp(a, 0.2);
+        g.add(cylinderBetween(a, neck, 2.6, this.materials.ti));
+        g.add(cylinderBetween(b, neck, 0.6, this.materials.ti, 2.6));
+        g.add(cylinderBetween(a, a.clone().lerp(b, 0.12), 4.4, this.materials.ti));
+      }
+    } else if (part === "haloRods") {
+      for (const [a, b] of HALO_RODS.map((x) => x.map(v3))) {
+        g.add(cylinderBetween(a.clone().add(new THREE.Vector3(0, 14, 0)), b, 4, this.materials.carbon));
+        const out = new THREE.Vector3(0, 0, Math.sign(a.z - 6));
+        for (const y of [740, 470]) {
+          const q = a.clone().lerp(b, (740 - y) / 300);
+          g.add(cylinderBetween(q.clone().addScaledVector(out, -9), q.clone().addScaledVector(out, 9), 7, this.materials.plate));
+          // 下の留め具は、ベストの面まで届かせる
+          if (y < 740) g.add(cylinderBetween(q, q.clone().addScaledVector(out, -30), 4.5, this.materials.plate));
+        }
+      }
+    } else for (const front of [true, false]) {
+      const rows = vestPanel(front);
+      const cols = rows[0].length;
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.Float32BufferAttribute(rows.flat(2), 3));
+      geometry.setIndex(rows.slice(1).flatMap((_, i) => Array.from({ length: cols - 1 }, (_, j) => [i * cols + j, i * cols + j + 1, (i + 1) * cols + j, i * cols + j + 1, (i + 1) * cols + j + 1, (i + 1) * cols + j]).flat()));
+      geometry.computeVertexNormals();
+      g.add(new THREE.Mesh(geometry, this.materials.vest));
+    }
+    const bone = part === "haloVest" ? "T6" : "C1";
+    this.attach(ctx, bone, part === "haloVest" ? [0, 430, 10] : HALO_RING.center, g);
+  }
+
   /** 軟骨を取った第2・3足根中足関節に詰めた骨の粒。関節の位置は、またぐプレートの真ん中の点から */
   private addTmtGraft(ctx: SceneContext, side: Side): void {
     for (const ray of [2, 3]) {
@@ -8597,6 +8646,34 @@ export class Implants {
       part(lower, this.materials.tendon, [5, 3], 0.97);
       this.addFrays(g, top, -1);
       this.addFrays(g, low, 1);
+    }
+    this.attach(ctx, `tibia_${side}`, a.path[7].p.toArray(), g);
+  }
+
+  /** アキレス腱延長 (3 か所の半切。下から内側・外側・内側)。slid: 足を起こして、切れ目の間で線維が滑り、すき間が開いた状態 (量は推定) */
+  private addAchillesLengthening(ctx: SceneContext, side: Side, slid: boolean): void {
+    const a = this.achillesPath(ctx, side);
+    if (!a) return;
+    const across = new THREE.Vector3(1, 0, 0);
+    const g = new THREE.Group();
+    g.name = `achilles-${side}`;
+    const part = (q: BellyPoint[], material: THREE.Material, end: [number, number]) => g.add(new THREE.Mesh(bellyTube(q, across, end, 0.97, 400), material));
+    part(a.path.slice(0, 7), this.materials.muscle, [30, 40]);
+    const tendon = a.path.slice(4);
+    const foot = a.path[9].p.y;
+    const [top, low] = [tendonAt(a.path, foot + 76), tendonAt(a.path, foot + 6)];
+    part([...tendon.filter((x) => x.p.y > top.p.y + 4), top], this.materials.tendon, [40, 1]);
+    part([low, ...tendon.filter((x) => x.p.y < low.p.y - 4)], this.materials.tendon, [1, 3]);
+    const gap = slid ? 9 : 1.6;
+    const medial = side === "L" ? -1 : 1;
+    // 半分ずつの帯。切れ目の高さで途切れさせる
+    for (const [half, cuts] of [[medial, [18, 62]], [-medial, [40]]] as const) {
+      const ends = [4, ...cuts.flatMap((c) => [c - gap / 2, c + gap / 2]), 78];
+      for (let i = 0; i < ends.length; i += 2) {
+        const [from, to] = [foot + ends[i], foot + ends[i + 1]];
+        const line = Array.from({ length: 7 }, (_, k) => tendonAt(a.path, to + ((from - to) * k) / 6));
+        part(bellyStrip(line, across, half < 0 ? -1 : 0.02, half < 0 ? -0.02 : 1), this.materials.tendon, [1, 1]);
+      }
     }
     this.attach(ctx, `tibia_${side}`, a.path[7].p.toArray(), g);
   }

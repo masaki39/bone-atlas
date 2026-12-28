@@ -298,6 +298,8 @@ const BEAK_FOCUS = ["achilles8_L", "calcaneal_ant_process_L", "achilles11_L", "a
 const cordTorn: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L", torn: true }] };
 const kuwada = (type: "I" | "II" | "III" | "IV"): SceneSpec => ({ ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L", kuwada: type }] });
 const cordWhole: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L" }] };
+/** 尖足 (足首の角度。背屈が +) と、アキレス腱の 3 か所の半切 */
+const equinus = (deg: number, hemi?: "cut" | "slid"): SceneSpec => ({ ...HEELCORD, heading: 60, fractures: ankleDorsiflexion("L", deg), jointLigaments: [{ kind: "achilles", side: "L", ...(hemi && { hemi }) }] });
 
 /** ピロン骨折 (左)。前から見る。固定した図では、下腿の創外固定まで入れる */
 const PILON: SceneSpec = { soft: none, heading: 8 };
@@ -5911,6 +5913,49 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The length (about 135 mm), diameter (3.6 mm, 6 mm at the malleolus) and course of the nail, and the number and direction of the screws. A syndesmotic screw into the tibia is not drawn"],
+    },
+  },
+  {
+    id: "achilles-tendon-lengthening",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "アキレス腱延長術 (左、尖足、3 か所の半切)",
+    name_en: "Achilles tendon lengthening (left, equinus, triple hemisection)",
+    summary: "つま先が下を向いて固まった足 (尖足) で、アキレス腱を 3 か所で半分ずつ切り、足を起こして腱を滑らせて延ばす。うしろの内側から見た図。",
+    points: [
+      "皮膚の小さな傷から、下から内側・外側・内側の順に腱の幅の半分だけ切る。腱は途切れず、線維が滑って延びる",
+      "膝を曲げると足首が反るなら、硬いのは腓腹筋だけ。そのときは腓腹筋の腱膜だけを延ばす方法もある",
+      "糖尿病で足の裏の前の潰瘍がくり返す人にも行う。ギプスだけだと 81% で再発し、延長を加えると 38% だった (2 年、比較試験)",
+      "延ばしすぎると、踵に体重が集まって踵の潰瘍になったり、蹴り出す力が落ちたりする",
+      "術後の一例では、4 週は体重をかけずに固定し、8 週まで装具のブーツで歩く",
+    ],
+    groups: GROUPS,
+    focus: HEELCORD_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "posterior",
+    measures: [],
+    before: equinus(-22),
+    after: equinus(6, "slid"),
+    steps: () => [equinus(-22, "cut")],
+    stepLabels: ["腱を 3 か所で、半分ずつ切る", "足を起こすと、切れ目の間で線維が滑って延びる"],
+    beforeLabel: "手術前 (尖足)",
+    afterLabel: "延長後",
+    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "尖足の角度 (22°) と、延ばしたあとに起きる角度 (背屈 6°)", "切る高さ (付着部の 18・40・62 mm 上) と、すき間の広がり。長さは引き延ばした分を模式で示した", "踵骨の動きの軸"],
+    en: {
+      name: "Achilles tendon lengthening (left, equinus, triple hemisection)",
+      summary: "In a foot fixed pointing down (equinus), the Achilles tendon is cut halfway across at three levels. The foot is then raised and the tendon slides longer. Seen from behind and medially.",
+      points: [
+        "Through tiny skin cuts, half the width is divided medially, laterally and medially again from below upward. The tendon stays continuous and lengthens as its fibers slide",
+        "If the ankle comes up when the knee is bent, only the gastrocnemius is tight. Lengthening its aponeurosis alone is then an option",
+        "It is also used for recurrent forefoot ulcers in diabetes. In a randomized trial ulcers recurred in 81% with a cast alone and 38% with added lengthening at 2 years",
+        "Too much lengthening shifts load to the heel, which can ulcerate, and weakens push-off",
+        "One protocol uses a splint or cast without weight bearing for 4 weeks, then a walking boot until 8 weeks",
+      ],
+      steps: ["Cut halfway across the tendon at three levels", "Raise the foot so that the fibers slide between the cuts and the tendon lengthens"],
+      beforeLabel: "Before surgery (equinus)",
+      afterLabel: "Lengthened",
+      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The equinus angle (22°) and the position after lengthening (6° of dorsiflexion)", "The levels of the cuts (18, 40 and 62 mm above the insertion) and the width of the gaps. The stretch is schematic", "The axis of heel motion"],
     },
   },
 ];

@@ -129,6 +129,9 @@ const torticollis = (amount: number, stage?: TorticollisStage): SceneSpec => ({
   soft: { cord: false, structures: ["skull", "occiput", "sternum", "first_ribs", "ribs", "sternocleidomastoid_L", "sternocleidomastoid_R"], ...(stage && { torticollis: { side: "L", stage } }) },
 });
 
+/** ハローベスト。頭蓋骨と胸郭も見せる。環椎の骨折のずれは変えない */
+const halo = (...implants: SceneSpec["implants"] & object): SceneSpec => ({ heading: 35, soft: { cord: false, structures: ["skull", "occiput", "sternum", "first_ribs", "ribs"] }, cuts: [{ bone: "C1", kind: "jefferson", displacement: 3 }], implants });
+
 /** Gehweiler 分類: 環椎横靱帯も描き、3b 型で切る */
 const gehweiler = (type?: GehweilerType): SceneSpec => ({ soft: { cord: false }, ...(type && { fractures: [gehweilerFracture(type)] }), jointLigaments: [{ kind: "crownedDens", side: "L", ...(type === "3b" && { torn: true }) }] });
 
@@ -1632,6 +1635,49 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       beforeLabel: "Burst fracture",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "Displacement of the lateral masses is 3 mm on each side (symmetric), and the fracture lines are schematic", "The direction and length of the screws and the course of the rod"],
+    },
+  },
+  {
+    id: "halo-vest",
+    category: "surgery",
+    topic: "fixation",
+    region: "cervical",
+    name_ja: "ハローベスト固定 (上位頸椎の骨折)",
+    name_en: "Halo vest immobilization (upper cervical fracture)",
+    summary: "頭の骨に 4 本のピンで輪を留め、支柱で胸のベストにつないで、首を外から動かないようにする。左の斜め前から見た図。",
+    points: [
+      "環椎や歯突起の骨折などで、手術をしないで治すときの、いちばん強い外からの固定",
+      "輪は眉の約 1 cm 上に置く。前のピンは眉の外側 1/3 の上に入れ、内側を通る神経を避ける",
+      "ピンは向かい合う 2 本を同時に締める。大人では 0.9 Nm (8 インチポンド) が目安",
+      "121 人の報告では平均 10 週間付けた。10.7% は固定を続けられないか、骨が付かず、46% に合併症があった",
+      "ピンのゆるみは 2〜50%、ピンの感染は 6〜22% と報告に幅がある。自分で締めてはいけない (骨を貫いて脳に達した例がある)",
+    ],
+    groups: TORTICOLLIS_GROUPS,
+    focus: [...TORTICOLLIS_FOCUS, "T8_sup_ant"],
+    hidden: TORTICOLLIS_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: halo(),
+    after: halo({ kind: "haloRing" }, { kind: "haloVest" }, { kind: "haloRods" }),
+    steps: (_, after) => [{ ...after, implants: after.implants!.slice(0, 1) }, { ...after, implants: after.implants!.slice(0, 2) }],
+    stepLabels: ["輪を頭に合わせ、4 本のピンで留める", "胸にベストを着ける", "輪とベストを支柱でつなぐ"],
+    beforeLabel: "固定前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "輪・ピン・支柱・ベストの大きさと形、ピンの太さ。製品によって違う", "皮膚は描いていないので、輪と頭の間が実際より広く見える", "環椎の骨折 (ずれ 3 mm) は、固定の前後で変えていない。整復が要るときは、先に牽引する"],
+    en: {
+      name: "Halo vest immobilization (upper cervical fracture)",
+      summary: "A ring is fixed to the skull with four pins and joined by rods to a vest on the chest, holding the neck still from outside. Seen from the front left.",
+      points: [
+        "The strongest external support for fractures of the atlas or dens treated without surgery",
+        "The ring sits about 1 cm above the eyebrows. The front pins go above the outer third of the eyebrows to avoid the nerves nearer the midline",
+        "Opposite pins are tightened together, to about 0.9 Nm (8 inch-pounds) in adults",
+        "In a series of 121 patients it was worn for 10 weeks on average. It failed in 10.7%, and 46% had a complication",
+        "Reported rates vary: loose pins 2–50% and pin site infection 6–22%. Patients must not tighten the pins themselves, because pins have penetrated the skull",
+      ],
+      steps: ["Fit the ring to the head and fix it with four pins", "Put the vest on the chest", "Join the ring and the vest with rods"],
+      beforeLabel: "Before",
+      afterLabel: "Immobilized",
+      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The size and shape of the ring, pins, rods and vest, which differ between products", "The skin is not drawn, so the gap between ring and head looks wider than it is", "The atlas fracture (3 mm displacement) is the same before and after. If reduction is needed, traction is applied first"],
     },
   },
 ];

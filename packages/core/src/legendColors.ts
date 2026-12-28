@@ -515,6 +515,7 @@ export const LEGEND_COLORS: Record<string, string> = {
   "deltoid-ligament-injury": "deltoid:d8705c",
   "deltoid-ligament-repair": "deltoid:d8705c deltoidSuture:e9e4d3",
   "scarf-osteotomy": "bone:ff4d4f cutline:ff4d4f",
+  "achilles-tendon-lengthening": "achilles:a8483f achilles:d8705c",
   "proximal-humerus-fracture": "bone:5fa8d3",
   "neer-classification": "bone:e9b949 bone:7cc27a bone:5fa8d3 bone:e8e0cf",
   "proximal-humerus-plating": "bone:5fa8d3",
@@ -824,4 +825,5 @@ export const LEGEND_COLORS: Record<string, string> = {
   "cervical-teardrop-fracture": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff bone:7bbf6a disc:5f7f93",
   "cervical-teardrop-corpectomy": "bone:7bbf6a disc:8fc1e0 disc:5f7f93 spinal-cord:f5d36b dura:9cc9ff",
   "c1-ring-fixation": "bone:ff4d4f disc:8fc1e0",
+  "halo-vest": "bone:ff4d4f disc:8fc1e0 haloVest:cfdbe6",
 };
