@@ -802,6 +802,7 @@ export const LEGEND_COLORS: Record<string, string> = {
   "rolando-plating": "bone:e9b949",
   "camitz-opponensplasty": "carpalTendons:d8705c carpalTendons:e7a8a4 medianNerve:ff7a00 flexorRetinaculum:e8dcc0 palmarisLongus:7fc47a medianNerve:f2cf5b",
   "preiser-disease": "bone:8a6f9c",
+  "intersection-syndrome": "firstCompartment:d8705c firstCompartment:f2cf5b firstCompartment:e8dcc0 wristExtensors:a8483f wristExtensors:eadfc4 wristExtensors:b5524a firstCompartment:d8482f",
   "odontoid-fracture": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff bone:ff4d4f",
   "odontoid-classification": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff bone:e9b949",
   "hangman-fracture": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff bone:ff4d4f disc:5f7f93",
