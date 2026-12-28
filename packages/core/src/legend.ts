@@ -191,6 +191,7 @@ export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   medialTibialTray: PE,
   tibialCone: ["Porous metal cone", "多孔質の金属コーン"],
   campanacciSection: { f7f1e2: CORTEX },
+  calfSection: { "7c4a50": ["Deep muscles", "深い筋"], a8615a: ["Gastrocnemius and soleus", "腓腹筋とヒラメ筋"], f0a860: ["Swollen muscle (edema)", "むくんだ筋 (浮腫)"], d99a90: ["Muscle fibers", "筋の線維"], f7f1e2: ["Tendon and aponeurosis", "腱と腱膜"], c8141f: ["Hematoma", "血腫"], e8b591: ["Skin", "皮膚"] },
   morelSection: { a8615a: ["Muscle", "筋"], f7f1e2: ["Fascia (iliotibial band)", "筋膜 (腸脛靱帯)"], "7d2328": ["Blood and lymph", "血液とリンパ液"], "8c6bb0": ["Pseudocapsule", "偽被膜"], e8b591: ["Skin", "皮膚"], d8202a: ["Perforating vessels", "穿通枝"], "5fb8c9": ["Drain", "ドレーン"] },
   healingSection: { f7f1e2: CORTEX, a83232: ["Hematoma", "血腫"], "8fc4e8": ["Soft callus (cartilage)", "軟らかい仮骨 (軟骨)"], e0a04c: ["Hard callus (woven bone)", "硬い仮骨 (線維骨)"], "9b4d96": ["Cutting cones", "カッティングコーン"] },
   lodwickSection: { f7f1e2: CORTEX, "9b4d96": ["Destroyed bone", "壊れた骨"] },

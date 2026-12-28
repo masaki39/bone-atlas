@@ -425,6 +425,8 @@ export const LEGEND_COLORS: Record<string, string> = {
   "partial-patellectomy": "bone:e9b949 bone:7fb069 bone:5b9bd5 patellarTendon:a8483f patellarTendon:d8705c bone:ff4d4f patellarSuture:e9e4d3",
   "patella-height": "patellarTendon:a8483f patellarTendon:d8705c",
   "tubercle-distalization": "patellarTendon:a8483f patellarTendon:d8705c cutline:ff4d4f bone:ff4d4f",
+  "tennis-leg": "calfSection:7c4a50 calfSection:a8615a calfSection:d99a90 calfSection:f5d76e calfSection:e8b591 calfSection:f7f1e2 calfSection:f0a860 calfSection:c8141f",
+  "muscle-strain-grades": "calfSection:7c4a50 calfSection:a8615a calfSection:d99a90 calfSection:f5d76e calfSection:e8b591 calfSection:f7f1e2 calfSection:f0a860 calfSection:c8141f",
   "ankle-fracture": "bone:e9b949",
   "weber-classification": "aitfl:d8705c bone:e9b949",
   "haraguchi-classification": "bone:e9b949 bone:dd8a5a",
