@@ -541,6 +541,8 @@ export const LEGEND_COLORS: Record<string, string> = {
   "hallux-varus": "bone:ff4d4f",
   "foot-amputation-levels": "bone:ff4d4f",
   "calcaneal-lengthening": "cutline:ff4d4f bone:d9824a",
+  "lesser-toe-deformities": "toeFlexor:d8705c",
+  "toe-flexor-tenotomy": "toeFlexor:d8705c",
   "proximal-humerus-fracture": "bone:5fa8d3",
   "neer-classification": "bone:e9b949 bone:7cc27a bone:5fa8d3 bone:e8e0cf",
   "proximal-humerus-plating": "bone:5fa8d3",

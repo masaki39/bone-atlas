@@ -3597,8 +3597,8 @@ export const COUGHLIN: Record<CoughlinGrade, { spur: number; dorsiflexion: numbe
 };
 
 /** 第2趾の PIP 関節と DIP 関節の中心、固定術で切る範囲 (座標系 toe2Axis。pipeline/hammertoe.py の CUTS と同じ) */
-const TOE2_PIP: Local = [2, 0.6, 32];
-const TOE2_DIP: Local = [2.4, 0, 47.5];
+export const TOE2_PIP: Local = [2, 0.6, 32];
+export const TOE2_DIP: Local = [2.4, 0, 47.5];
 const TOE2_CUTS = [31, 37] as const;
 
 /**
