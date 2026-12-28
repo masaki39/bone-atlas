@@ -1,3 +1,4 @@
+import { expandedTibia } from "../boneLesions";
 import { toddlerFracture, tibialDefectFill } from "../fracture";
 import { microfracture, type MicrofractureStage } from "../icrs";
 import type { EnnekingStage } from "../ennekingStage";
@@ -130,6 +131,7 @@ const withoutTendon = (spec: SceneSpec): SceneSpec => ({ ...spec, heading: TIBIA
 const tibialPhysisBroken: SceneSpec = { ...tibialPhysis(true), fractures: proximalTibialPhysealFracture("L", { posterior: 13, hyper: 9 }) };
 /** 小児の脛骨近位骨幹端骨折 (左、Cozen 骨折) と、そのあとの外反。正面から、荷重線といっしょに見せる */
 const COZEN = { opening: 8, valgus: 12 };
+const ABC_FOCUS = ["tibial_plateau_lateral_L", "tibial_plateau_medial_L", "tibial_tuberosity_L", "tibial_nail2_L"];
 const COZEN_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "guided_growth_screw1_L", "popliteal_artery8_L"];
 const cozen = (m: { opening?: number; valgus?: number } = {}): SceneSpec => ({ soft: none, overlays: OVERLAYS, ghost: ["patella_L"], fractures: proximalTibialValgus("L", m), implants: [{ kind: "growthPlate", side: "L", at: "tibia" }] });
 const withPlate = (spec: SceneSpec): SceneSpec => ({ ...spec, ghost: ["patella_L", "tibia_L"], implants: [...spec.implants!, { kind: "guidedGrowthPlate", side: "L" }] });
@@ -7055,6 +7057,46 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Toddler's fracture",
       assumptions: ["Drawn with adult bones", "The level and direction of the spiral and the width of the line (red, about 1 mm). In reality it is a hairline and may not be visible on radiographs"],
+    },
+  },
+  {
+    id: "aneurysmal-bone-cyst",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "動脈瘤様骨嚢腫 (左、脛骨近位)",
+    name_en: "Aneurysmal bone cyst (left proximal tibia)",
+    summary: "血のたまった部屋 (赤) がいくつも集まり、骨幹端の片側を風船のように膨らませる良性の病変。脛骨を透かして前から見た図。",
+    points: [
+      "子どもから若い大人に多い。長い骨の骨幹端と、脊椎の後ろの部分にできやすい",
+      "MRI で、血の成分が沈んで 2 層に分かれた液面 (fluid-fluid level) が並ぶのが手がかりになる",
+      "約 3 分の 2 に USP6 遺伝子の組み替えがある。ほかの骨腫瘍に続いて起こる 2 次性のものにはない",
+      "似た像の骨肉腫 (血管拡張型) と見分けるため、組織を調べる",
+      "掻爬が基本。17 の研究 594 人のまとめでは、14.4% で治らないか再発した",
+    ],
+    groups: GROUPS,
+    focus: ABC_FOCUS,
+    hidden: RIGHT_LEG,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, ghost: ["tibia_L"] },
+    after: { soft: none, ghost: ["tibia_L"], fractures: [expandedTibia("L")], implants: [{ kind: "boneLesion", side: "L", lesion: "aneurysmal" }] },
+    beforeLabel: "正常",
+    afterLabel: "動脈瘤様骨嚢腫",
+    assumptions: ["病変の位置と大きさ、部屋の数、骨の膨らみ (11 mm)", "膨らんだ骨の薄い殻は、透かした骨の形で示した"],
+    en: {
+      name: "Aneurysmal bone cyst (left proximal tibia)",
+      summary: "A benign lesion made of many blood-filled chambers (red) that balloons one side of the metaphysis. Seen from the front with the tibia transparent.",
+      points: [
+        "Mostly in children and young adults. The metaphysis of long bones and the posterior part of the vertebrae are common sites",
+        "MRI often shows several fluid-fluid levels, where the blood has settled into two layers",
+        "About two thirds have a USP6 rearrangement. Cysts secondary to another bone tumor do not",
+        "A biopsy is needed because telangiectatic osteosarcoma can look alike",
+        "Curettage is the mainstay. In 594 patients from 17 studies, 14.4% failed to heal or recurred",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Aneurysmal bone cyst",
+      assumptions: ["The site and size of the lesion, the number of chambers and the bulge of the bone (11 mm)", "The thin shell of expanded bone is shown by the transparent bone"],
     },
   },
 ];

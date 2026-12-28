@@ -30,6 +30,7 @@ import { ADDUCTUS_WIRES, adductusGraft } from "../fracture";
 import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
+import { BONE_LESIONS, ONION } from "../boneLesions";
 import { HALO_PINS, HALO_RING, HALO_RODS, haloAt, haloPin, vestPanel } from "../haloVest";
 import { HUMERAL_NAIL, HUMERAL_NAIL_LOCKS, HUMERAL_NAIL_RADIUS, SHORT_HUMERAL_NAIL, SHORT_HUMERAL_NAIL_LOCKS } from "../humeralNail";
 import { alongPath, type FlexorSheathState, SHEATH_SPAN, sheathSac } from "../flexorSheath";
@@ -549,6 +550,9 @@ export class Implants {
     rod: MATERIALS.rod(),
     peek: MATERIALS.peek(),
     carbon: MATERIALS.carbon(),
+    bloodCyst: new THREE.MeshStandardMaterial({ color: 0xb23a3f, roughness: 0.45 }), // 動脈瘤様骨嚢腫の、血のたまった部屋
+    onion: new THREE.MeshStandardMaterial({ color: 0xe6d3a3, roughness: 0.85, side: THREE.DoubleSide }), // 骨膜の新しい骨の層
+    onionDark: new THREE.MeshStandardMaterial({ color: 0xb8925a, roughness: 0.85, side: THREE.DoubleSide }), // 同じ。重なりが見えるように 1 層おきに濃くする
     vest: new THREE.MeshStandardMaterial({ color: 0xcfdbe6, roughness: 0.8, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false }), // ハローのベスト。中の胸郭が見えるように透かす
     cement: MATERIALS.cement(),
     polyethylene: MATERIALS.polyethylene(),
@@ -867,6 +871,7 @@ export class Implants {
       case "haloRods":
       case "hipFusionScrews":
       case "resurfacingHead":
+      case "boneLesion":
       case "tmtGraft":
       case "closingWedgePlate":
       case "tibialFixatorPins":
@@ -1788,6 +1793,31 @@ export class Implants {
       }
       case "resurfacingHead":
         return this.addResurfacingHead(ctx, spec.side);
+      case "boneLesion": {
+        const { bone, lumps, specks } = BONE_LESIONS[spec.lesion];
+        this.addLumps(ctx, bone, spec.side, lumps, `bone-lesion-${spec.lesion}`, spec.lesion === "aneurysmal" ? this.materials.bloodCyst : this.materials.tumor);
+        const f = limbAxes(ctx.atlas, `${bone}_${spec.side}`);
+        if (!f) return;
+        const g = new THREE.Group();
+        g.name = `bone-lesion-extra-${spec.side}`;
+        for (const q of specks ?? []) {
+          const dot = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5, 1), this.materials.paleTendon);
+          dot.position.copy(v3(fromLocal(f, q)));
+          g.add(dot);
+        }
+        // 骨膜の新しい骨の層。中が見えるように、前の外側を開けた筒にする
+        if (spec.lesion === "ewing")
+          for (const [r, half, arc] of ONION.layers) {
+            const profile = Array.from({ length: 25 }, (_, i) => -1 + i / 12).map((t) => new THREE.Vector2(ONION.shaft + (r - ONION.shaft) * Math.sqrt(1 - t * t), t * half));
+            const shell = new THREE.LatheGeometry(profile, 60, (Math.PI * (245 - arc / 2)) / 180, (Math.PI * arc) / 180);
+            const p = shell.getAttribute("position");
+            for (let i = 0; i < p.count; i++) p.setXYZ(i, ...fromLocal(f, [ONION.center[0] + p.getX(i), ONION.center[1] + p.getY(i), ONION.center[2] + p.getZ(i)]));
+            shell.computeVertexNormals();
+            g.add(new THREE.Mesh(shell, r === ONION.layers[1][0] ? this.materials.onionDark : this.materials.onion));
+          }
+        if (g.children.length) this.attach(ctx, `${bone}_${spec.side}`, fromLocal(f, lumps[0][0]), g);
+        return;
+      }
       case "tmtGraft":
         return this.addTmtGraft(ctx, spec.side);
       case "closingWedgePlate":
@@ -2963,7 +2993,12 @@ export class Implants {
 
   /** 大腿骨遠位の骨幹端の腫瘍。骨の中の病巣と、内側のうしろの皮質を破って出たかたまり (位置・大きさ・形は推定) */
   private addFemoralTumor(ctx: SceneContext, side: Side, lumps = FEMORAL_TUMOR, name = "femoral-tumor"): void {
-    const bone = `femur_${side}`;
+    this.addLumps(ctx, "femur", side, lumps, name, this.materials.tumor);
+  }
+
+  /** でこぼこしたかたまり。lumps: 中心と 3 方向の半径 (骨の局所座標) */
+  private addLumps(ctx: SceneContext, on: string, side: Side, lumps: typeof FEMORAL_TUMOR, name: string, material: THREE.Material): void {
+    const bone = `${on}_${side}`;
     const f = limbAxes(ctx.atlas, bone);
     if (!f) return;
     const g = new THREE.Group();
@@ -2978,9 +3013,9 @@ export class Implants {
       }
       if (side === "R") lump.setIndex(Array.from(lump.index!.array).reverse()); // 座標系が鏡映しなので面の向きを直す
       lump.computeVertexNormals();
-      g.add(new THREE.Mesh(lump, this.materials.tumor));
+      g.add(new THREE.Mesh(lump, material));
     }
-    this.attach(ctx, bone, fromLocal(f, [-8, lumps[0][0][1], lumps[0][0][2]]), g);
+    this.attach(ctx, bone, fromLocal(f, [on === "femur" ? -8 : lumps[0][0][0], lumps[0][0][1], lumps[0][0][2]]), g);
   }
 
   /** 橈骨と尺骨をつなぐ骨の橋 (骨切りの高さで 2 つに分けて、それぞれの骨片に付ける) と、留める鋼線。形と位置は推定 */

@@ -1,3 +1,4 @@
+import type { BoneLesion } from "./boneLesions";
 import type { EnnekingStage } from "./ennekingStage";
 import type { EnnekingMargin } from "./ennekingMargin";
 import type { LodwickType } from "./lodwick";
@@ -522,6 +523,7 @@ export type ImplantSpec =
   | { kind: "haloRing" | "haloVest" | "haloRods" } // ハローベスト: 頭の輪とピン / ベスト / 支柱
   | { kind: "hipFusionScrews"; side: Side } // 股関節固定術: 大腿骨から骨頭を貫いて腸骨へ入れる 3 本
   | { kind: "resurfacingHead"; side: Side } // 股関節の表面置換の骨頭の覆いと、頸部へ入る細い芯
+  | { kind: "boneLesion"; side: Side; lesion: BoneLesion } // 骨腫瘍・腫瘍に似た病変 (`boneLesions.ts`)
   | { kind: "tmtGraft"; side: Side } // 第2・3足根中足関節に詰めた骨の粒 (一次固定術)
   | { kind: "closingWedgePlate"; side: Side } // 外側楔状閉鎖式の高位脛骨骨切りの外側のプレート
   | { kind: "tibialFixatorPins" | "tibialFixatorBar"; side: Side } // 脛骨の骨幹の創外固定: ピン / つなぐ棒
