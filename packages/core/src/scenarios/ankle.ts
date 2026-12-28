@@ -1,4 +1,4 @@
-import { lapidus } from "../fracture";
+import { lapidus, akinOsteotomy } from "../fracture";
 import { transmetatarsalAmputation } from "../amputation";
 import { torgMetatarsal, type TorgType } from "../fracture";
 import { COUGHLIN, type CoughlinGrade } from "../fracture";
@@ -351,6 +351,9 @@ const CLUB: SceneSpec = { soft: none, heading: 20, jointLigaments: [{ kind: "ach
 const CLUB_FOCUS = ["achilles7_L", "ankle_center_L", "calcaneal_tuberosity_L", "metatarsal5_head_L", "metatarsal5_tuberosity_L"];
 const club = (m: Parameters<typeof clubfoot>[1]): SceneSpec => ({ ...CLUB, fractures: clubfoot("L", m) });
 const CAVE = { cavus: 14, adductus: 50, varus: 28, equinus: 40 };
+
+/** 遠位骨切りを終えた外反母趾に加えるエーキン骨切り (左) */
+const akin = (stage: "uncut" | "cut" | "closed"): SceneSpec => ({ ...TOES, showResected: false, fractures: akinOsteotomy("L", stage), implants: [{ kind: "chevronScrew", side: "L" }] });
 
 /** 下垂足と後脛骨筋腱の移行 (左)。前外側から見る */
 const DROP_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["tibia_L"] };
@@ -5649,6 +5652,47 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Foot drop",
       afterLabel: "Transferred",
       assumptions: [STEP_ASSUMPTION_EN, "The angle of the dropped foot (30°)", "The path and thickness of the tendon and the level where it passes the interosseous membrane (about 7 cm above the ankle)", "The site of fixation (lateral cuneiform) and the size of the screw. The middle cuneiform or other tendons are also used", "The muscle belly, interosseous membrane and extensor retinaculum are not drawn"],
+    },
+  },
+  {
+    id: "akin-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "エーキン骨切り術 (母趾の基節骨、左)",
+    name_en: "Akin osteotomy of the hallux (left)",
+    summary: "中足骨の骨切りで足の幅を戻しても、趾の傾きが残るときに加える。基節骨の付け根の内側からくさび形に骨を取り、外側の皮質を残して閉じ、スクリューで留める。足を上から見た図。",
+    points: [
+      "基節骨そのものの曲がり (趾節間外反) を直す手術。中足骨の間の角は変わらないので、外反母趾に単独で行うことは勧められない",
+      "軟部組織の処置と中足骨の骨切りを終えたあとに、傾きが残るかを見て決める",
+      "留め方はスクリュー・ステープル・糸がある。比べた報告では、趾節間角の戻りはスクリュー 4.3°、ステープル 4.1° で差がなかった",
+      "シェブロン法に加えても、隣の関節の関節症は増えなかったという報告がある (117 人)",
+    ],
+    groups: ["foot"],
+    focus: TOES_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: m("HVA-L", "IMA-L"),
+    before: akin("uncut"),
+    after: { ...akin("closed"), ghost: ["toe1_L"], implants: [...akin("closed").implants!, { kind: "akinScrew", side: "L" }] },
+    steps: () => [akin("cut"), akin("closed")],
+    stepLabels: ["基節骨の付け根の内側から、くさび形に骨を取る", "外側の皮質を支点にして閉じる", "内側から斜めにスクリューを入れて留める"],
+    beforeLabel: "中足骨の骨切り後",
+    afterLabel: "骨切り後",
+    assumptions: [STEP_ASSUMPTION, "切る高さと、閉じる角度 (9°)", "基節骨そのものの曲がりは描いていない。図では、趾全体が 3° 外へ傾いた状態から始めた", "スクリューの向き・長さ・太さ"],
+    en: {
+      name: "Akin osteotomy of the hallux (left)",
+      summary: "It is added when the toe still leans after a metatarsal osteotomy has narrowed the foot. A wedge is removed from the inner side of the base of the proximal phalanx, the bone is closed on the intact lateral cortex and held with a screw. The foot is seen from above.",
+      points: [
+        "It corrects a bend in the phalanx itself (hallux interphalangeus). The angle between the metatarsals does not change, so it is not advised alone for hallux valgus",
+        "The decision is made after the soft tissue release and metatarsal osteotomy, if the toe still leans",
+        "A screw, a staple or sutures can hold it. In one comparison the interphalangeal angle improved by 4.3° with a screw and 4.1° with a staple, without a difference",
+        "In a series of 117 patients, adding it to a chevron osteotomy did not increase arthritis in the neighboring joints",
+      ],
+      steps: ["Remove a wedge from the inner side of the base of the phalanx", "Close it on the lateral cortex", "Insert an oblique screw from the inner side"],
+      beforeLabel: "After the metatarsal osteotomy",
+      afterLabel: "Closed",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the cut and the angle of closure (9°)", "The bend in the phalanx itself is not drawn. The drawing starts with the whole toe leaning 3° outward", "The direction, length and diameter of the screw"],
     },
   },
 ];

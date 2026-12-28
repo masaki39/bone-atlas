@@ -259,6 +259,12 @@
 | 肘頭骨折のプレートと引き寄せ締結法の比較 | 整復の損失 2.6% と 6.6%、固定具の抜去 14.3% と 31.4% | 抜粋で一致。全文は未照合 | [JSES Rev Rep Tech 2025](https://scholars.duke.edu/publication/1664805) | `olecranon-plating` |
 | 引き寄せ締結法では足りない肘頭骨折 | 斜めの骨折、鉤状突起に及ぶ骨折、脱臼、粉砕 (Mayo IIB・III 型) | 一致 (全文) | [PMC5109676](https://pmc.ncbi.nlm.nih.gov/articles/PMC5109676/) | `olecranon-plating` |
 | 下垂足への後脛骨筋腱の移行 | 骨間膜を通す方法が 42 群のうち 33 群 (79%)。ほとんどの研究で背屈が増えた。装具の使用は 93% から 8% へ (22 群) | 一致 (全文) | [PMC9925604](https://pmc.ncbi.nlm.nih.gov/articles/PMC9925604/) | `tibialis-posterior-transfer` |
+| 半月板同種移植の生存率 | 10 年で 73.5%、15 年で 60.3% (10 年以上みた 11 研究のまとめ) | 抜粋で一致。全文は未照合 | [Novaretti らの総説](https://experts.mcmaster.ca/display/publication1979445) | `meniscal-transplantation` |
+| エーキン骨切りの留め方と適応 | 趾節間角の戻りはスクリュー 4.3°、ステープル 4.1° (p=0.73)。外反母趾に単独では勧められない | 一致 (全文) | [PMC11046359](https://pmc.ncbi.nlm.nih.gov/articles/PMC11046359/) | `akin-osteotomy` |
+| シェブロン法にエーキン骨切りを加えた比較 | 117 人。隣の関節の関節症は増えなかった | 抜粋で一致 (人数)。関節症の数値は未照合 | [PMC10192500](https://pmc.ncbi.nlm.nih.gov/articles/PMC10192500/) | `akin-osteotomy` |
+| 肩関節固定の向きと成績 (腕神経叢麻痺) | 屈曲 15〜40°・外転 15〜60°・内旋 0〜50° で、30° ずつが多い。動きは屈曲 61°・外転 56°。手が口に届く 69%、合併症 28% | 一致 (全文) | [PMC8489470](https://pmc.ncbi.nlm.nih.gov/articles/PMC8489470/) | `shoulder-arthrodesis` |
+| 肩関節固定の癒合率 | 17 研究・316 人で 88.7%、平均 3.9 か月 | 抜粋で一致。全文は未照合 | [PubMed 38104717](https://pubmed.ncbi.nlm.nih.gov/38104717/) | `shoulder-arthrodesis` |
+| 鎖骨の髄内釘とプレートの比較 | 10 試験で肩の働きと治療の失敗は同じくらい、感染はプレートで多い。別のまとめでも癒合率と働きは同じくらい | 一致 (全文) | [PMC5071841](https://pmc.ncbi.nlm.nih.gov/articles/PMC5071841/)、[PMC4768682](https://pmc.ncbi.nlm.nih.gov/articles/PMC4768682/) | `clavicle-elastic-nailing` |
 | 胸椎椎間板ヘルニアの後側方摘出 | 経椎間関節 (椎弓根温存) の 11 研究・328 人で痛みと脊髄症が改善、合併症 12.4%、神経の悪化 3.5%、石灰化 18%。固定を足すかは議論がある。正中の石灰化には前方が好まれるが、後側方は合併症が少ない | 一致 (全文) | [PMC10360238](https://pmc.ncbi.nlm.nih.gov/articles/PMC10360238/)・[PMC11591945](https://pmc.ncbi.nlm.nih.gov/articles/PMC11591945/)・[PMC11913515](https://pmc.ncbi.nlm.nih.gov/articles/PMC11913515/) | `thoracic-transfacet-discectomy` |
 | 中足骨での切断 (TMA) の経過 | 22 研究・1,569 足のまとめで治癒 67.3%、創の離開 28.8%、再手術 14.8% | 抄録の抜粋で一致。全文は未照合 | [PubMed 38111147](https://pubmed.ncbi.nlm.nih.gov/38111147/) | `transmetatarsal-amputation` |
 | 中足骨での切断と下腿切断の比較 | 1 施設 367 人 (下腿 293 人・中足骨 74 人) で、最後に歩けた人は中足骨 56.8%・下腿 30.9%。再手術は中足骨のほうが多い | 一致 (全文)。切り方と皮弁は一般的な知識で未照合 | [PMC9703511](https://pmc.ncbi.nlm.nih.gov/articles/PMC9703511/) | `transmetatarsal-amputation` |

@@ -59,7 +59,7 @@ import { OMOVERTEBRAL, originShift, TRAPEZIUS } from "../trapeziusPalsy";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
-import { HILL_SACHS, OLECRANON_PLATE, LATERAL_PLAFOND, MEDIAL_GUTTER, CMC_SPURS, KNEE_SPURS, WIDE_HUMERAL_PHYSIS, LATERAL_GROWTH_SCREWS, EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TUBEROSITY_CERCLAGE, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, HIP_SCREW_PLATE, TRIPLANE_SCREWS, CHEVRON_SCREW, DISTAL_CLAVICLE_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { AKIN_SCREW, SHOULDER_FUSION_SCREWS, HILL_SACHS, OLECRANON_PLATE, LATERAL_PLAFOND, MEDIAL_GUTTER, CMC_SPURS, KNEE_SPURS, WIDE_HUMERAL_PHYSIS, LATERAL_GROWTH_SCREWS, EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TUBEROSITY_CERCLAGE, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, HIP_SCREW_PLATE, TRIPLANE_SCREWS, CHEVRON_SCREW, DISTAL_CLAVICLE_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
@@ -634,6 +634,8 @@ export class Implants {
     /** 骨セメントのまわりにできた膜 */
     inducedMembrane: new THREE.MeshStandardMaterial({ color: 0xe0707a, roughness: 0.7, transparent: true, opacity: 0.42, depthWrite: false }),
     /** 腱固定に使う束。指背腱膜の赤と青から見分ける */
+    meniscalTunnel: new THREE.MeshStandardMaterial({ color: 0x4a3f38, roughness: 0.9 }),
+    meniscalGraft: new THREE.MeshStandardMaterial({ color: 0x7fc47a, roughness: 0.55, side: THREE.DoubleSide }),
     slingTendon: new THREE.MeshStandardMaterial({ color: 0x7fc47a, roughness: 0.55 }),
     transferTendon: new THREE.MeshStandardMaterial({ color: 0xa9c4e0, roughness: 0.55 }),
     cervicalRib: new THREE.MeshStandardMaterial({ color: 0x8fb573, roughness: 0.75 }),
@@ -831,6 +833,12 @@ export class Implants {
       case "malletBlockWire":
       case "malletJointWire":
       case "inducedMembrane":
+      case "akinScrew":
+      case "shoulderFusionScrew":
+      case "clavicleNail":
+      case "meniscalTunnels":
+      case "meniscalPlugs":
+      case "meniscalGraftSutures":
       case "olecranonPlate":
       case "kneeFusionNail":
       case "remplissageAnchors":
@@ -1670,6 +1678,24 @@ export class Implants {
         return this.addFingerWire(ctx, spec.side, "mallet_block", 0.45);
       case "inducedMembrane":
         return this.addInducedMembrane(ctx, spec.side);
+      case "akinScrew": {
+        const f = limbAxes(ctx.atlas, `heel_${spec.side}`);
+        if (f) this.addHeadlessAlong(ctx, `toe1_${spec.side}`, v3(fromLocal(f, AKIN_SCREW[0])), v3(fromLocal(f, AKIN_SCREW[1])), 2.5, `akin-screw-${spec.side}`);
+        return;
+      }
+      case "shoulderFusionScrew": {
+        const f = limbAxes(ctx.atlas, `glenoid_${spec.side}`);
+        const [entry, tip] = SHOULDER_FUSION_SCREWS[spec.index - 1];
+        if (f) this.addLagScrewAlong(ctx, `scapula_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 6.5, `shoulder-fusion-screw${spec.index}-${spec.side}`);
+        return;
+      }
+      case "clavicleNail":
+        return this.addClavicleNail(ctx, spec.side);
+      case "meniscalTunnels":
+      case "meniscalPlugs":
+        return this.addMeniscalPlugs(ctx, spec.side, spec.kind === "meniscalPlugs");
+      case "meniscalGraftSutures":
+        return this.addMeniscusSutures(ctx, spec.side, 6, true);
       case "olecranonPlate":
         return this.addOlecranonPlate(ctx, spec.side);
       case "kneeFusionNail":
@@ -2204,7 +2230,7 @@ export class Implants {
       case "menisci":
         if (spec.tear) return this.addMeniscalTear(ctx, spec.side, spec.tear);
         if (spec.watanabe) return this.addWatanabe(ctx, spec.side, spec.watanabe);
-        return spec.swollen ? this.addDiscoid(ctx, spec.side, spec.released ? "trimmed" : spec.torn ? "marked" : "whole") : this.addMenisci(ctx, spec.side, !!spec.torn, spec.retracted ? "torn" : spec.moved ? "repaired" : null, !!spec.calcified);
+        return spec.swollen ? this.addDiscoid(ctx, spec.side, spec.released ? "trimmed" : spec.torn ? "marked" : "whole") : this.addMenisci(ctx, spec.side, !!spec.torn, spec.retracted ? "torn" : spec.moved ? "repaired" : null, !!spec.calcified, spec.graft);
       case "eminenceTunnel":
       case "eminenceSuture":
         return this.addEminenceRepair(ctx, spec.side, spec.kind === "eminenceSuture");
@@ -7738,14 +7764,18 @@ export class Implants {
   }
 
   /** 半月板。断面は外縁が高く内縁が薄いくさび形。断裂では、外縁を残して内側の部分が顆間へずれる (形と量は推定) */
-  private addMenisci(ctx: SceneContext, side: Side, torn: boolean, root: "torn" | "repaired" | null = null, calcified = false): void {
+  private addMenisci(ctx: SceneContext, side: Side, torn: boolean, root: "torn" | "repaired" | null = null, calcified = false, graft?: "absent" | "placed"): void {
     const medial = this.meniscusRim(ctx, "medial", side);
     const lateral = this.meniscusRim(ctx, "lateral", side);
     if (!medial.length || !lateral.length) return;
     const g = new THREE.Group();
     g.name = `menisci-${side}`;
     g.add(new THREE.Mesh(meniscusWedge(lateral, 0, 1), this.materials.meniscus));
-    if (root) {
+    if (graft) {
+      // 切除で残った縁と、移植した半月板 (残した縁の幅は推定)
+      g.add(new THREE.Mesh(meniscusWedge(medial, 0, 0.16, 1), this.materials.meniscus));
+      if (graft === "placed") g.add(new THREE.Mesh(meniscusWedge(medial, 0.16, 1), this.materials.meniscalGraft));
+    } else if (root) {
       const last = medial.length - 1;
       const out = this.extrudedRim(medial, root);
       if (root === "repaired") g.add(new THREE.Mesh(meniscusWedge(out, 0, 1), this.materials.meniscus));
@@ -7981,7 +8011,22 @@ export class Implants {
   }
 
   /** 縦の糸: 外縁の外から半月板の上を通り、裂け目を越えて内側の部分に入る */
-  private addMeniscusSutures(ctx: SceneContext, side: Side, n: number): void {
+  /** 半月板移植の骨孔 (前角と後角の付着部) か、そこへはめる骨栓。太さと深さは推定 */
+  private addMeniscalPlugs(ctx: SceneContext, side: Side, plugs: boolean): void {
+    const rim = this.meniscusRim(ctx, "medial", side);
+    if (!rim.length) return;
+    const g = new THREE.Group();
+    g.name = `meniscal-${plugs ? "plugs" : "tunnels"}-${side}`;
+    // 骨孔も骨栓も、半月板と一緒にその場へ溶け込む (axis を付けると外から飛んでくる)
+    for (const r of [rim[0], rim[rim.length - 1]]) {
+      const c = r.p.clone().addScaledVector(r.inward, r.w * 0.5);
+      const [top, deep] = plugs ? [r.dy * 0.5 + 0.9, -9] : [r.dy * 0.5 + 0.6, -14];
+      g.add(cylinderBetween(c.clone().setY(c.y + top), c.clone().setY(c.y + deep), plugs ? 3.4 : 4.1, plugs ? this.materials.graft : this.materials.meniscalTunnel));
+    }
+    this.attach(ctx, `tibia_${side}`, rim[0].p.toArray(), g);
+  }
+
+  private addMeniscusSutures(ctx: SceneContext, side: Side, n: number, rimOnly = false): void {
     const rim = this.meniscusRim(ctx, "medial", side);
     if (!rim.length) return;
     const g = new THREE.Group();
@@ -7991,16 +8036,14 @@ export class Implants {
       const r = rimAt(rim, 1.5 + ((rim.length - 5) * i) / 30);
       return meniscusPoint(r, MENISCUS_SPLIT, 1).add(new THREE.Vector3(0, 0.1, 0));
     });
-    g.add(new THREE.Mesh(buildTube(seam, seam.map(() => 0.35), 8, 1), this.materials.tornMeniscus));
+    if (!rimOnly) g.add(new THREE.Mesh(buildTube(seam, seam.map(() => 0.35), 8, 1), this.materials.tornMeniscus));
     for (let i = 0; i < n; i++) {
       const r = rimAt(rim, 2.1 + ((rim.length - 6.2) * i) / (n - 1));
       const lift = new THREE.Vector3(0, 0.5, 0);
       const pts = [
         r.p.clone().addScaledVector(r.inward, -1).add(new THREE.Vector3(0, r.h * 0.45, 0)),
         meniscusPoint(r, 0, 1).addScaledVector(r.inward, -0.5).add(lift),
-        meniscusPoint(r, MENISCUS_SPLIT, 1).add(lift),
-        meniscusPoint(r, 0.68, 1).add(lift),
-        meniscusPoint(r, 0.72, 0.3),
+        ...(rimOnly ? [meniscusPoint(r, 0.32, 1).add(lift), meniscusPoint(r, 0.36, 0.4)] : [meniscusPoint(r, MENISCUS_SPLIT, 1).add(lift), meniscusPoint(r, 0.68, 1).add(lift), meniscusPoint(r, 0.72, 0.3)]),
       ];
       g.add(new THREE.Mesh(buildTube(pts, pts.map(() => 0.4), 8, 8), this.materials.polyethylene));
     }
@@ -9470,6 +9513,17 @@ export class Implants {
     this.attach(ctx, bone, ctx.local(ids[ids.length - 1]), mesh);
   }
   /** 弾性髄内釘 (太さ 3.6 mm)。先端は骨に入りやすいように、わずかに細い */
+  /** 鎖骨の弾性髄内釘。内側の端の前の孔から入れ、S 字の髄腔に沿わせる。通り道は、骨の断面でいちばん深い点をつないだもの (推定) */
+  private addClavicleNail(ctx: SceneContext, side: Side): void {
+    const path: Vec3[] = [[17, 511.5, 68], [21, 513.4, 62.5], [30.3, 516, 59], [46.3, 517, 57], [54.3, 519, 53.4], [62.3, 520.3, 47.3], [70.3, 522.4, 39.6], [78.3, 526, 28.9], [86.3, 530.3, 15], [94.3, 533, 2.6], [102.3, 534.2, -8.5], [110.3, 535.2, -13.6], [118.3, 536, -15.4]];
+    const pts = new THREE.CatmullRomCurve3(path.map(([x, y, z]) => new THREE.Vector3(side === "R" ? -x : x, y, z)), false, "centripetal").getSpacedPoints(90);
+    const g = new THREE.Group();
+    g.name = `clavicle-nail-${side}`;
+    g.userData.axis = pts[0].clone().sub(pts[6]).normalize();
+    g.add(new THREE.Mesh(buildTube(pts, pts.map(() => 1.4), 14, 1), this.materials.ti));
+    this.attach(ctx, `clavicle_${side}`, pts[20].toArray() as Vec3, g);
+  }
+
   private addElasticNail(ctx: SceneContext, side: Side, from: "lateral" | "medial"): void {
     const ids = Array.from({ length: 15 }, (_, i) => `femoral_esin_${from}${i + 1}_${side}`);
     if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return;
