@@ -109,6 +109,8 @@ export const LEGEND_COLORS: Record<string, string> = {
   "congenital-scoliosis-hemivertebra": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff",
   "hemivertebra-resection": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff",
   "pjk-extension-fusion": "bone:f2b8a0 disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff",
+  "vertebra-plana": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff bone:f2b8a0",
+  "limbus-vertebra": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff bone:7fb6d6",
   "nerve-roots-lumbar": "disc:8fc1e0 root-L3:f2cf5b root-L4:f2cf5b root-L5:f2cf5b root-S1:f2cf5b spinal-cord:f5d36b dura:9cc9ff",
   "nerve-roots-cervical": "disc:8fc1e0 root-C4:f2cf5b root-C5:f2cf5b root-C6:f2cf5b root-C7:f2cf5b root-C8:f2cf5b root-T1:f2cf5b spinal-cord:f5d36b dura:9cc9ff",
   "foraminal-disc-herniation": "disc:8fc1e0 root-L4:f2cf5b root-L5:f2cf5b spinal-cord:f5d36b dura:9cc9ff hernia:e0716f disc:5f7f93 root-L4:ff7a00",

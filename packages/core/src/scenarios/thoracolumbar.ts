@@ -3,7 +3,7 @@ import { wiltseScene } from "../wiltse";
 import type { FlailSpec } from "../flail";
 import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
-import { castellviVertebra, type CastellviType, modicChange, aoSpineInjury, type AoSpineType, ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
+import { limbusVertebra, castellviVertebra, type CastellviType, modicChange, aoSpineInjury, type AoSpineType, ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
 import { changeKyphosis, changeLordosis, discHeight, lenkePose, lenkeTint, mergePoses, roussoulyPose, spondylolisthesis, type LenkeType, type RoussoulyType } from "../pose";
 import { axialFocus, resectedAt, ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 import { bilateralRods, bilateralScrews, type ImplantSpec, type PfirrmannGrade, type SceneSpec } from "../scene";
@@ -29,6 +29,9 @@ const ACH: SceneSpec = {
 };
 
 const HEMIVERTEBRA_L1: SceneSpec = { morphs: [{ bone: "L1", kind: "hemivertebra", amount: 1, side: "R" }], pose: { joints: compensation(1) } };
+
+/** 扁平椎 (T9)。好酸球性肉芽腫で椎体がつぶれ、椎間板は残る。amount: つぶれた割合 */
+const planaVertebra = (amount: number): SceneSpec => ({ morphs: [{ bone: "T9", kind: "crush", amount }], tint: { T9: "#f2b8a0" } });
 
 const BONE_TINT = "#f2b8a0";
 /** T10/11 の正中の、石灰化したヘルニア */
@@ -2027,6 +2030,90 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       beforeLabel: "PJK",
       afterLabel: "Extended",
       assumptions: [STEP_ASSUMPTION_EN, "The angle of correction (15° in total at T9/10 and T8/9) and the upper level of the extension (T2)", "Compensation by the neck and hips is not modeled"],
+    },
+  },
+  {
+    id: "vertebra-plana",
+    category: "disease",
+    topic: "lesion",
+    region: "thoracic",
+    name_ja: "扁平椎 (T9、好酸球性肉芽腫)",
+    name_en: "Vertebra plana (T9, eosinophilic granuloma)",
+    summary: "子どもの椎体が、板のように平らにつぶれた状態。好酸球性肉芽腫 (ランゲルハンス細胞組織球症) が最も多い原因で、上下の椎間板は残る。成長とともに、高さはいくらか戻る。",
+    points: [
+      "好酸球性肉芽腫は、背骨では胸椎に最も多く、腰椎、頸椎と続く。頸椎では、つぶれるより骨が溶けた像になることが多い",
+      "ユーイング肉腫、リンパ腫、結核、骨形成不全症などでも起こるので、画像だけで決めず、組織を調べることが多い",
+      "上下の椎間板の高さは保たれる。椎間板も狭ければ感染を考える",
+      "神経の症状がなく 1 か所だけなら、経過をみるか装具で支えることが多い。ほかの骨や臓器の病変も調べる",
+      "つぶれや後弯が強いときや、神経の症状があるときは手術も考える。手術した子どもの 12 か月後の高さは、平均で正常の 71% まで戻った",
+    ],
+    groups: ["thoracic", "lumbar"],
+    focus: ["T7", "T8", "T9", "T10", "T11"],
+    zoom: 1.5,
+    view: "left",
+    measures: [L.bodyHeight("T9")],
+    before: {},
+    steps: () => [planaVertebra(0.75)],
+    after: planaVertebra(0.4),
+    stepLabels: ["椎体が平らにつぶれる", "年単位で高さがいくらか戻る"],
+    beforeLabel: "正常",
+    afterLabel: "数年後",
+    assumptions: [STEP_ASSUMPTION, "つぶれた量 (75%) と、戻る量 (40% のつぶれが残る)。戻り方は人によって大きく違う", "大人の背骨で描いた。骨の外のかたまりは描いていない"],
+    en: {
+      name: "Vertebra plana (T9, eosinophilic granuloma)",
+      summary: "A vertebral body in a child collapses into a thin plate. Eosinophilic granuloma (Langerhans cell histiocytosis) is the most common cause. The discs above and below are preserved, and some of the height returns with growth.",
+      points: [
+        "In the spine, eosinophilic granuloma is most common in the thoracic region, followed by the lumbar and cervical regions. In the neck it more often appears as a lytic lesion than as collapse",
+        "Ewing sarcoma, lymphoma, tuberculosis and osteogenesis imperfecta can look the same, so a biopsy is often taken",
+        "The discs above and below keep their height. If a disc is narrow as well, infection is considered",
+        "A single lesion without neurological signs is usually observed or braced. Other bones and organs are checked for disease",
+        "Surgery is considered for severe collapse or kyphosis, or for neurological signs. In children who had surgery, the height recovered to an average of 71% of normal at 12 months",
+      ],
+      steps: ["The body collapses into a plate", "Some height returns over years"],
+      beforeLabel: "Normal",
+      afterLabel: "Years later",
+      assumptions: [STEP_ASSUMPTION_EN, "The collapse (75%) and the recovery (40% collapse remains). Recovery varies widely", "An adult spine is used. The soft tissue mass outside the bone is not drawn"],
+    },
+  },
+  {
+    id: "limbus-vertebra",
+    category: "disease",
+    topic: "degenerative",
+    region: "lumbar",
+    name_ja: "椎体辺縁分離 (L3、limbus vertebra)",
+    name_en: "Limbus vertebra (L3)",
+    summary: "成長期に、椎間板の中身が椎体の角の下へ入り込み、角の骨が離れたまま残ったもの。中ほどの腰椎の前の上の角に多い。背骨を真ん中で切り、左から見た図。",
+    points: [
+      "骨端輪が椎体と癒合する前に、髄核が終板と骨端輪の間へ押し出されて起こると考えられている",
+      "多くは症状がなく、ほかの理由で撮った X 線像で見つかる。どのくらいの割合でみられるかは、わかっていない",
+      "骨折と間違えやすい。辺縁分離では、骨片の縁がなめらかで硬く、すき間より小さくて、はめてもぴったり合わない",
+      "急な骨折や感染と区別しにくいときは MRI で確かめる",
+      "後ろの角に起こると、骨片と椎間板が脊柱管に出て、椎間板ヘルニアと同じ症状になることがある",
+    ],
+    groups: LUMBAR,
+    focus: ["L2", "L3", "L4"],
+    section: MIDSAGITTAL,
+    zoom: 1.6,
+    view: "left",
+    measures: [],
+    before: {},
+    after: { fractures: [limbusVertebra()] },
+    beforeLabel: "正常",
+    afterLabel: "椎体辺縁分離",
+    assumptions: ["骨片の大きさ (前後・上下とも約 7 mm) と、すき間の幅", "すき間には、入り込んだ椎間板を軟骨と同じ色で描いた"],
+    en: {
+      name: "Limbus vertebra (L3)",
+      summary: "During growth, disc material pushes under the corner of a vertebral body, and the corner stays separate. The front upper corner of a mid-lumbar vertebra is the usual site. The spine is cut in the midline and seen from the left.",
+      points: [
+        "It is thought to form when the nucleus is forced between the endplate and the ring apophysis before the ring fuses to the body",
+        "Most cause no symptoms and are found on radiographs taken for another reason. How common they are is not known",
+        "It is easily mistaken for a fracture. The edges are smooth and dense, and the fragment is too small to fit the gap",
+        "MRI helps when a recent fracture or infection cannot be ruled out",
+        "At a back corner, the fragment and disc can enter the spinal canal and cause the same symptoms as a disc herniation",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Limbus vertebra",
+      assumptions: ["The size of the fragment (about 7 mm in both directions) and the width of the gap", "The disc material in the gap is drawn in the color used for cartilage"],
     },
   },
 ];

@@ -2125,6 +2125,20 @@ export function ringApophysisFracture(m: { amount?: number; removed?: boolean } 
   return { bone: "L5", fragments: [{ planes: L5_RING, pivot: [0, 10, -16], rotate: [-10 * t, 0, 0], shift: [0, 1 * t, -3.5 * t], ...(m.removed && { removed: true }) }, { planes: [] }] };
 }
 
+/** 腰椎 (L3) の前上縁の辺縁分離 (limbus vertebra)。骨端輪の下へ入り込んだ椎間板で、三角の骨片が離れたままになる。大きさと隙間は推定 */
+const LIMBUS_N: Local = [0, 0.707, 0.707];
+const LIMBUS_WIDTH: CutPlane[] = [{ n: [1, 0, 0], k: -14 }, { n: [-1, 0, 0], k: -14 }];
+export function limbusVertebra(): FractureSpec {
+  return {
+    bone: "L3",
+    fragments: [
+      { planes: [{ n: LIMBUS_N, k: 16.2 }, ...LIMBUS_WIDTH], shift: [0, 0.6, 1.2] },
+      { planes: [{ n: LIMBUS_N, k: 12.6 }, ...LIMBUS_WIDTH], material: "cartilage" },
+      { planes: [] },
+    ],
+  };
+}
+
 const TEARDROP: CutPlane[] = [{ n: [0, -0.68, 0.733], k: 4.4 }, { n: [1, 0, 0], k: -13 }, { n: [-1, 0, 0], k: -13 }];
 /** 頸椎の屈曲型の涙滴骨折 (C5)。amount: 1 で骨片が前へ 3 mm・下へ 1.5 mm 残り、傾く (推定)。0 で整復位 */
 export function cervicalTeardrop(amount = 1): FractureSpec {
