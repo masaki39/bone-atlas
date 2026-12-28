@@ -108,6 +108,7 @@ export const LEGEND_COLORS: Record<string, string> = {
   "achondroplasia-laminectomy": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff",
   "congenital-scoliosis-hemivertebra": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff",
   "hemivertebra-resection": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff",
+  "pjk-extension-fusion": "bone:f2b8a0 disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff",
   "nerve-roots-lumbar": "disc:8fc1e0 root-L3:f2cf5b root-L4:f2cf5b root-L5:f2cf5b root-S1:f2cf5b spinal-cord:f5d36b dura:9cc9ff",
   "nerve-roots-cervical": "disc:8fc1e0 root-C4:f2cf5b root-C5:f2cf5b root-C6:f2cf5b root-C7:f2cf5b root-C8:f2cf5b root-T1:f2cf5b spinal-cord:f5d36b dura:9cc9ff",
   "foraminal-disc-herniation": "disc:8fc1e0 root-L4:f2cf5b root-L5:f2cf5b spinal-cord:f5d36b dura:9cc9ff hernia:e0716f disc:5f7f93 root-L4:ff7a00",
@@ -655,6 +656,7 @@ export const LEGEND_COLORS: Record<string, string> = {
   "pulled-elbow": "annularLigament:d8705c",
   "pulled-elbow-reduction": "annularLigament:d8705c",
   "olecranon-plating": "bone:5fa8d3 bone:d98e73 bone:e9b949",
+  "elbow-dislocation-reduction": "elbowLucl:d8705c",
   "volkmann-contracture": "volkmann:a8483f volkmann:eadfc4 volkmann:cfa79c",
   "volkmann-flexor-origin-slide": "volkmann:cfa79c volkmann:eadfc4",
   "radial-nerve-palsy-wrist-drop": "radialPalsy:a8483f radialPalsy:eadfc4 radialPalsy:f2cf5b radialPalsy:5b86b8 radialPalsy:a9c4e0 radialPalsy:cfa79c radialPalsy:ff7a00",
@@ -817,4 +819,5 @@ export const LEGEND_COLORS: Record<string, string> = {
   "spinous-fragment-excision": "bone:e9b949 disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff",
   "cervical-teardrop-fracture": "disc:8fc1e0 spinal-cord:f5d36b dura:9cc9ff bone:7bbf6a disc:5f7f93",
   "cervical-teardrop-corpectomy": "bone:7bbf6a disc:8fc1e0 disc:5f7f93 spinal-cord:f5d36b dura:9cc9ff",
+  "c1-ring-fixation": "bone:ff4d4f disc:8fc1e0",
 };
