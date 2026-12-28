@@ -530,6 +530,7 @@ export const LEGEND_COLORS: Record<string, string> = {
   "achilles-tendon-lengthening": "achilles:a8483f achilles:d8705c",
   "hallux-varus": "bone:ff4d4f",
   "foot-amputation-levels": "bone:ff4d4f",
+  "calcaneal-lengthening": "cutline:ff4d4f bone:d9824a",
   "proximal-humerus-fracture": "bone:5fa8d3",
   "neer-classification": "bone:e9b949 bone:7cc27a bone:5fa8d3 bone:e8e0cf",
   "proximal-humerus-plating": "bone:5fa8d3",

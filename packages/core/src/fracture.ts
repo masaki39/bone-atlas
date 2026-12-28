@@ -3092,6 +3092,31 @@ export function adultFlatfoot(side: Side, m: { collapse?: number; slide?: number
   });
 }
 
+/**
+ * 小児の扁平足と、踵骨の前方を延ばす骨切り (Evans 法)。足の外側の列が短いと見立て、もとの骨から外側へ開くくさびを抜いて縮めた形を扁平足とする。
+ * くさびの頂点は距骨の頭の内側寄りで、角度は 14° (外側で約 7 mm)。ここへ骨をはめると、前足部がもとの向きへ戻る (位置と大きさは推定)
+ */
+const EVANS = { apex: [-20, 0, 26] as Local, angle: 14 };
+const EVANS_FRONT: CutPlane = { n: [-0.102, 0, 0.995], k: 27.9 };
+const EVANS_BACK: CutPlane = { n: [0.141, 0, 0.99], k: 22.9 };
+export function childFlatfoot(side: Side, m: { /** 変形の程度 (0〜1) */ collapse: number; /** whole: 切っていない、open: 切って開いた、graft: 骨をはめた */ column?: "whole" | "open" | "graft" }): FractureSpec[] {
+  const c = m.collapse;
+  const frame = `heel_${side}`;
+  const heel: Turn = { pivot: [-8, -2, 4], rotate: [5 * c, 0, 9 * c], shift: [0, -1.5 * c, 0] };
+  // 前足部は、骨切りより前の踵骨と一緒に外を向き、土踏まずがつぶれる分だけ余分に反る
+  const turned: Turn = { pivot: EVANS.apex, rotate: [0, EVANS.angle * c, 0] };
+  const front: FragmentSpec = { planes: [], ...composeTurns([{ pivot: TALAR_HEAD, rotate: [-5 * c, 0, -3 * c], shift: [-1 * c, -1.5 * c, -1.5 * c] }, turned, heel]) };
+  const tip: FragmentSpec = { planes: [EVANS_FRONT], ...composeTurns([turned, heel]) };
+  const column = m.column ?? "whole";
+  const wedge: FragmentSpec = { planes: [EVANS_BACK], ...heel, ...(column === "graft" ? { material: "graft" as const } : c > 0 || column !== "whole" ? { removed: true } : {}) };
+  return FOOT_BONES.map((b): FractureSpec => {
+    const bone = `${b}_${side}`;
+    if (b === "talus") return { bone, frame, fragments: [{ planes: [], pivot: [-12, 2, 13], rotate: [13 * c, -6 * c, 0] }] };
+    if (b !== "calcaneus") return { bone, frame, fragments: [front] };
+    return { bone, frame, osteotomy: column === "whole" ? "shape" : true, fragments: [tip, wedge, { planes: [], ...heel }] };
+  });
+}
+
 // ------------------------------------------------------------ 立方骨の圧迫骨折
 
 /** 前足部が外を向く角度 (度) と、つぶれて無くなるくさびの頂点 (立方骨の内側の縁。かかとの座標系)。くさびは外側へ広がる (推定。pipeline/cuboid.py) */

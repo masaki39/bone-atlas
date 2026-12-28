@@ -65,6 +65,7 @@ export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
   [["hip disarticulation", "knee disarticulation", "股関節離断", "膝関節離断", "膝離断"], ["下肢切断の高さ"]],
   [["hemipelvectomy", "internal hemipelvectomy", "骨盤半截術", "内骨盤切除", "骨盤切除"], ["骨盤腫瘍の切除範囲"]],
   [["van ness", "van nes rotationplasty", "borggreve", "ローテーションプラスティ"], ["回転形成術"]],
+  [["evans calcaneal", "evans osteotomy", "lateral column lengthening", "外側柱延長", "エバンス法"], ["踵骨の延長骨切り"]],
   [["chopart amputation", "lisfranc amputation", "partial foot amputation", "ショパール切断", "リスフラン切断", "足部切断"], ["足の切断の高さ"]],
   [["ray amputation", "指切断", "列切除"], ["指列切除"]],
   [["脊椎固定", "脊椎固定術", "spinal fusion", "spine fusion"], ["椎体間固定", "後方固定", "環軸椎後方固定"]],
