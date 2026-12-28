@@ -56,6 +56,7 @@ import { heterotopicBone, type BrookerStage } from "../brooker";
 import { CHARCOT_PIECES } from "../eichenholtz";
 import { aroundHole, insidePatch, PALMER, type PalmerType } from "../palmer";
 import { AXILLARY_NERVE, FIBROUS_BANDS, mirrored, PINCH_AT, type QuadrilateralStage } from "../quadrilateralSpace";
+import { flexorPath, TOE_SHAPES, type ToePosture } from "../lesserToe";
 import { noduleHeight, PULLEYS, pulleyArc, radialNervePath, tendonPath, type TriggerThumb } from "../triggerThumb";
 import { type Carrier, carried, EXTENSOR_SLIPS, MP, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
 import { chondromatosisParts, KNEE_POUCH, LOOSE_BODIES, type MilgramStage, type Pebble, SYNOVIAL_NODULES } from "../kneePouch";
@@ -2208,6 +2209,8 @@ export class Implants {
         return this.addHeterotopicBone(ctx, spec.side, spec.heterotopic ?? 4);
       case "axillaryNerve":
         return this.addAxillaryNerve(ctx, spec.side, spec.axillary ?? "normal");
+      case "toeFlexor":
+        return this.addToeFlexor(ctx, spec.side, spec.toe ?? TOE_SHAPES.normal, !!spec.torn);
       case "triggerThumb":
         return this.addTriggerThumb(ctx, spec.side, spec.trigger ?? { flexion: 0 });
       case "constrictionRing":
@@ -4176,6 +4179,15 @@ export class Implants {
   }
 
   /** 長母指屈筋腱と 3 つの滑車、橈側の指神経 (黄)。こぶは IP 関節の角度に合わせて動く (形は推定) */
+  private addToeFlexor(ctx: SceneContext, side: Side, m: ToePosture, cut: boolean): void {
+    const f = limbAxes(ctx.atlas, `toe2Axis_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `toe-flexor-${side}`;
+    for (const line of flexorPath(m, cut)) g.add(new THREE.Mesh(bellyTube(line.map((p) => ({ p: v3(fromLocal(f, p)), w: 1.7, h: 1.1 })), v3(f.left), [1, 1]), this.materials.tendon));
+    this.attach(ctx, `metatarsal2_${side}`, fromLocal(f, [0, 0, -5]), g);
+  }
+
   private addTriggerThumb(ctx: SceneContext, side: Side, state: TriggerThumb): void {
     const f = limbAxes(ctx.atlas, `thumbAxis_${side}`);
     if (!f) return;

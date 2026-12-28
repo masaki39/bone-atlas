@@ -1,3 +1,4 @@
+import { TOE_SHAPES, toePosture, type ToeShape } from "../lesserToe";
 import { lapidus, akinOsteotomy } from "../fracture";
 import { footAmputation, transmetatarsalAmputation, type FootAmputationLevel } from "../amputation";
 import { torgMetatarsal, type TorgType } from "../fracture";
@@ -119,6 +120,9 @@ const navicularBroken = (depth: "dorsal" | "body" | "through"): SceneSpec => ({ 
 const LESSER_HIDDEN = [...OTHER_FOOT, ...[3, 4, 5].flatMap((i) => [`metatarsal${i}_L`, `toe${i}_L`])];
 const bentToe = { mtp: 28, pip: 65, dip: 12 };
 const hammer: SceneSpec = { ...LESSER, fractures: [hammertoe("L", bentToe)] };
+
+/** 小さい趾の変形と長趾屈筋腱 (左の第2趾) */
+const toe = (shape: ToeShape, cut?: boolean): SceneSpec => ({ ...LESSER, fractures: [toePosture("L", TOE_SHAPES[shape])], jointLigaments: [{ kind: "toeFlexor", side: "L", toe: TOE_SHAPES[shape], ...(cut && { torn: true }) }] });
 
 /** 第2趾の MTP 関節の足底板 (左)。外側から見る */
 const plate = (m: Parameters<typeof plantarPlateTear>[1] = {}, torn = false): SceneSpec => ({ ...LESSER, fractures: plantarPlateTear("L", m), jointLigaments: [{ kind: "plantarPlate", side: "L", ...(torn && { torn }) }] });
@@ -6153,6 +6157,97 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The angles of the deformity and how far it is corrected. Drawn with the bones of an adult foot", "The diameter (10-7.5 mm), length and direction of the implant, fitted to the widest part between the talus and calcaneus"],
+    },
+  },
+  {
+    id: "lesser-toe-deformities",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    name_ja: "槌趾・ハンマー趾・鉤爪趾の違い (左第2趾)",
+    name_en: "Mallet toe, hammertoe and claw toe (left second toe)",
+    summary: "小さい趾の変形は、どの関節が曲がるかで 3 つに分ける。赤い帯は末節骨に付く長趾屈筋腱。左足を外側から見た図 (左が前) で、第3〜5趾は隠している。",
+    points: [
+      "槌趾 (マレット趾): 先の DIP 関節だけが曲がる。きつい靴に押されて始まり、長趾屈筋腱が縮むと戻らなくなる",
+      "ハンマー趾: まん中の PIP 関節が曲がる。DIP 関節はまっすぐか反る。付け根の MTP 関節は反ることも反らないこともある",
+      "鉤爪趾 (クロウ趾): MTP 関節が反り、PIP 関節と DIP 関節の両方が曲がる。神経や筋の病気に多いので、その徴候を探す",
+      "呼び方は文献で食い違うことがある。ここでは Coughlin らの定義に従った",
+      "手で戻るか (柔らかいか)、戻らないか (硬いか) が、治療を決める",
+      "たこは、槌趾では趾の先、ハンマー趾では PIP 関節の背側にできやすい",
+    ],
+    groups: GROUPS,
+    focus: LESSER_FOCUS,
+    hidden: LESSER_HIDDEN,
+    zoom: 1.2,
+    view: "left",
+    measures: [],
+    classification: true,
+    before: toe("normal"),
+    steps: () => [toe("mallet"), toe("hammer")],
+    after: toe("claw"),
+    stepLabels: ["槌趾: DIP 関節だけが曲がる", "ハンマー趾: PIP 関節が曲がる", "鉤爪趾: 付け根が反り、両方が曲がる"],
+    beforeLabel: "正常",
+    afterLabel: "鉤爪趾",
+    assumptions: [STEP_ASSUMPTION, "型を並べて見せるための図で、順に進むという意味ではない", "関節の角度 (槌趾: DIP 55°、ハンマー趾: MTP 14°・PIP 60°・DIP は反り 10°、鉤爪趾: MTP 32°・PIP 50°・DIP 42°)", "腱の通り道。短趾屈筋腱、伸筋腱、皮膚は描いていない"],
+    en: {
+      name: "Mallet toe, hammertoe and claw toe (left second toe)",
+      summary: "Deformities of the lesser toes are divided by which joints bend. The flexor digitorum longus tendon, which ends on the last bone, is shown in red. The left foot is seen from the outer side (front on the left); the third to fifth toes are hidden.",
+      points: [
+        "Mallet toe: only the end joint (DIP) bends. Pressure from a tight shoe starts it, and it becomes persistent as the flexor digitorum longus tightens",
+        "Hammertoe: the middle joint (PIP) bends. The DIP joint is straight or bent up, and the MTP joint at the base may or may not be bent up",
+        "Claw toe: the MTP joint is bent up and both the PIP and DIP joints bend down. It is common in neuromuscular disease, so signs of one are looked for",
+        "The names are used differently in the literature. The definitions of Coughlin and others are used here",
+        "Treatment depends on whether the toe can be straightened by hand (flexible) or not (fixed)",
+        "Corns tend to form at the tip in a mallet toe, and over the PIP joint in a hammertoe",
+      ],
+      steps: ["Mallet toe: only the DIP joint bends", "Hammertoe: the PIP joint bends", "Claw toe: bent up at the base, both joints bent"],
+      beforeLabel: "Normal",
+      afterLabel: "Claw toe",
+      assumptions: [STEP_ASSUMPTION_EN, "The types are shown side by side; they do not follow one another", "The joint angles (mallet: DIP 55°; hammer: MTP 14°, PIP 60°, DIP 10° up; claw: MTP 32°, PIP 50°, DIP 42°)", "The path of the tendon. The short flexor, the extensors and the skin are not drawn"],
+    },
+  },
+  {
+    id: "toe-flexor-tenotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "趾の屈筋腱切離 (左第2趾、鉤爪趾)",
+    name_en: "Flexor tenotomy of the toe (left second toe, claw toe)",
+    summary: "手で戻せる柔らかい変形で、趾の先が地面に押し付けられて傷やたこができるとき、底側から長趾屈筋腱を切って趾の先を浮かせる。左足を外側から見た図。",
+    points: [
+      "糖尿病の足の、趾の先の潰瘍の治療と予防に使われる。国際的な指針も、硬くなっていない変形で勧めている",
+      "針か小さなメスを底側の皮膚から入れて切る。局所麻酔ででき、縫わないことも多い",
+      "趾の先の潰瘍は 92〜100% で治り、治るまで平均 2〜4 週と報告されている。ただし多くは対照のない研究",
+      "隣の趾に圧が移り、新しい傷ができることがある (移行病変)",
+      "硬く固まった変形では、腱を切るだけでは伸びない。関節の切除や固定を考える",
+    ],
+    groups: GROUPS,
+    focus: LESSER_FOCUS,
+    hidden: LESSER_HIDDEN,
+    zoom: 1.2,
+    view: "left",
+    measures: [],
+    before: toe("claw"),
+    steps: () => [toe("claw", true)],
+    after: toe("released", true),
+    stepLabels: ["長趾屈筋腱を底側から切る", "趾の先が浮き、まっすぐに近づく"],
+    beforeLabel: "鉤爪趾",
+    afterLabel: "切離後",
+    assumptions: [STEP_ASSUMPTION, "腱を切る高さ (DIP 関節のすぐ手前) と、端が縮む量。切る高さは術者で違う", "手術の前後の関節の角度", "短趾屈筋腱、伸筋腱、皮膚、潰瘍は描いていない"],
+    en: {
+      name: "Flexor tenotomy of the toe (left second toe, claw toe)",
+      summary: "When a flexible toe presses its tip into the ground and causes a wound or callus, the flexor digitorum longus is cut from the underside so that the tip lifts. The left foot is seen from the outer side.",
+      points: [
+        "It is used to treat and prevent ulcers at the tip of the toe in diabetes. International guidance recommends it for deformities that are not rigid",
+        "A needle or a small blade is passed through the skin on the underside. It can be done under local anesthesia, often without stitches",
+        "Healing of toe-tip ulcers is reported in 92–100%, in 2–4 weeks on average, but most of the studies had no control group",
+        "Pressure may move to a neighboring toe and cause a new wound (transfer lesion)",
+        "A fixed deformity will not straighten with tenotomy alone. Joint resection or fusion is considered instead",
+      ],
+      steps: ["Cut the flexor digitorum longus from the underside", "The tip lifts and the toe comes closer to straight"],
+      beforeLabel: "Claw toe",
+      afterLabel: "After release",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the cut (just before the DIP joint) and how far the end retracts. The level varies between surgeons", "The joint angles before and after surgery", "The short flexor, the extensors, the skin and the ulcer are not drawn"],
     },
   },
 ];

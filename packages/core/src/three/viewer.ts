@@ -17,6 +17,7 @@ import { lerpPose, type Pose } from "../pose";
 import { handBetween } from "../radialPalsy";
 import { fingerBetween } from "../swanNeck";
 import { kneeBetween } from "../kneeContracture";
+import { toeFlexorBetween } from "../lesserToe";
 import { triggerThumbBetween } from "../triggerThumb";
 import { bendPoint, fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, type FractureShapes, fractureAxes, moveFragment } from "../fracture";
 import type { CutSpec, FractureSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec, SoftTissueSpec } from "../scene";
@@ -971,7 +972,7 @@ export class AtlasViewer {
     const slid = [a.from, a.to].map((s) => (s.soft?.sternum?.stage === "displaced" ? 1 : 0));
     if (slid[0] !== slid[1]) this.structures?.slideSternum(slid[0] + (slid[1] - slid[0]) * e);
     // 膝に巻き付く大腿四頭筋と母指の腱は、いまの関節の角度で作り直す
-    const bent = kneeBetween(a.from, a.to, e) ?? triggerThumbBetween(a.from, a.to, e);
+    const bent = kneeBetween(a.from, a.to, e) ?? triggerThumbBetween(a.from, a.to, e) ?? toeFlexorBetween(a.from, a.to, e);
     if (bent) this.addEntering(bent, a.to);
     this.applyMorphMotion();
     this.setPose(lerpPose(a.from.pose ?? {}, a.to.pose ?? {}, e));
