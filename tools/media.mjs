@@ -33,7 +33,7 @@ const SIZE = [960, 540];
 /** 画面の中で使う道具。shot-page.mjs の window.shot と window.between を使う */
 const setup = () => {
   const B = window.BoneAtlas;
-  const CREDIT = "bone-atlas (https://bone-atlas.masaki39.net), CC BY 4.0 | 3D models: BodyParts3D, © The Database Center for Life Science, CC BY 4.0";
+  const CREDIT = "Bone Atlas (https://bone-atlas.masaki39.net), CC BY 4.0 | 3D models: BodyParts3D, © The Database Center for Life Science, CC BY 4.0";
   const picture = (transparent) => {
     const canvas = window.viewer.capture(undefined, { transparent });
     const g = canvas.getContext("2d");

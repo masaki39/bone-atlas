@@ -1,4 +1,4 @@
-# bone-atlas（日本語）
+# Bone Atlas（日本語）
 
 [English](README.md)
 
@@ -150,7 +150,7 @@ ID・URL・項目の名前は変えない。変えるときは `schemaVersion` �
 
 3D models: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
 
-Text of the cases, pictures and videos: bone-atlas (https://bone-atlas.masaki39.net), CC BY 4.0
+Text of the cases, pictures and videos: Bone Atlas (https://bone-atlas.masaki39.net), CC BY 4.0
 
 コードは MIT、骨のモデル・症例の文章・画像・動画は CC BY 4.0。上の 2 つのクレジットを付ければ、スライド・配布資料・論文などに自由に使える（商用も可）。サイトから保存した画像と動画には、はじめからクレジットが入っている。詳しくは [LICENSE](LICENSE)。症例ページでは、16:9 の大きさや背景を透過した画像の保存と、クレジット文のコピーもできる。分類の全部の型や、手術の全部の手順を、16:9 の 1 枚に並べて保存することもできる。
 

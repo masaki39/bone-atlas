@@ -1,7 +1,7 @@
 import { type Scenario, scenarioRecord, SCENARIOS, searchScenarios } from "bone-atlas";
 import { casePath, dataPath } from "@/lib/caseUrl";
 import { nearCases } from "@/lib/nearCases";
-import { REPO_URL, SITE } from "@/lib/site";
+import { REPO_URL, SITE, SITE_NAME } from "@/lib/site";
 
 // 他のプログラムや AI が引けるデータ (/data/cases.json・/data/cases/<id>.json・/data/search)。
 // 一度公開した項目の名前と意味は変えない。変えるときは SCHEMA_VERSION を上げる (項目を足すだけなら上げない)。
@@ -13,7 +13,7 @@ export const about = {
   license: {
     name: "CC BY 4.0",
     url: "https://creativecommons.org/licenses/by/4.0/",
-    credit: [`bone-atlas (${SITE}), CC BY 4.0`, "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"],
+    credit: [`${SITE_NAME} (${SITE}), CC BY 4.0`, "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"],
   },
   notice: "Developed by AI and may contain errors. Schematic for teaching: not for diagnosis or surgical planning. Values listed in `estimates` have no source. `references` (Japanese, with English in `en`) records how each fact was checked: `status` is full-text, partly, excerpt (abstract or search excerpt only), unverified or estimate.",
   repository: REPO_URL,

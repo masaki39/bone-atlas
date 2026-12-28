@@ -1760,7 +1760,7 @@ export class AtlasViewer {
       return { n: n.toArray() as Vec3, d: n.dot(target) + r, cap: true };
     }));
     const section = this.renderer.clippingPlanes.map((p) => ({ n: p.normal.clone().negate().toArray() as Vec3, d: p.constant }));
-    return sceneToGlb(this.scene, { frame, section, center: target.toArray() as Vec3, name, copyright: `bone-atlas (https://bone-atlas.masaki39.net), CC BY 4.0. 3D models: ${this.atlas?.manifest.attribution ?? "BodyParts3D"}` });
+    return sceneToGlb(this.scene, { frame, section, center: target.toArray() as Vec3, name, copyright: `Bone Atlas (https://bone-atlas.masaki39.net), CC BY 4.0. 3D models: ${this.atlas?.manifest.attribution ?? "BodyParts3D"}` });
   }
 
   /** 背景だけを変えて描き、画素を読む */

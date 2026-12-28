@@ -114,7 +114,7 @@ The models must be credited when shown:
 
 Case text, pictures and videos also need this credit:
 
-> bone-atlas (https://bone-atlas.masaki39.net), CC BY 4.0
+> Bone Atlas (https://bone-atlas.masaki39.net), CC BY 4.0
 
 Code: MIT. Models, landmark data, case text, pictures and videos: CC BY 4.0. See `LICENSE`.
 
