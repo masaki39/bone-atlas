@@ -25,7 +25,7 @@ import type { MilgramStage } from "../kneePouch";
 import type { GustiloType } from "../compartments";
 import { ao33Fracture, type Ao33Type, openTibialFracture } from "../fracture";
 import { transtibialAmputation } from "../amputation";
-import { ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, letenneurFracture, type LetenneurType, trimmedPatellarPole, tibialEminenceFracture, meyersFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { fusedKneeFemur, ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, letenneurFracture, type LetenneurType, trimmedPatellarPole, tibialEminenceFracture, meyersFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { seeThroughFragments, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -86,6 +86,10 @@ const HEMO_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "guided_growt
 const hemo = (stage: HilgartnerStage): SceneSpec => ({ soft: none, showResected: false, fractures: hemophilicKnee("L", stage), ...(stage && { jointLigaments: [{ kind: "kneeEffusion", side: "L", sectioned: true }] }) });
 const tgct = (tumor: TgctState): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "tgct", side: "L", tumor }] });
 const chondromatosis = (stage: MilgramStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "synovialChondromatosis", side: "L", stage }] });
+/** 膝関節固定術: 切った面どうしを合わせた状態 */
+const kneeFused: SceneSpec = { ...replacedKnee("open"), fractures: [fusedKneeFemur("L"), ...kneeTibia("L", { ...OA, stage: "open" })] };
+const FUSION_FOCUS = ["femoral_nail_bend_L", "tibial_nail4_L"];
+const FUSION_HIDDEN = [...RIGHT_LEG, "hip_L", "hip_R", "sacrum", "coccyx"];
 const INFECTED_KNEE: SceneSpec = { ...replacedKnee("implant"), jointLigaments: [{ kind: "kneeEffusion", side: "L" }] };
 
 /** 内側だけの関節症 (単顆置換の対象)。前十字靱帯は残っている */
@@ -6758,5 +6762,48 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     afterLabel: "切断後",
     assumptions: [STEP_ASSUMPTION, "腓骨を 15 mm 短くする量と、脛骨の前の角を落とす大きさ (高さ 14 mm、45°)", "筋の皮弁の長さ・幅・厚さ", "皮膚、ほかの筋、神経と血管は描いていない"],
     en: { name: "Transtibial amputation (left, long posterior flap)", summary: "The leg is removed below the knee for gangrene, infection or an injury that cannot be salvaged. The tibia and fibula are divided, and a flap of calf muscle is wrapped over the bone ends. The left leg is seen from the lateral side, with the front on the left.", points: ["Leaving 10-16 cm of tibia below the joint line is considered ideal. Here it is 14 cm", "The skin over the shin has a poor blood supply, so the well-perfused calf muscle and skin are kept long and folded forward. Other flap designs are also used", "The front corner of the tibia is beveled. If it is left sharp, it can press against the prosthetic socket and ulcerate the skin", "The fibula is cut shorter than the tibia. How much shorter differs between reports", "Suturing muscle to bone steadies the soft tissue over the bone end and helps it bear weight in a prosthesis", "Walking is easier when the knee is kept. The extra energy needed is put at 10-40% after transtibial and 50-65% after transfemoral amputation"], beforeLabel: "Before", afterLabel: "After amputation", steps: ["Divide the tibia, and the fibula a little higher, keeping a long flap of calf muscle", "Bevel the front corner of the tibia", "Fold the muscle flap forward over the bone ends and suture it"], assumptions: [STEP_ASSUMPTION_EN, "Cutting the fibula 15 mm shorter and the size of the tibial bevel (14 mm high, 45°)", "The length, width and thickness of the muscle flap", "Skin, the other muscles, nerves and vessels are not drawn"] },
+  },
+  {
+    id: "knee-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "knee",
+    name_ja: "膝関節固定術 (感染した人工膝関節の抜去後、左)",
+    name_en: "Knee arthrodesis after an infected knee replacement (left)",
+    summary: "人工膝関節の感染が治まらず、入れ替えもできないときに、部品を抜いて大腿骨と脛骨を合わせ、1 本の長い髄内釘で固定する。膝は曲がらなくなるが、体重をかけられる脚を残す。",
+    points: [
+      "くり返す感染、大きな骨の欠損、直せない伸展機構の断裂、軟部組織の不足などがあるときに、切断を避けるために選ぶ",
+      "癒合は、髄内釘 71.9%、創外固定 78.8%、圧迫プレート 92.3% とまとめた総説がある (差は統計的にはっきりしない)",
+      "その後の切断は、髄内釘 4.3%、創外固定 5%、圧迫プレート 15.8%",
+      "再感染は、髄内釘 10.6%、創外固定 5.4% という総説がある。髄内釘のほうが脚の短縮や合併症は少ない",
+      "向きは 5〜7°の外反が勧められる。曲げる角度は、まっすぐとする意見と、10〜15°曲げる意見がある",
+    ],
+    groups: GROUPS,
+    hidden: FUSION_HIDDEN,
+    focus: FUSION_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: INFECTED_KNEE,
+    after: { ...kneeFused, ghost: ["femur_L", "tibia_L", "patella_L"], implants: [{ kind: "kneeFusionNail", side: "L" }] },
+    steps: () => [replacedKnee("open"), kneeFused],
+    stepLabels: ["部品と感染した組織を取り除く", "切った面どうしを合わせる (その分だけ脚が短くなる)", "大転子から下腿まで、1 本の長い髄内釘で固定する"],
+    beforeLabel: "感染",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "脚が短くなる量 (20 mm)。骨の欠損はもっと大きいことが多い", "図では足の位置を変えず、大腿骨を下ろして合わせた", "髄内釘の太さ (11 mm)・長さと、横止めスクリューの位置", "膝蓋骨はそのまま残して描いた。実際は取り除くか、移植骨に使うことがある"],
+    en: {
+      name: "Knee arthrodesis after an infected knee replacement (left)",
+      summary: "When infection of a knee replacement cannot be cleared and revision is not possible, the components are removed and the femur and tibia are brought together and fixed with one long nail. The knee no longer bends, but the leg can bear weight.",
+      points: [
+        "It is chosen to avoid amputation when there is recurrent infection, severe bone loss, an extensor mechanism that cannot be repaired, or too little soft tissue",
+        "One review found fusion in 71.9% with a nail, 78.8% with external fixation and 92.3% with compression plates, without a statistically significant difference",
+        "Later amputation followed in 4.3% with a nail, 5% with external fixation and 15.8% with compression plates",
+        "Another review found reinfection in 10.6% with a nail and 5.4% with external fixation. The nail gave less shortening and fewer complications",
+        "A valgus of 5° to 7° is advised. Some prefer a straight knee, others 10° to 15° of flexion",
+      ],
+      steps: ["Remove the components and infected tissue", "Bring the cut surfaces together (the leg becomes shorter by this amount)", "Fix with one long nail from the greater trochanter to the lower leg"],
+      beforeLabel: "Infected",
+      afterLabel: "Fused",
+      assumptions: [STEP_ASSUMPTION_EN, "How much the leg shortens (20 mm). The bone loss is often larger", "The foot stays in place in the drawing and the femur is lowered instead", "The thickness (11 mm) and length of the nail and the position of the locking screws", "The patella is left in place. In practice it may be removed or used as graft"],
+    },
   },
 ];

@@ -227,6 +227,9 @@ const calcific = (left = false): SceneSpec => ({ ...CUFF_VIEW, jointLigaments: [
 /** 広範囲断裂: 棘下筋も見えるように、うしろから見る。骨頭は 4.5 mm 上がる */
 const MASSIVE_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["scapula_L"], overlays: ["acromiohumeralL"] };
 const MASSIVE_FOCUS = ["infraspinatus2_L", "infraspinatus10_L", "acromion_inferior_L", "cuff_lateral1_L"];
+/** Hill–Sachs 損傷 (左) と棘下筋。うしろ外側から見る */
+const hillSachs = (filled = false): SceneSpec => ({ soft: none, showResected: false, heading: -15, fractures: [shoulderDislocation("L", { hillSachs: true })], jointLigaments: [{ kind: "infraspinatus", side: "L", clear: true, ...(filled && { moved: true }) }] });
+const HILL_FOCUS = ["infraspinatus7_L", "infraspinatus10_L", "humeral_head_screw5_L"];
 /** 浜田分類 (左) */
 const walch = (type?: WalchType): SceneSpec => ({ soft: none, ...(type && { fractures: walchGlenoid("L", type) }) });
 const hamada = (grade: HamadaGrade): SceneSpec => ({ ...JOINT, overlays: ["acromiohumeralL"], fractures: hamadaShoulder("L", grade) });
@@ -3947,5 +3950,46 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     afterLabel: "固定後",
     assumptions: [STEP_ASSUMPTION, "骨片の大きさと、ずれの量・向き", "スクリューの位置・向き・太さ (3.2 mm の軸、長さ 32 mm) と、座金の大きさ", "肩甲下筋の形と通り道。腱は付着部の手前で終えて描いた"],
     en: { name: "Screw fixation of a lesser tuberosity fracture (left)", summary: "The fragment is brought back laterally with the subscapularis attached and held against the humeral head with two screws and washers. The left shoulder is seen from the front.", points: ["Surgery is often advised when displacement exceeds 5 mm or angulation exceeds 45°. Some surgeons fix smaller displacements to prevent later shift", "Small or broken fragments are held with anchors and sutures. Arthroscopic techniques are also used", "If the long head of the biceps is damaged or out of its groove, it is released or fixed to the humerus", "For some weeks afterwards, avoid wide external rotation and forceful internal rotation", "Delayed treatment can lead to nonunion, with lasting pain and weak internal rotation"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The size and displacement of the fragment", "The position, direction and size of the screws (3.2 mm shaft, 32 mm long) and washers", "The shape and course of the subscapularis, drawn ending short of its attachment"], steps: ["Draw the fragment laterally into its bed", "Fix it with two screws and washers"] },
+  },
+  {
+    id: "remplissage",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "レンプリサージュ (Hill–Sachs 損傷への棘下筋腱の縫い込み、左)",
+    name_en: "Remplissage for a Hill–Sachs lesion (left)",
+    summary: "くり返す前方脱臼で骨頭のうしろにできたくぼみへ、棘下筋の腱と関節包をアンカーで縫い込む。くぼみが関節の外になり、関節窩の縁に引っ掛からなくなる。左肩をうしろから見た図。",
+    points: [
+      "くぼみが大きく、腕を外転・外旋したときに関節窩の前の縁へはまる (かみ合う) 肩で、バンカート修復に加えて行う",
+      "かみ合うくぼみがある肩をまとめた報告では、加えると再び不安定になるオッズが 0.11 倍になった",
+      "腱を骨頭に留めるので、外旋が少し狭くなることがある。差がなかったという報告もある",
+      "関節窩の骨が大きく欠けているときは、骨を移す手術 (Latarjet 法など) を考える",
+    ],
+    groups: GROUPS,
+    focus: HILL_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "posterior",
+    measures: [],
+    before: hillSachs(),
+    after: { ...hillSachs(true), implants: [{ kind: "remplissageAnchors", side: "L" }, { kind: "remplissageSutures", side: "L" }] },
+    steps: (before, after) => [{ ...before, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["くぼみの底を新鮮にして、アンカーを 2 本打つ", "糸を棘下筋腱の外で結び、腱をくぼみへ引き込む"],
+    beforeLabel: "手術前",
+    afterLabel: "縫い込み後",
+    assumptions: [STEP_ASSUMPTION, "くぼみの位置・大きさと、腱が沈む深さ", "アンカーの数 (2 本)・位置・長さと、糸の通し方", "一緒に行うバンカート修復と、関節包は描いていない"],
+    en: {
+      name: "Remplissage for a Hill–Sachs lesion (left)",
+      summary: "The infraspinatus tendon and capsule are anchored into the dent left at the back of the humeral head by repeated anterior dislocation. The dent then lies outside the joint and no longer catches on the rim of the socket. The left shoulder is seen from behind.",
+      points: [
+        "It is added to a Bankart repair when the dent is large and drops over the front rim of the socket in abduction and external rotation (an engaging lesion)",
+        "In a pooled analysis of engaging lesions, adding it lowered the odds of recurrent instability to 0.11",
+        "Because the tendon is fixed to the head, external rotation may become slightly smaller. Other reports found no difference",
+        "When much of the socket bone is missing, a bone transfer such as the Latarjet procedure is considered",
+      ],
+      steps: ["Freshen the floor of the dent and insert two anchors", "Tie the sutures over the infraspinatus tendon and draw it into the dent"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Filled",
+      assumptions: [STEP_ASSUMPTION_EN, "The position and size of the dent and how deep the tendon sinks", "The number (two), position and length of the anchors and the path of the sutures", "The Bankart repair done at the same time and the capsule are not drawn"],
+    },
   },
 ];
