@@ -510,6 +510,7 @@ export const LEGEND_COLORS: Record<string, string> = {
   "akin-osteotomy": "cutline:ff4d4f",
   "deltoid-ligament-injury": "deltoid:d8705c",
   "deltoid-ligament-repair": "deltoid:d8705c deltoidSuture:e9e4d3",
+  "scarf-osteotomy": "bone:ff4d4f cutline:ff4d4f",
   "proximal-humerus-fracture": "bone:5fa8d3",
   "neer-classification": "bone:e9b949 bone:7cc27a bone:5fa8d3 bone:e8e0cf",
   "proximal-humerus-plating": "bone:5fa8d3",

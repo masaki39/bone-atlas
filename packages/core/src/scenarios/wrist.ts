@@ -250,6 +250,8 @@ const camitz = (stage: "palsy" | "open" | "raised" | "moved"): SceneSpec => {
   return { ...base, heading: 22, fractures: thumbOpposition("L", stage === "moved" ? { abduction: 20, pronation: 15 } : { abduction: -14 }), jointLigaments: [...base.jointLigaments!, { kind: "palmarisLongus", side: "L", ...(stage === "raised" && { released: true }), ...(stage === "moved" && { moved: true }) }] };
 };
 const CAMITZ_FOCUS = ["median_nerve1_L", "retinaculum4_1_L", "thumb_radial_L", "median_web233_L"];
+/** 手関節をまたぐ創外固定 (左) */
+const WRIST_FIXATOR_FOCUS = ["radial_shaft_prox_L", "radial_shaft_lateral_L", "radial_styloid_L", "metacarpal3_head_L"];
 const CARPAL_HIDDEN = [...RIGHT_ARM, "humerus_L", ...[1, 2, 3, 4, 5].map((i) => `finger${i}_L`)];
 const CARPAL_SECTION_FOCUS = ["retinaculum3_1_L", "retinaculum2_1_L", "retinaculum3_9_L", "carpal_tunnel_L"];
 const CARPAL_FOCUS = ["retinaculum1_1_L", "retinaculum4_9_L", "median_nerve2_L", "median_web233_L"];
@@ -6230,6 +6232,48 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Transferred",
       assumptions: [STEP_ASSUMPTION_EN, "The position, width and length of the palmaris longus tendon and the strip of fascia, and its new path under the skin", "How far the thumb lies toward the palm (14°), and how far it is raised (20°) and turned (15°) by surgery", "Wasting of the thenar muscles and the sutures are not drawn"],
+    },
+  },
+  {
+    id: "wrist-spanning-fixator",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "橈骨遠位端骨折の橋渡し創外固定 (左)",
+    name_en: "Bridging external fixation of a distal radius fracture (left)",
+    summary: "橈骨の骨幹と第2中手骨に刺したピンを、手関節をまたぐ棒でつなぐ。引いた長さを保つと、靱帯に引かれて骨片が並ぶ (靱帯性整復)。鋼線で骨片を留めて補う。",
+    points: [
+      "開放骨折、軟部組織のはれや傷が強いとき、ひどく砕けた骨折、全身の状態が悪いときの一時的な固定に使う",
+      "引く力だけでは掌側への傾きは戻りにくいので、鋼線を足す",
+      "掌側プレートとの比較試験 12 件 (1,205 骨折) をまとめた報告では、手の使いにくさの点数 (DASH) はプレートのほうが 3 か月で 10.4 点、1 年で 4.1 点良かった",
+      "ピンを刺した所の感染、浅い神経の一時的なしびれ、整復した位置のずれが起こりやすい",
+    ],
+    groups: GROUPS,
+    focus: WRIST_FIXATOR_FOCUS,
+    zoom: 1.2,
+    hidden: RIGHT_ARM,
+    view: "left",
+    measures: m("VT-L", "RI-L", "UV-L"),
+    before: broken,
+    after: { fractures: distalRadiusFracture("L"), soft: none, overlays: OVERLAYS, ghost: ["radius_L"], implants: [{ kind: "wristFixatorPins", side: "L" }, { kind: "wristFixatorBar", side: "L" }, { kind: "radiusPhysisPin", side: "L", index: 1 }, { kind: "radiusPhysisPin", side: "L", index: 2 }] },
+    steps: (before, after) => [{ ...before, implants: after.implants!.slice(0, 1) }, { ...after, ghost: [], implants: after.implants!.slice(0, 1) }, { ...after, ghost: [], implants: after.implants!.slice(0, 2) }],
+    stepLabels: ["橈骨の骨幹と第2中手骨に、2 本ずつピンを入れる", "手を引いて、骨片の長さと傾きを戻す", "ピンを棒でつなぎ、引いた位置で締める", "茎状突起から 2 本の鋼線を通して骨片を留める (橈骨を透かしてある)"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "ピン・棒・鋼線の位置、本数、太さと、棒の通り道"],
+    en: {
+      name: "Bridging external fixation of a distal radius fracture (left)",
+      summary: "Pins in the shaft of the radius and the second metacarpal are joined by a bar across the wrist. Holding the wrist out to length lets the ligaments draw the fragments into line (ligamentotaxis). Wires hold the fragment in addition.",
+      points: [
+        "Used for open fractures, badly swollen or damaged soft tissues, severely broken joint surfaces, and as a temporary fixation in patients in poor condition",
+        "Traction alone restores the volar tilt poorly, so wires are added",
+        "In a pooled analysis of 12 trials (1,205 fractures), disability scores (DASH) were better with a volar plate, by 10.4 points at 3 months and 4.1 points at 1 year",
+        "Typical complications are pin tract infection, temporary palsy of a superficial nerve and loss of reduction",
+      ],
+      steps: ["Insert two pins each into the shaft of the radius and the second metacarpal", "Pull on the hand to restore the length and tilt of the fragment", "Join the pins with a bar and lock it in the distracted position", "Pass two wires from the styloid to hold the fragment (the radius is made transparent)"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the displacement", "The position, number and diameter of the pins, bar and wires, and the course of the bar"],
     },
   },
 ];

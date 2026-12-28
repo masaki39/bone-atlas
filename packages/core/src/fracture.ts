@@ -2345,6 +2345,18 @@ export function distalRadiusFracture(side: Side, m: { dorsal?: number; radial?: 
   ];
 }
 
+/**
+ * 手関節をまたぐ創外固定 (左の骨の atlas 座標。右は鏡に映す)。橈骨の骨幹と第2中手骨に 2 本ずつ、背側・橈側から反対側の皮質まで入れるピンの、
+ * 骨の中心 [骨, 点]。dir: 外へ出る向き、depth・length: 中心から先と外の端まで、bar: 棒までの距離 (mm)。推定
+ */
+export const WRIST_FIXATOR = {
+  pins: [["radius", [253, 88, 12]], ["radius", [257, 66, 17.5]], ["metacarpal2", [274.5, -44, 46]], ["metacarpal2", [280.5, -68, 50]]] as [string, Vec3][],
+  dir: normalize([0.8, 0, -0.6]) as Vec3,
+  depth: [6, 5, 4.5, 4],
+  length: 62,
+  bar: 48,
+};
+
 /** 橈骨茎状突起骨折の面: 関節面の舟状骨窩と月状骨窩の境から、近位の外側の皮質へ抜ける (推定) */
 const RADIAL_STYLOID: CutPlane = { n: [0.814, -0.581, 0], k: 23.5 };
 /** 茎状突起から骨折面をほぼ垂直に横切り、近位・尺側の皮質へ向かうスクリューの両端 (前腕の座標系。推定) */
@@ -3315,15 +3327,22 @@ const MT1_NECK: Local = [-56.2, -28.6, 107];
 const MT1_CHEVRON: CutPlane[] = ([[0, 0.485, 0.875], [0, -0.988, 0.157]] as Local[]).map((n) => ({ n, k: n[1] * MT1_NECK[1] + n[2] * MT1_NECK[2] }));
 /** ずらしたあとに骨幹の内側へ残る角を落とす面 (推定) */
 const MT1_LEDGE: CutPlane = { n: [-0.99, 0, -0.141], k: 44.3 };
+/**
+ * スカーフ法で骨頭の側になる 2 つの部分 (横から見て Z 字)。骨幹に沿う面の足底側で近位の切り口より前と、遠位の切り口より前。
+ * 位置は推定
+ */
+const MT1_SCARF: CutPlane[][] = [[{ n: [0, -0.898, -0.439], k: -22.5 }, { n: [0, -0.439, 0.898], k: 87 }], [{ n: [0, -0.439, 0.898], k: 114 }]];
+/** スカーフ法の 2 本のスクリューの入口 (背側) と先 (近位の骨片に付けた、踵の座標系の点)。推定 */
+export const SCARF_SCREWS: [Local, Local][] = [[[-51.5, -13.0, 99.4], [-46.5, -27.8, 93.2]], [[-55.5, -19.1, 108.6], [-51, -32.2, 103.3]]];
 /** シェブロン法のスクリューの入口と先 (近位の骨片に付けた、踵の座標系の点)。推定 */
 export const CHEVRON_SCREW: [Local, Local] = [[-51.5, -15.5, 97], [-55.5, -34, 114]];
 
 /**
  * 外反母趾。adduction: 第 1 中足骨が基部を中心に内側へ開く角度、valgus: 母趾が外側へ傾く角度 (もとの向きから。度)。
  * correction を与えると、近位で骨切りして遠位の骨片を外側へ回す (度)。eminence: 骨頭の内側の出っ張りを切除する。
- * slide を与えると、代わりに骨頭のすぐ手前で V 字に切り、骨頭を外側へ slide mm ずらす (シェブロン法)。
+ * slide を与えると、代わりに骨頭のすぐ手前で V 字に切り、骨頭を外側へ slide mm ずらす (シェブロン法)。scarf を足すと、骨幹に沿った Z 字に切る。
  */
-export function halluxValgus(side: Side, m: { adduction?: number; valgus?: number; correction?: number; eminence?: boolean; slide?: number; /** ずらしたあとに残る、骨幹の内側の角を落とす */ trim?: boolean } = {}): FractureSpec[] {
+export function halluxValgus(side: Side, m: { adduction?: number; valgus?: number; correction?: number; eminence?: boolean; slide?: number; /** ずらしたあとに残る、骨幹の内側の角を落とす */ trim?: boolean; /** 骨幹に沿って Z 字に切る (スカーフ法) */ scarf?: boolean } = {}): FractureSpec[] {
   const { adduction = 0, valgus = 0, correction = 0, slide } = m;
   const center = slide === undefined ? MT1_CUT : MT1_NECK;
   const about = (c: Local, deg: number, p: Local): Local => {
@@ -3345,7 +3364,7 @@ export function halluxValgus(side: Side, m: { adduction?: number; valgus?: numbe
       osteotomy: true,
       fragments: [
         ...(m.eminence ? [{ planes: MT1_EMINENCE, removed: true, ...distal }] : []),
-        ...(slide !== undefined ? MT1_CHEVRON : correction ? [MT1_OSTEOTOMY] : []).map((q) => ({ planes: [q], ...distal })),
+        ...(m.scarf ? MT1_SCARF : slide !== undefined ? MT1_CHEVRON.map((q) => [q]) : correction ? [[MT1_OSTEOTOMY]] : []).map((planes) => ({ planes, ...distal })),
         ...(m.trim ? [{ planes: [MT1_LEDGE], removed: true, pivot: MT1_BASE, rotate: [0, -adduction, 0] as Local }] : []),
         { planes: [], pivot: MT1_BASE, rotate: [0, -adduction, 0] },
       ],
