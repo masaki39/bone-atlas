@@ -59,7 +59,7 @@ import { OMOVERTEBRAL, originShift, TRAPEZIUS } from "../trapeziusPalsy";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
-import { DORSAL_BRIDGE_PLATE, FIBULAR_NAIL, RETROGRADE_NAIL, WRIST_FIXATOR, SCARF_SCREWS, AKIN_SCREW, SHOULDER_FUSION_SCREWS, HILL_SACHS, OLECRANON_PLATE, LATERAL_PLAFOND, MEDIAL_GUTTER, CMC_SPURS, KNEE_SPURS, WIDE_HUMERAL_PHYSIS, LATERAL_GROWTH_SCREWS, EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TUBEROSITY_CERCLAGE, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, HIP_SCREW_PLATE, TRIPLANE_SCREWS, CHEVRON_SCREW, DISTAL_CLAVICLE_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { DISTAL_RADIUS_WIRES, DORSAL_BRIDGE_PLATE, PATELLA_PLATES, TIBIAL_FIXATOR, FIBULAR_NAIL, RETROGRADE_NAIL, WRIST_FIXATOR, SCARF_SCREWS, AKIN_SCREW, SHOULDER_FUSION_SCREWS, HILL_SACHS, OLECRANON_PLATE, LATERAL_PLAFOND, MEDIAL_GUTTER, CMC_SPURS, KNEE_SPURS, WIDE_HUMERAL_PHYSIS, LATERAL_GROWTH_SCREWS, EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TUBEROSITY_CERCLAGE, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, HIP_SCREW_PLATE, TRIPLANE_SCREWS, CHEVRON_SCREW, DISTAL_CLAVICLE_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
@@ -860,6 +860,10 @@ export class Implants {
       case "labrumSutures":
       case "slapAnchors":
       case "slapSutures":
+      case "tibialFixatorPins":
+      case "tibialFixatorBar":
+      case "distalRadiusWires":
+      case "patellaPlates":
       case "wristFixatorPins":
       case "wristFixatorBar":
       case "retrogradeFemoralNail":
@@ -1760,9 +1764,16 @@ export class Implants {
         return this.addFibularNail(ctx, spec.side, spec.kind === "fibularNailLocks");
       case "c1RingRod":
         return this.addC1RingRod(ctx);
+      case "tibialFixatorPins":
+      case "tibialFixatorBar":
+        return this.addBarFixator(ctx, spec.side, spec.kind === "tibialFixatorPins", TIBIAL_FIXATOR, "tibial-fixator", 2.5);
+      case "distalRadiusWires":
+        return this.addDistalRadiusWires(ctx, spec.side);
+      case "patellaPlates":
+        return this.addPatellaPlates(ctx, spec.side);
       case "wristFixatorPins":
       case "wristFixatorBar":
-        return this.addWristFixator(ctx, spec.side, spec.kind === "wristFixatorPins");
+        return this.addBarFixator(ctx, spec.side, spec.kind === "wristFixatorPins", WRIST_FIXATOR, "wrist-fixator", 1.5, 1.25);
       case "retrogradeFemoralNail":
       case "retrogradeFemoralLocks":
         return this.addRetrogradeNail(ctx, spec.side, spec.kind === "retrogradeFemoralLocks");
@@ -6117,29 +6128,59 @@ export class Implants {
     });
   }
 
-  /** 手関節をまたぐ創外固定のピン 4 本 / 手の甲の橈側をまっすぐ走る 1 本の棒と留め具 (太さは推定) */
-  private addWristFixator(ctx: SceneContext, side: Side, pins: boolean): void {
+  /** 膝蓋骨の前に縦に並べる 2 枚の小さなプレートとスクリュー */
+  private addPatellaPlates(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `patella_${side}`);
+    if (!f) return;
+    PATELLA_PLATES.forEach(({ l, points, screws }, k) => {
+      const prefix = `patella_plate${k + 1}_`;
+      const spots: Record<string, Vec3> = {};
+      // 面の向きは、上下の傾きから
+      const normals = points.map((_, i) => {
+        const [p, q] = [points[Math.max(0, i - 1)], points[Math.min(points.length - 1, i + 1)]];
+        return v3(f.up).multiplyScalar(p[1] - q[1]).negate().addScaledVector(v3(f.ant), p[0] - q[0]).normalize().toArray() as Vec3;
+      });
+      points.forEach(([u, a], i) => (spots[`${prefix}${i + 1}_${side}`] = fromLocal(f, [l, u, a])));
+      for (const [i, d] of screws) spots[`${prefix}${i}_tip_${side}`] = fromLocal(f, [l, points[i - 1][0], points[i - 1][1] - d]);
+      this.addContouredPlate(ctx, { bone: `patella_${side}`, prefix, side, points: points.length, screws: screws.map(([i]) => i), ends: [2.5, 2.5], radius: 1.1, name: `patella-plate${k + 1}`, spots, normals, lift: 0.4 }, () => ({ half: 2.6, across: v3(f.left), twist: 1 }));
+    });
+  }
+
+  /** 橈骨遠位端骨折を留める鋼線 (太さ 1.6 mm)。手前の端は骨の外に出しておく */
+  private addDistalRadiusWires(ctx: SceneContext, side: Side): void {
+    const at = ([x, y, z]: Vec3) => new THREE.Vector3(side === "R" ? -x : x, y, z);
+    DISTAL_RADIUS_WIRES.forEach(([a, b], i) => {
+      const g = new THREE.Group();
+      g.name = `distal-radius-wire${i + 1}-${side}`;
+      g.userData.axis = at(a).sub(at(b)).normalize();
+      g.add(cylinderBetween(at(a), at(b), 0.8, this.materials.ti));
+      this.attach(ctx, `radius_${side}`, at(b).toArray() as Vec3, g);
+    });
+  }
+
+  /** 創外固定のピン 4 本 / それをつなぐ 1 本の棒と留め具。thick・thin: 近位・遠位のピンの半径 (太さは推定) */
+  private addBarFixator(ctx: SceneContext, side: Side, pins: boolean, spec: typeof WRIST_FIXATOR, name: string, thick: number, thin = thick): void {
     const mirror = side === "R" ? -1 : 1;
-    const { dir, depth, length, bar } = WRIST_FIXATOR;
+    const { dir, depth, length, bar } = spec;
     const d = new THREE.Vector3(dir[0] * mirror, dir[1], dir[2]);
-    const at = WRIST_FIXATOR.pins.map(([bone, [x, y, z]]) => ({ bone: `${bone}_${side}`, p: new THREE.Vector3(x * mirror, y, z) }));
+    const at = spec.pins.map(([bone, [x, y, z]]) => ({ bone: `${bone}_${side}`, p: new THREE.Vector3(x * mirror, y, z) }));
     if (pins) {
       at.forEach(({ bone, p }, i) => {
         const g = new THREE.Group();
-        g.name = `wrist-fixator-pin${i + 1}-${side}`;
+        g.name = `${name}-pin${i + 1}-${side}`;
         g.userData.axis = d.clone();
-        g.add(cylinderBetween(p.clone().addScaledVector(d, -depth[i]), p.clone().addScaledVector(d, length), i < 2 ? 1.5 : 1.25, this.materials.ti));
+        g.add(cylinderBetween(p.clone().addScaledVector(d, -depth[i]), p.clone().addScaledVector(d, length), i < 2 ? thick : thin, this.materials.ti));
         this.attach(ctx, bone, p.toArray() as Vec3, g);
       });
       return;
     }
     const g = new THREE.Group();
-    g.name = `wrist-fixator-bar-${side}`;
+    g.name = `${name}-bar-${side}`;
     const on = at.map(({ p }) => p.clone().addScaledVector(d, bar));
     const along = on[3].clone().sub(on[0]).normalize();
-    g.add(cylinderBetween(on[0].clone().addScaledVector(along, -14), on[3].clone().addScaledVector(along, 14), 3.5, this.materials.carbon));
-    for (const p of on) g.add(cylinderBetween(p.clone().addScaledVector(along, -4), p.clone().addScaledVector(along, 4), 6, this.materials.plate));
-    this.attach(ctx, `radius_${side}`, at[0].p.toArray() as Vec3, g);
+    g.add(cylinderBetween(on[0].clone().addScaledVector(along, -14), on[3].clone().addScaledVector(along, 14), 2 + thick, this.materials.carbon));
+    for (const p of on) g.add(cylinderBetween(p.clone().addScaledVector(along, -4), p.clone().addScaledVector(along, 4), thick * 4, this.materials.plate));
+    this.attach(ctx, at[0].bone, at[0].p.toArray() as Vec3, g);
   }
 
   /** 足関節をまたぐデルタ型の創外固定。棒は、脛骨のピンをつなぐ 1 本と、そこから踵骨のピンの両端へ下りる 2 本 */
