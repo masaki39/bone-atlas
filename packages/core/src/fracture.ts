@@ -4844,6 +4844,25 @@ export function patellarSleeveFracture(side: Side, m: { up?: number; forward?: n
   return { bone: `patella_${side}`, fragments: [{ planes: SLEEVE.fleck }, { planes: SLEEVE.cartilage, material: "cartilage" }, { planes: [], rotate: [-(m.tilt ?? 0), 0, 0], shift: [0, m.up ?? 0, m.forward ?? 0] }] };
 }
 
+/** 膝蓋骨の下の端が細かく割れた骨折 (広がりとずれは推定)。up: 本体が大腿四頭筋に引かれて上がる量 (mm)、excised: 骨片を取り除き、本体を腱まで下げた状態 */
+const LOWER_POLE: CutPlane = { n: [0, -1, 0], k: 9 };
+export function lowerPoleFracture(side: Side, m: { up?: number; excised?: "removed" | "lowered" } = {}): FractureSpec {
+  const [MAIN, SECOND, THIRD] = m.up ? AO_33_TINTS : [];
+  const bone = `patella_${side}`;
+  if (m.excised) return { bone, osteotomy: true, fragments: [{ planes: [LOWER_POLE], removed: true }, { planes: [], shift: [0, m.excised === "lowered" ? -7 : (m.up ?? 0), 0] }] };
+  const up = m.up ?? 0;
+  const spread = up ? 1 : 0;
+  return {
+    bone,
+    fragments: [
+      { planes: [LOWER_POLE, { n: [1, 0.25, 0], k: 0 }], shift: [1.6 * spread, 0.5 * spread, 0.8 * spread], tint: MAIN },
+      { planes: [LOWER_POLE, { n: [0, -1, 0], k: 14 }], shift: [0, -0.8 * spread, 0], tint: THIRD },
+      { planes: [LOWER_POLE], shift: [-1.8 * spread, 1 * spread, 0.4 * spread], tint: SECOND },
+      { planes: [], rotate: [-up * 0.3, 0, 0], shift: [0, up, up * 0.15] },
+    ],
+  };
+}
+
 /** シンディング・ラーセン・ヨハンソン病。膝蓋骨の下の端の骨が、腱に引かれて細かく分かれる (大きさと隙間は推定) */
 export function apexApophysitis(side: Side): FractureSpec {
   const tint = SMALL_FRAGMENT;
