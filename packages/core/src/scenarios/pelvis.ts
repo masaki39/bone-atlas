@@ -1,3 +1,4 @@
+import { pelvicZones, type PelvicZone } from "../pelvicResection";
 import { risserPelvis, type RisserStage } from "../risser";
 import type { SymphysisState } from "../symphysis";
 import { royCamilleFracture, type RoyCamilleType, thompsonEpsteinInjury, type ThompsonEpsteinType, tileInjury, type TileType, letournelFracture, type LetournelType, youngBurgessInjury, type YoungBurgessType, denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
@@ -6,6 +7,8 @@ import { seeThroughFragments, LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, ty
 
 /** 骨盤の外傷 (左)。 */
 
+/** 骨盤の腫瘍の切除範囲 (左)。色を付ける範囲 */
+const resectionZones = (...shown: PelvicZone[]): SceneSpec => ({ soft: none, fractures: pelvicZones("L", shown) });
 const GROUPS = ["pelvis"];
 const FOCUS = ["iliac_crest_top_L", "iliac_crest_top_R", "ischial_tuberosity_L", "ischial_tuberosity_R"];
 const none: SceneSpec["soft"] = { discs: false, cord: false };
@@ -1494,6 +1497,50 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement of the fragments", "The anterior column is shown fixed first; surgeons often start with the posterior column", "The reduction is shown as complete", "The position of the plate and screws (6.5 mm in the anterior column, 3.5 mm in the plate) is fitted to this model by calculation"],
+    },
+  },
+  {
+    id: "pelvic-resection-classification",
+    category: "surgery",
+    topic: "correction",
+    region: "pelvis",
+    name_ja: "骨盤腫瘍の切除範囲の分類 (Enneking–Dunham、左)",
+    name_en: "Classification of pelvic tumor resections (Enneking–Dunham, left)",
+    summary: "脚を残して骨盤の腫瘍を取る手術 (内骨盤切除) を、取る場所で分ける。左の骨盤を前から見て、範囲ごとに色を付けた図。",
+    points: [
+      "I 型 (青): 腸骨。骨盤の輪が切れなければ、骨を足さずにすむことがある",
+      "II 型 (黄): 寛骨臼のまわり。股関節を失うので、再建がもっとも難しい",
+      "III 型 (緑): 恥骨と坐骨。体重のかかる線を外れるので、骨の再建は要らないことが多い",
+      "IV 型 (紫): 仙腸関節から仙骨の片側。仙骨の神経の根をどこまで残せるかが問題になる",
+      "複数の範囲にわたれば I+II のように書き、大腿骨頭も取れば H を付ける",
+      "合併症が多い。123 人の報告では、49.6% が合併症のために再び手術を受けた",
+    ],
+    classification: true,
+    groups: GROUPS,
+    view: "anterior",
+    measures: [],
+    before: resectionZones(),
+    after: resectionZones(1, 2, 3, 4),
+    steps: () => ([1, 2, 3, 4] as const).map((z) => resectionZones(z)),
+    stepLabels: ["I 型: 腸骨", "II 型: 寛骨臼のまわり", "III 型: 恥骨・坐骨", "IV 型: 仙腸関節・仙骨", "4 つの範囲"],
+    beforeLabel: "正常",
+    afterLabel: "4 つの範囲",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "範囲の境目。平らな面で分けた", "IV 型の範囲は、仙腸関節とする文献と仙骨とする文献がある。図では仙骨の片側に色を付けた"],
+    en: {
+      name: "Classification of pelvic tumor resections (Enneking–Dunham, left)",
+      summary: "Limb-sparing resections of pelvic tumors (internal hemipelvectomy) are divided by the part removed. The left side of the pelvis is colored by zone and seen from the front.",
+      points: [
+        "Type I (blue): the ilium. If the pelvic ring stays intact, no bone may need to be added",
+        "Type II (yellow): around the acetabulum. The hip joint is lost, so reconstruction is the most difficult",
+        "Type III (green): the pubis and ischium. They lie outside the line of weight bearing, so bone reconstruction is often unnecessary",
+        "Type IV (purple): the sacroiliac joint and one side of the sacrum. How many sacral nerve roots can be kept is the main issue",
+        "Combined resections are written as I+II, and H is added when the femoral head is removed",
+        "Complications are common. In 123 patients, 49.6% had a complication that needed another operation",
+      ],
+      steps: ["Type I: ilium", "Type II: periacetabular", "Type III: pubis and ischium", "Type IV: sacroiliac joint and sacrum", "All four zones"],
+      beforeLabel: "Normal",
+      afterLabel: "All four zones",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The borders of the zones, drawn as flat planes", "Some sources define type IV as the sacroiliac joint and others as the sacrum. Here one side of the sacrum is colored"],
     },
   },
 ];

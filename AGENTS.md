@@ -32,7 +32,8 @@
 | `compartments.ts` | 下腿の 4 つの筋区画・筋膜・皮膚・神経・血管の断面と、開放骨折の傷の開いた皮膚 (`openWoundSurfaces`) を作る純関数 |
 | `refine.ts` | 骨の面を細かく割る純関数 (粗い面に変形を当てると、頂点のない所の動きが抜けるため。範囲は `deform.ts` の `morphRefinement`) |
 | `flexors.ts` | 内側上顆から起こる円回内筋と橈側手根屈筋の通り道 (肘の座標系の点。`elbowFlexors`) と、肘の正中神経・前骨間神経・まわりの帯 (`medianForearm`)、橈骨神経の枝と回外筋 (`radialForearm`)、膝の座標系の腸脛靱帯 (`iliotibialBand`。膝を曲げるのは `fracture.ts` の `kneeFlexion`)、大転子の上の腸脛靱帯 (`snappingBand`)、鵞足 (`pesAnserinus`)、上腕三頭筋の腱 (`TRICEPS`) |
-| `amputation.ts` | 下腿切断と大腿切断の切る高さ、後方の筋の皮弁と大内転筋の通り道 |
+| `amputation.ts` | 足から股関節までの切断の高さ、回転形成術、下腿切断と大腿切断の切る高さ、後方の筋の皮弁と大内転筋の通り道 |
+| `pelvicResection.ts` | 骨盤の腫瘍の切除範囲の Enneking–Dunham 分類。寛骨と仙骨の片側を面で分けて色を付ける |
 | `pectoralis.ts` | 大胸筋の 2 つの頭の線維の通り道 (上腕骨頭の中心からの点。胸の側は推定) |
 | `mediastinum.ts` | 胸鎖関節の靱帯と 8 の字の移植腱の通り道、後ろへ外れた鎖骨に押される血管の純関数 |
 | `thoracicOutlet.ts` | 斜角筋・腕神経叢・頸肋の通り道 (元データにないので推定)、第1肋骨を切る範囲 |
