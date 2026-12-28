@@ -61,7 +61,7 @@ import { OMOVERTEBRAL, originShift, TRAPEZIUS } from "../trapeziusPalsy";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
-import { CLOSING_WEDGE_PLATE, DISTAL_RADIUS_WIRES, DORSAL_BRIDGE_PLATE, PATELLA_PLATES, TIBIAL_FIXATOR, FIBULAR_NAIL, RETROGRADE_NAIL, WRIST_FIXATOR, SCARF_SCREWS, AKIN_SCREW, SHOULDER_FUSION_SCREWS, HILL_SACHS, OLECRANON_PLATE, LATERAL_PLAFOND, MEDIAL_GUTTER, CMC_SPURS, KNEE_SPURS, WIDE_HUMERAL_PHYSIS, LATERAL_GROWTH_SCREWS, EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TUBEROSITY_CERCLAGE, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, HIP_FUSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, HIP_SCREW_PLATE, TRIPLANE_SCREWS, CHEVRON_SCREW, DISTAL_CLAVICLE_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { CLOSING_WEDGE_PLATE, DISTAL_RADIUS_WIRES, DORSAL_BRIDGE_PLATE, PATELLA_PLATES, TIBIAL_FIXATOR, FIBULAR_NAIL, RETROGRADE_NAIL, WRIST_FIXATOR, SCARF_SCREWS, AKIN_SCREW, SHOULDER_FUSION_SCREWS, HILL_SACHS, OLECRANON_PLATE, LATERAL_PLAFOND, MEDIAL_GUTTER, CMC_SPURS, KNEE_SPURS, WIDE_HUMERAL_PHYSIS, LATERAL_GROWTH_SCREWS, EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TUBEROSITY_CERCLAGE, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, HIP_FUSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, SINUS_TARSI, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, HIP_SCREW_PLATE, TRIPLANE_SCREWS, CHEVRON_SCREW, DISTAL_CLAVICLE_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
@@ -996,6 +996,7 @@ export class Implants {
       case "tarsalCoalition":
       case "retinaculumAnchors":
       case "retinaculumSutures":
+      case "sinusTarsiImplant":
       case "heelSlideScrew":
       case "humeralShaftPlate":
       case "triplaneScrew":
@@ -1895,6 +1896,11 @@ export class Implants {
         const front = toLocal(f, ctx.local(`tibial_tuberosity_${spec.side}`))[2] - 34;
         const [[l, u, a], tip] = TRANSFER_SCREWS[spec.index];
         this.addLagScrewAlong(ctx, `tibia_${spec.side}`, v3(fromLocal(f, [l, u, a + front])), v3(fromLocal(f, tip)), 4.5, `transfer-screw${spec.index}-${spec.side}`, true);
+        return;
+      }
+      case "sinusTarsiImplant": {
+        const f = limbAxes(ctx.atlas, `heel_${spec.side}`);
+        if (f) this.addSinusTarsiImplant(ctx, `calcaneus_${spec.side}`, v3(fromLocal(f, SINUS_TARSI.entry)), v3(fromLocal(f, SINUS_TARSI.tip)), `sinus-tarsi-${spec.side}`);
         return;
       }
       case "capitellarScrew": {
@@ -9954,6 +9960,26 @@ export class Implants {
     const [eid, tid] = [`${prefix}_entry_${side}`, `${prefix}_tip_${side}`];
     if (!ctx.atlas.landmarks.has(eid)) return;
     this.addHeadlessAlong(ctx, bone, v3(ctx.local(eid)), v3(ctx.local(tid)), d, `headless-screw-${bone}`);
+  }
+  /** 足根洞に入れる、先の細いねじ山つきの筒 (距骨下関節制動術) */
+  private addSinusTarsiImplant(ctx: SceneContext, bone: string, entry: THREE.Vector3, tip: THREE.Vector3, name: string): void {
+    const dir = tip.clone().sub(entry).normalize();
+    const len = entry.distanceTo(tip);
+    const [r0, r1] = [SINUS_TARSI.d[0] / 2, SINUS_TARSI.d[1] / 2];
+    const at = (x: number) => entry.clone().addScaledVector(dir, x);
+    const radius = (x: number) => r0 + ((r1 - r0) * x) / len;
+    const g = new THREE.Group();
+    g.add(cylinderBetween(entry, tip, r0 * 0.8, this.materials.rod, r1 * 0.8));
+    for (let x = 0.8; x < len - 0.4; x += 2) {
+      const r = radius(x);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 0.84, r * 0.16, 8, 28), this.materials.rod);
+      ring.position.copy(at(x));
+      ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+      g.add(ring);
+    }
+    g.name = name;
+    g.userData.axis = dir.clone().negate();
+    this.attach(ctx, bone, entry.toArray() as Vec3, g);
   }
   private addHeadlessAlong(ctx: SceneContext, bone: string, entry: THREE.Vector3, tip: THREE.Vector3, d: number, name: string): void {
     const dir = tip.clone().sub(entry).normalize();

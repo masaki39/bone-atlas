@@ -411,6 +411,7 @@ export type ImplantSpec =
   | { kind: "femoralShaftLock"; side: Side; /** 1: 近位 (斜め), 2・3: 遠位 */ index: 1 | 2 | 3 } // その横止めスクリュー
   | { kind: "cmcTendonStrip"; side: Side } // 第1中手骨の骨孔に通した橈側手根屈筋腱の半分
   | { kind: "cmcTendonBall"; side: Side } // 大菱形骨を取った所に入れる、丸めた腱
+  | { kind: "sinusTarsiImplant"; side: Side } // 足根洞にねじ込む部品 (距骨下関節制動術)
   | { kind: "heelSlideScrew"; side: Side } // 踵骨の内側移動骨切りのスクリュー
   | { kind: "ankleFusionScrew"; side: Side; at: "medial" | "lateral" | "posterior" } // 足関節固定術のスクリュー (脛骨から距骨へ)
   | { kind: "ankleProsthesis"; side: Side; part: "tibia" | "talus" | "insert" } // 人工足関節の部品

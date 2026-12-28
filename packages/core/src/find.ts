@@ -458,6 +458,7 @@ const LOOKS: ReadonlySet<string> = new Set<keyof SceneSpec>(["ghost", "overlays"
 
 /** 手術前の状態が疾患の状態と同じではないが、その疾患に行う手術 (手術 → 疾患)。 */
 const MORE_LINKS: Record<string, string[]> = {
+  "subtalar-arthroereisis": ["pediatric-flatfoot"],
   "hallux-mtp-arthrodesis": ["hallux-varus"],
   "supracondylar-pinning": ["floating-elbow"],
   laminotomy: ["lumbar-canal-stenosis-axial"],

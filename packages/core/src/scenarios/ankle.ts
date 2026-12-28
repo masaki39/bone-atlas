@@ -180,6 +180,8 @@ const TAR_PARTS: ImplantSpec[] = (["tibia", "talus", "insert"] as const).map((pa
 const FLAT_FOCUS = ["medial_malleolus_R", "calcaneal_tuberosity_R", "metatarsal1_head_R", "tibialis_posterior3_R"];
 /** 小児の扁平足 (左)。column は踵骨の前方の骨切りの段階 */
 const childFlat = (collapse: number, column?: "open" | "graft"): SceneSpec => ({ soft: none, heading: 24, showResected: false, fractures: childFlatfoot("L", { collapse, column }) });
+/** 左の扁平足。骨は切らない (距骨下関節制動術) */
+const arthroereisis = (collapse: number, implant = false): SceneSpec => ({ soft: none, heading: 24, fractures: adultFlatfoot("L", { collapse }), ...(implant && { implants: [{ kind: "sinusTarsiImplant", side: "L" }] }) });
 const flatfoot: SceneSpec = {
   soft: none,
   heading: -24,
@@ -6105,6 +6107,52 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The site of the cut, the angle of opening (14°, about 7 mm laterally) and the shape of the graft", "That the foot returns to its original shape after surgery", "Wires, Achilles tendon lengthening and tightening of the medial side are not drawn"],
+    },
+  },
+  {
+    id: "subtalar-arthroereisis",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "距骨下関節制動術 (小児の扁平足、左)",
+    name_en: "Subtalar arthroereisis (flexible flatfoot, left)",
+    summary: "距骨と踵骨の間のくぼみ (足根洞) に、ねじ山のついた部品を外側から入れる。距骨が前へ倒れ込めなくなり、かかとの外反と土踏まずのつぶれが戻る。左の足を外側から見る。",
+    points: [
+      "足底板やストレッチで痛みが取れない、可撓性の扁平足が対象。硬い扁平足や足根骨癒合には行わない",
+      "骨を切らず、傷も小さいので、早くから体重をかけられる。アキレス腱が硬ければ延長を合わせる",
+      "距骨の外側突起が部品に当たり、かかとが外へ傾きすぎるのを止める",
+      "24 の研究、2,550 足のまとめでは、合併症が 7.1%、再手術が 3.1%。古い部品の報告ではもっと多い",
+      "いちばん多い困りごとは足根洞の痛みで、部品を抜くことがある",
+      "成長が終わる頃に抜く施設もあれば、入れたままにする施設もある",
+    ],
+    groups: GROUPS,
+    focus: ["medial_malleolus_L", "calcaneal_tuberosity_L", "metatarsal1_head_L", "metatarsal5_base_L"],
+    hidden: RIGHT_LEG,
+    view: "left",
+    zoom: 1.25,
+    measures: [],
+    before: arthroereisis(0.9),
+    after: arthroereisis(0.1, true),
+    steps: () => [arthroereisis(0.1)],
+    stepLabels: ["かかとの傾きと土踏まずを手で戻す", "足根洞に部品をねじ込む"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "変形の角度と、手術のあとに戻る程度。大人の足の骨で描いた", "部品の太さ (10〜7.5 mm)・長さ・向き。距骨と踵骨の間がもっとも広い所に合わせた"],
+    en: {
+      name: "Subtalar arthroereisis (flexible flatfoot, left)",
+      summary: "A threaded implant is placed from the lateral side into the hollow between the talus and calcaneus (sinus tarsi). The talus can no longer tip forward, so the heel valgus and the collapsed arch are corrected. The left foot is seen from the lateral side.",
+      points: [
+        "For a flexible flatfoot that stays painful despite insoles and stretching. It is not used for a rigid flatfoot or tarsal coalition",
+        "No bone is cut and the incision is small, so weight bearing starts early. A tight Achilles tendon is lengthened at the same time",
+        "The lateral process of the talus meets the implant, which stops the heel from tilting too far outward",
+        "In a review of 24 studies and 2,550 feet, complications occurred in 7.1% and reoperation in 3.1%. Rates are higher for older implants",
+        "Pain in the sinus tarsi is the most common problem and may lead to removal",
+        "Some centers remove the implant near the end of growth and others leave it",
+      ],
+      steps: ["Correct the heel and arch by hand", "Screw the implant into the sinus tarsi"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The angles of the deformity and how far it is corrected. Drawn with the bones of an adult foot", "The diameter (10-7.5 mm), length and direction of the implant, fitted to the widest part between the talus and calcaneus"],
     },
   },
 ];
