@@ -78,6 +78,10 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .codeblock { margin: 8px 0; }
 .codeblock .code { margin: 0 0 6px; }
 .codeblock button { font-size: 12px; }
+.doc code { font-family: ui-monospace, monospace; font-size: .92em; overflow-wrap: anywhere; }
+.fields { margin: 12px 0 0; font-size: 13px; }
+.fields > div { display: grid; grid-template-columns: 140px 1fr; gap: 4px 16px; padding: 7px 0; border-top: 1px solid var(--border); }
+.fields dd { margin: 0; }
 .samples { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 13px; line-height: 1.4; }
 .samples img { display: block; width: 100%; height: auto; border-radius: 6px; margin-bottom: 6px; }
 .case-index { font-size: 13px; }
@@ -237,6 +241,7 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
   .panel button { padding: 6px 12px; }
   .lm-list li { padding: 9px 6px; }
   .samples { grid-template-columns: 1fr; }
+  .fields > div { grid-template-columns: 1fr; }
   .case-index .columns { columns: 1; }
   .case-list h2 > * { padding: 10px 6px; }
   .related li { margin: 8px 0; }

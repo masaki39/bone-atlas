@@ -13,6 +13,8 @@ const VIEW_NAMES: readonly ViewName[] = ["anterior", "posterior", "right", "left
 export const casePath = (id: string) => `/cases/${id}`;
 
 /** プログラム向けのデータ (中身は caseData.ts) */
+/** JSON の説明と、症例ごとの JSON へのリンクのページ */
+export const DATA_PAGE = "/data";
 export const DATA_INDEX = "/data/cases.json";
 export const DATA_SEARCH = "/data/search";
 export const dataPath = (id: string) => `/data/cases/${id}.json`;
