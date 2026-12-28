@@ -3071,6 +3071,8 @@ export function capitellarFracture(side: Side, m: { up?: number; front?: number;
 
 /** 踵骨の内側移動骨切りの面 (後距踵関節のうしろから、前下方へ斜め。位置と傾きは推定)。pipeline/flatfoot.py の CUT と同じ */
 export const HEEL_SLIDE: CutPlane = { n: [0, -0.649, -0.761], k: 18.1 };
+/** 足根洞に入れる部品の外側の端と奥の端 (かかとの座標系)。距骨と踵骨の間がもっとも広い所をメッシュから探した。太さはその広さに合わせた推定 */
+export const SINUS_TARSI: { entry: Local; tip: Local; d: [number, number] } = { entry: [3, 1, 29.4], tip: [-15, -3, 28.4], d: [10, 7.5] };
 /** 距骨の頭の中心のやや外側 (前足部が外へ向く中心) */
 const TALAR_HEAD: Local = [-17, 4.5, 36];
 
