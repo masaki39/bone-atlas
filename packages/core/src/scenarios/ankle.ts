@@ -1,5 +1,5 @@
 import { lapidus, akinOsteotomy } from "../fracture";
-import { transmetatarsalAmputation } from "../amputation";
+import { footAmputation, transmetatarsalAmputation, type FootAmputationLevel } from "../amputation";
 import { torgMetatarsal, type TorgType } from "../fracture";
 import { COUGHLIN, type CoughlinGrade } from "../fracture";
 import { haraguchiFracture, type HaraguchiType } from "../fracture";
@@ -59,6 +59,8 @@ const sanders = (type?: SandersType): SceneSpec => ({ soft: none, heading: FOOT_
 
 /** 前足部を上から見る */
 const TOES: SceneSpec = { soft: none, heading: 32, toesUp: true, overlays: ["halluxL"] };
+/** 足の切断の高さ (左)。赤が取り除く骨 */
+const footCut = (level?: FootAmputationLevel): SceneSpec => ({ soft: none, ...(level && { fractures: footAmputation("L", level) }) });
 const TOES_FOCUS = ["metatarsal1_base_L", "metatarsal2_base_L", "hallux_neck_L", "metatarsal1_head_L"];
 const SESAMOID_FOCUS = ["metatarsal1_base_L", "hallux_neck_L", "metatarsal2_head_L"];
 const sesamoids = (state: { torn?: boolean; released?: boolean; moved?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "halluxSesamoids", side: "L", ...state }] });
@@ -5996,6 +5998,50 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery (hallux valgus)",
       afterLabel: "Hallux varus",
       assumptions: ["The medial lean of the toe, set to give about 16° medially", "Only the cut surface left by removing the medial prominence is drawn; the metatarsal osteotomy is not"],
+    },
+  },
+  {
+    id: "foot-amputation-levels",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "足の切断の高さ (趾〜サイム切断、左)",
+    name_en: "Levels of foot amputation (toes to Syme, left)",
+    summary: "足の切断を、残す長さの順に並べた図。赤が取り除く骨。左の足を外側から見る。",
+    points: [
+      "足趾の切断: 付け根の関節で外す。歩く力への影響は小さい",
+      "中足骨切断 (TMA): 前足部の壊死や感染で多い。146 人の報告では 72% がこの高さで治り、28% はさらに上で切り直した",
+      "リスフラン (足根中足関節) とショパール (距舟・踵立方関節): 足首を反らす筋の付着を失うので、踵が上がって内へ向く変形 (尖足・内反) が起こりやすい。アキレス腱の延長や、前の腱の付け替えを合わせる",
+      "サイム切断: 足首で外し、くるぶしの出っ張りを落として、踵の丈夫な皮膚で覆う。短い距離なら義足なしでも体重をかけられる。踵の皮膚に血が通っていることが条件",
+      "どの高さで切るかは、壊死や感染の範囲、血流、歩く見込みで決める",
+    ],
+    classification: true,
+    groups: GROUPS,
+    focus: ["calcaneal_tuberosity_L", "lateral_malleolus_L", "metatarsal5_base_L", "metatarsal1_head_L"],
+    hidden: RIGHT_LEG,
+    view: "left",
+    measures: [],
+    before: footCut(),
+    after: footCut("syme"),
+    steps: () => (["toes", "transmetatarsal", "lisfranc", "chopart"] as const).map(footCut),
+    stepLabels: ["足趾", "中足骨 (TMA)", "リスフラン", "ショパール", "サイム"],
+    beforeLabel: "切断前",
+    afterLabel: "サイム",
+    assumptions: ["切る高さを並べて見せるための図で、順に切っていくという意味ではない", "中足骨と、足首の上で骨を切る高さ", "皮弁・筋・腱と、切断のあとの足の変形は描いていない"],
+    en: {
+      name: "Levels of foot amputation (toes to Syme, left)",
+      summary: "Amputations of the foot, from the longest to the shortest remaining foot. The bone to be removed is red. The left foot is seen from the lateral side.",
+      points: [
+        "Toes: removed at the joint at the base. Walking is little affected",
+        "Transmetatarsal (TMA): common for gangrene or infection of the forefoot. In 146 patients, 72% healed at this level and 28% needed a higher amputation",
+        "Lisfranc (tarsometatarsal joints) and Chopart (talonavicular and calcaneocuboid joints): the muscles that lift the foot lose their insertions, so the heel tends to rise and turn inward (equinovarus). Achilles lengthening or transfer of the anterior tendons is added",
+        "Syme: the ankle is disarticulated, the malleoli are trimmed and the tough skin of the heel covers the end. Short distances are possible without a prosthesis. The heel skin must have a good blood supply",
+        "The level depends on the extent of gangrene or infection, blood flow and the prospect of walking",
+      ],
+      steps: ["Toes", "Transmetatarsal (TMA)", "Lisfranc", "Chopart", "Syme"],
+      beforeLabel: "Before amputation",
+      afterLabel: "Syme",
+      assumptions: ["The levels are shown side by side; they are not steps of one operation", "The level of the cuts through the metatarsals and above the ankle", "Flaps, muscles, tendons and the deformity that may follow are not drawn"],
     },
   },
 ];

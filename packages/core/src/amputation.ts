@@ -57,3 +57,18 @@ export function transmetatarsalAmputation(side: Side): FractureSpec[] {
     { bone: `toe${i}_${side}`, frame, osteotomy: true, fragments: [{ planes: [], removed: true }] },
   ]);
 }
+
+/** 足の切断の高さ。toes: 趾の付け根、transmetatarsal: 中足骨、lisfranc: 足根中足関節、chopart: 距舟・踵立方関節、syme: 足首 (くるぶしの出っ張りも落とし、踵の皮膚で覆う) */
+export type FootAmputationLevel = "toes" | "transmetatarsal" | "lisfranc" | "chopart" | "syme";
+/** サイム切断で脛骨と腓骨を切る面 (脛骨の座標系)。関節面のすぐ上 (推定) */
+const SYME: CutPlane = { n: [0, -1, 0], k: 356 };
+export function footAmputation(side: Side, level: FootAmputationLevel): FractureSpec[] {
+  if (level === "transmetatarsal") return transmetatarsalAmputation(side);
+  const rays = (part: string) => [1, 2, 3, 4, 5].map((i) => `${part}${i}`);
+  const midfoot = ["navicular", "cuboid", "cuneiform1", "cuneiform2", "cuneiform3"];
+  const gone = [...rays("toe"), ...(level === "toes" ? [] : rays("metatarsal")), ...(level === "chopart" || level === "syme" ? midfoot : []), ...(level === "syme" ? ["talus", "calcaneus"] : [])];
+  return [
+    ...gone.map((b): FractureSpec => ({ bone: `${b}_${side}`, osteotomy: true, fragments: [{ planes: [], removed: true }] })),
+    ...(level === "syme" ? ["tibia", "fibula"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame: `tibia_${side}`, osteotomy: true, fragments: [{ planes: [SYME], removed: true }, { planes: [] }] })) : []),
+  ];
+}
