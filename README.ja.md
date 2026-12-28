@@ -140,6 +140,7 @@ GitHub のアカウントがあれば誰でもコメントできる（症例と�
 画像と動画にも決まった URL がある。PowerPoint やページにそのまま使える（クレジットは入っている）。
 
 - `/media/<id>/<段階>.png` 1 つの段階（1920×1080）。`<段階>-clear.png` は背景が透明。`<段階>` は `before`・`after` か、JSON の `stages` の数（[例](https://bone-atlas.masaki39.net/media/pso/after.ja.png)）
+- `/media/<id>/slides.pptx` 文字を直せる PowerPoint（説明・段階ごとの図・要点。文献はノート）。画面から取るなら[スライド素材集](https://bone-atlas.masaki39.net/slides)
 - `/media/<id>/all.png` すべての段階を名前つきで並べた 1 枚（[例](https://bone-atlas.masaki39.net/media/schatzker-classification/all.ja.png)）
 - `/media/<id>/animation.mp4` 前から後までの動画（1280×720、H.264）。段階ごとに止まる
 - 拡張子の前に `.ja` を付けると、日本語のラベルになる。症例の JSON に全部の URL がある

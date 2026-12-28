@@ -19,6 +19,7 @@ export const CASE_FIELDS: Record<keyof ReturnType<typeof caseData>, Text> = {
     "症例の段階 (順番どおり)。`phase` は URL と要素に書く値、`label` は名前、`step` はそこまでにすること、`url` はその段階で開くページ、`image` と `transparentImage` は画像 (PNG)",
   ),
   allStagesImage: f("Every stage side by side in one picture (PNG)", "すべての段階を 1 枚に並べた画像 (PNG)"),
+  slidesFile: f("PowerPoint file with editable text: summary, one slide per stage, teaching points, and references in the notes", "文字を直せる PowerPoint のファイル。説明・段階ごとの図・要点のスライドと、ノートに文献"),
   video: f("Video from the first stage to the last (MP4). `stops` has the time of each stage in seconds", "最初の段階から最後までの動画 (MP4)。`stops` は、それぞれの段階が見える時刻 (秒)"),
   image: f("Small picture for link previews (JPEG, 1200 × 630)", "リンクの紹介に使う小さい画像 (JPEG、1200 × 630)"),
   measures: f(

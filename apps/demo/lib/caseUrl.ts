@@ -13,6 +13,8 @@ const VIEW_NAMES: readonly ViewName[] = ["anterior", "posterior", "right", "left
 export const casePath = (id: string) => `/cases/${id}`;
 
 /** プログラム向けのデータ (中身は caseData.ts) */
+/** スライド用の素材 (PowerPoint・画像・動画) をまとめて取れるページ。?q=<語> で絞り込んで開ける */
+export const SLIDES_PAGE = "/slides";
 /** JSON の説明と、症例ごとの JSON へのリンクのページ */
 export const DATA_PAGE = "/data";
 export const DATA_INDEX = "/data/cases.json";
