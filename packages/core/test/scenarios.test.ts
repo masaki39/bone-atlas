@@ -55,7 +55,7 @@ describe("scenarios", () => {
     expect(opened.morphs).toBeUndefined();
   });
 
-  const EXCHANGED: Record<string, string[]> = { "dual-mobility-revision": ["acetabularCup", "hipHead"] };
+  const EXCHANGED: Record<string, string[]> = { "dual-mobility-revision": ["acetabularCup", "hipHead"], "pjk-extension-fusion": ["rod", "rod"] };
   it("steps: every move has a label in both languages, and an implant never leaves again", () => {
     const stepped = SCENARIOS.filter((s) => s.steps);
     expect(stepped.map((s) => s.id)).toContain("acdf");

@@ -1753,6 +1753,8 @@ export class Implants {
       case "slapAnchors":
       case "slapSutures":
         return this.addLabrumRepair(ctx, spec.side, "slap", 2, spec.kind === "slapSutures");
+      case "c1RingRod":
+        return this.addC1RingRod(ctx);
       case "wristFixatorPins":
       case "wristFixatorBar":
         return this.addWristFixator(ctx, spec.side, spec.kind === "wristFixatorPins");
@@ -2589,6 +2591,25 @@ export class Implants {
       mesh.add(actuator);
     }
     this.rods.push({ side, mesh, key: "", radius: (diameter ?? (cervical ? 3.5 : 5.5)) / 2, actuator });
+  }
+
+  /** 環椎の左右のスクリューの頭を横につなぐロッド。後弓に当たらないよう、真ん中を後ろへ 6 mm たわませる (推定) */
+  private addC1RingRod(ctx: SceneContext): void {
+    const [l, r] = (["L", "R"] as const).map((side) => this.screws.find((s) => s.bone === "C1" && s.side === side)?.head.p);
+    if (!l || !r) return;
+    const [a, b] = [v3(l), v3(r)];
+    const along = b.clone().sub(a).normalize();
+    const back = v3(ctx.frame("C1")!.ant).negate();
+    const mid = a.clone().add(b).multiplyScalar(0.5).addScaledVector(back, 12);
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, b), 32, 1.75, 16), this.materials.rod));
+    g.add(cylinderBetween(a.clone().addScaledVector(along, -5), a, 1.75, this.materials.rod));
+    g.add(cylinderBetween(b, b.clone().addScaledVector(along, 5), 1.75, this.materials.rod));
+    const rod = new THREE.Group();
+    rod.name = "c1-ring-rod";
+    rod.userData.axis = back;
+    rod.add(mergeParts(g, this.materials.rod));
+    this.attach(ctx, "C1", ctx.frame("C1")!.origin, rod);
   }
 
   /** 椎弓のうしろの面。成長ロッドが骨に当たらない深さを決めるのに使う (骨ごとに 1 度だけ求める) */

@@ -54,6 +54,7 @@ export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
   [["マイクロフラクチャー", "マイクロフラクチャ", "microfracture"], ["骨髄刺激"]],
   [["レンプリッサージュ", "レンプリサージ"], ["レンプリサージュ"]],
   [["下腿の腱移行", "drop foot", "ドロップフット"], ["下垂足"]],
+  [["C1 osteosynthesis", "環椎骨接合"], ["C1 リング固定"]],
   [["retrograde nail", "逆行性髄内釘"], ["逆行性髄内釘"]],
   [["spanning plate", "bridge plate", "架橋プレート"], ["背側架橋プレート"]],
   [["scarf", "スカーフ"], ["スカーフ骨切り"]],

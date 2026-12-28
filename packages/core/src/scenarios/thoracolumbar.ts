@@ -6,7 +6,7 @@ import { replacedDiscs } from "../discfit";
 import { castellviVertebra, type CastellviType, modicChange, aoSpineInjury, type AoSpineType, ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
 import { changeKyphosis, changeLordosis, discHeight, lenkePose, lenkeTint, mergePoses, roussoulyPose, spondylolisthesis, type LenkeType, type RoussoulyType } from "../pose";
 import { axialFocus, resectedAt, ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
-import type { ImplantSpec, PfirrmannGrade, SceneSpec } from "../scene";
+import { bilateralRods, bilateralScrews, type ImplantSpec, type PfirrmannGrade, type SceneSpec } from "../scene";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN } from "./roots";
 
 /*
@@ -192,6 +192,14 @@ const BAASTRUP: SceneSpec = {
 
 const L45_FUSION: ImplantSpec[] = [{ kind: "cage", joint: "L4", type: "PLIF" }, ...fusion(["L4", "L5"])];
 const LONG_FUSION: ImplantSpec[] = fusion(vertebraRange("T10", "L5"), { pelvis: "iliac" });
+/** T10 から骨盤までの固定の上端で T9 が潰れ、前へ折れ曲がった状態 */
+const PJK: SceneSpec = {
+  pose: { joints: { T9: { flexion: 6 }, T8: { flexion: 2 } } },
+  morphs: [{ bone: "T9", kind: "wedge", amount: 0.3 }],
+  implants: LONG_FUSION,
+  tint: { T9: BONE_TINT },
+  overlays: ["sva"],
+};
 
 /** 胸腰椎損傷の AO 分類 (T12・L1)。後壁の骨片とずれは、脊髄を細くして見せる */
 const aoSpine = (type: AoSpineType): SceneSpec => {
@@ -1245,13 +1253,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     view: "left",
     measures: [L.localKyphosis("T8", "T10"), L.anteriorHeight("T9"), ...m("LL", "SVA")],
     before: { implants: LONG_FUSION, overlays: ["sva"] },
-    after: {
-      pose: { joints: { T9: { flexion: 6 }, T8: { flexion: 2 } } },
-      morphs: [{ bone: "T9", kind: "wedge", amount: 0.3 }],
-      implants: LONG_FUSION,
-      tint: { T9: BONE_TINT },
-      overlays: ["sva"],
-    },
+    after: PJK,
     beforeLabel: "固定直後",
     afterLabel: "PJK",
     en: {
@@ -1986,6 +1988,45 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The remaining curve (6° at the level) and how far the curves above and below recover", "The shape of the hemivertebra is the same estimate as in the disease scenario. Temporary fixation during the resection and bone graft are not drawn", "Bones and screws are adult size; smaller ones are used in children"],
+    },
+  },
+  {
+    id: "pjk-extension-fusion",
+    category: "surgery",
+    topic: "correction",
+    region: "global",
+    name_ja: "近位隣接椎間後弯に対する固定の延長 (T10 → T2)",
+    name_en: "Proximal extension of the fusion for proximal junctional kyphosis (T10 to T2)",
+    summary: "潰れた T9 を越えて、固定を T2 まで上へ延ばす。前に折れ曲がった所を起こし、体幹の重心を後ろへ戻す。",
+    points: [
+      "神経の障害、固定の破綻、強い痛みがあるときに再手術を考える",
+      "延長した 134 人の報告では、平均 6 椎を足していた。8 椎以上延ばした人では、画像でみた後弯の再発はなく、再手術は 4.5%",
+      "30° を超えて起こし、延長が 8 椎に満たない人では、後弯の再発が 31.8% と最も多かった",
+      "矯正しすぎ・骨粗鬆症・腰の前弯と骨盤の不釣り合いなど、もとの原因も合わせて見直す",
+    ],
+    groups: ALL,
+    view: "left",
+    measures: [L.localKyphosis("T8", "T10"), ...m("TK", "LL", "SVA")],
+    before: PJK,
+    after: { ...PJK, pose: { joints: { T9: { flexion: -4 }, T8: { flexion: -3 } } }, implants: [...LONG_FUSION.filter((i) => i.kind !== "rod"), ...bilateralScrews(["T2", "T3", "T4", "T5", "T6", "T7", "T8"]), ...bilateralRods()] },
+    steps: (before, after) => { const screws = after.implants!.filter((i) => i.kind !== "rod"); return [{ ...before, implants: screws }, { ...after, implants: screws }]; },
+    stepLabels: ["前のロッドを外し、T2–T8 にスクリューを足す (潰れた T9 には入れない)", "折れ曲がった所を後ろへ起こす", "T2 から骨盤まで届くロッドに替える"],
+    beforeLabel: "PJK",
+    afterLabel: "延長後",
+    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "起こす角度 (T9/10・T8/9 の動きの合計 15°) と、延ばす高さ (T2 まで)", "頸椎や股関節による代償は入れていない"],
+    en: {
+      name: "Proximal extension of the fusion for proximal junctional kyphosis (T10 to T2)",
+      summary: "The fusion is extended past the collapsed T9 up to T2. The forward fold is corrected and the trunk moves back over the pelvis.",
+      points: [
+        "Revision is considered for neurologic deficit, fixation failure or severe pain",
+        "In a series of 134 extensions, 6 levels were added on average. After extensions of 8 levels or more, no kyphosis recurred on radiographs and 4.5% had another revision",
+        "Recurrent kyphosis was most common (31.8%) when more than 30° was corrected with an extension of fewer than 8 levels",
+        "The original cause is reviewed as well, such as overcorrection, osteoporosis or a mismatch between lumbar lordosis and the pelvis",
+      ],
+      steps: ["Remove the old rods and add screws at T2–T8 (none in the collapsed T9)", "Bring the folded segment back", "Replace the rods with ones reaching from T2 to the pelvis"],
+      beforeLabel: "PJK",
+      afterLabel: "Extended",
+      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The angle of correction (15° in total at T9/10 and T8/9) and the upper level of the extension (T2)", "Compensation by the neck and hips is not modeled"],
     },
   },
 ];

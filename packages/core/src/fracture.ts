@@ -4835,9 +4835,9 @@ const RADIAL_FRONT: CutPlane[] = [{ n: [0.581, 0.315, 0.751], k: 20 }, { n: [0.2
  * 肘の後方脱臼。尺骨と橈骨が手ごと後ろ上・外側へ外れ、軽く曲がる。amount: 0 で整復位、1 で脱臼。
  * triad: 鉤状突起と橈骨頭が割れ、骨片が関節の前に残る (terrible triad)。動く量は推定。
  */
-export function elbowDislocation(side: Side, m: { amount?: number; triad?: boolean } = {}): FractureSpec[] {
+export function elbowDislocation(side: Side, m: { amount?: number; triad?: boolean; /** 整復で前腕を引く距離 (mm) と、脱臼の後ろ・上への残り (0–1。既定は amount) */ pull?: number; bend?: number } = {}): FractureSpec[] {
   const t = m.amount ?? 1;
-  const move: FragmentSpec = { planes: [], pivot: [0, 0, 10], rotate: [-25 * t, 0, 0], shift: [6 * t, 8 * t, -31 * t] };
+  const move: FragmentSpec = { planes: [], pivot: [0, 0, 10], rotate: [-(m.bend ?? 25 * t), 0, 0], shift: [6 * t, 8 * t - (m.pull ?? 0), -31 * t] };
   const left: Record<string, FragmentSpec> = {
     ulna: { planes: [CORONOID_TIP], pivot: [4, -9, 18], rotate: [-20 * t, 0, 0], shift: [-9 * t, -3 * t, 9 * t] },
     radius: { planes: RADIAL_FRONT, pivot: [28, -10, 18], rotate: [30 * t, 0, -10 * t], shift: [5 * t, 0, 13 * t] },

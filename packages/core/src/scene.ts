@@ -522,6 +522,7 @@ export type ImplantSpec =
   | { kind: "wristFixatorPins" | "wristFixatorBar"; side: Side } // 手関節をまたぐ創外固定: 橈骨と第2中手骨のピン / つなぐ棒
   | { kind: "retrogradeFemoralNail" | "retrogradeFemoralLocks"; side: Side } // 大腿骨の逆行性髄内釘 / 横止めスクリュー
   | { kind: "dorsalBridgePlate" | "dorsalBridgeScrews"; side: Side } // 橈骨の背側から第3中手骨までまたぐプレート / そのスクリュー
+  | { kind: "c1RingRod" } // 環椎の左右の外側塊スクリューを横につなぐロッド (スクリューのあとに書く)
   | { kind: "phalanxFixatorPins" | "phalanxFixatorBar"; side: Side } // 示指の基節骨の創外固定: 橈背側から入れた 4 本のピン / つなぐ棒と留め具
   | { kind: "ankleFixatorPins" | "ankleFixatorBars"; side: Side } // 足関節をまたぐ創外固定: 脛骨の 2 本と踵骨を貫く 1 本のピン / ピンをつなぐ棒と留め具
   | { kind: "pilonPlate"; side: Side; face: "anterolateral" | "medial" } // ピロン骨折のプレート (前外側は関節面を支えるスクリューつき)
