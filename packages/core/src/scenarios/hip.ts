@@ -120,6 +120,14 @@ const STEM_HIDDEN = ["hip_R", "femur_R", "sacrum", "coccyx"];
 /** 人工関節の手術: 寛骨臼からステムの先まで (反対側と仙骨は隠す) */
 const ARTHROPLASTY_FOCUS = ["ASIS_L", "greater_trochanter_L", "femoral_shaft_prox_L"];
 const LEFT_HIP_ONLY = ["hip_R", "femur_R", "sacrum"];
+/** 股関節の表面置換。out: 脱臼させた位置、parts: 入れた部品の数 (カップ → 骨頭の覆い) */
+const resurfaced = (out: boolean, parts: number): SceneSpec => ({
+  soft: none,
+  fractures: [traumaticHipDislocation("L", out ? { shift: [55, -20, 15] } : {})],
+  implants: ([{ kind: "acetabularCup", side: "L", head: 48.8, dual: true }, { kind: "resurfacingHead", side: "L" }] as const).slice(0, parts),
+});
+/** 股関節固定術: 軟骨を取り、股関節を deg 度曲げた位置 */
+const hipFused = (deg: number, screws: boolean): SceneSpec => ({ soft: none, heading: 40, fractures: [traumaticHipDislocation("L", { shift: [-1, 1, 0], flexion: deg })], ...(screws && { implants: [{ kind: "hipFusionScrews", side: "L" }], ghost: ["hip_L", "femur_L"] }) });
 const HO_FOCUS = ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L"];
 const heterotopic = (stage?: BrookerStage): SceneSpec => ({ soft: none, showResected: false, ghost: ["hip_L"], fractures: [hipResection("L")], implants: THA, ...(stage && { jointLigaments: [{ kind: "heterotopicBone", side: "L", heterotopic: stage }] }) });
 
@@ -4429,6 +4437,92 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Pincer morphology",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The original over-coverage (14°) and the amount trimmed (18° of the LCE angle). The rim is drawn by turning it back around the center of the head; the area trimmed differs between patients", "The number and position of the anchors and the suture pattern", "The shape and thickness of the labrum. The capsule, muscles and arthroscope are not drawn"],
+    },
+  },
+  {
+    id: "hip-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "hip",
+    name_ja: "股関節固定術 (左)",
+    name_en: "Hip arthrodesis (left)",
+    summary: "壊れた股関節の軟骨を取り、少し曲げた角度で大腿骨と骨盤を付ける。痛みはなくなるが、関節は動かなくなる。左の斜め前から見た図。",
+    points: [
+      "人工股関節では長くもたない、若くて活動の多い人の、片側だけの壊れた股関節で考える。今は行うことが少ない",
+      "曲げる角度は 20〜30°、開きと閉じ・ねじれは中間が目安。開いた位置で付けると、骨盤が傾いて腰が痛くなりやすい",
+      "動かない分を腰・同じ側の膝・反対の股関節が補うので、年月がたつとそこが痛むことがある。反対の股関節や腰が悪い人には向かない",
+      "子どもと若い人の 28 例の報告では、最後の診察で全員に痛みがなく、歩けていた",
+      "あとから人工股関節に替えることもできる。そのとき歩けるかは、中殿筋などの外転筋が残っているかで決まる",
+    ],
+    groups: GROUPS,
+    focus: ARTHROPLASTY_FOCUS,
+    hidden: LEFT_HIP_ONLY,
+    view: "anterior",
+    measures: [],
+    before: { ...arthritis, heading: 40, ghost: [], fractures: [traumaticHipDislocation("L", { shift: HIP_MIGRATION })] },
+    after: hipFused(25, true),
+    steps: () => [hipFused(0, false), hipFused(25, false)],
+    stepLabels: ["関節を開き、残った軟骨と硬くなった骨を削る", "少し曲げた位置で、骨どうしを密着させる", "大腿骨から骨頭を通し、腸骨へスクリューを入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "スクリューの本数 (3 本)、太さ (6.5 mm)、通り道。プレートで留める方法もある", "曲げた角度は 25°。目安の範囲の中ほどにした", "削った骨の厚さと、脚が短くなる量は描いていない"],
+    en: {
+      name: "Hip arthrodesis (left)",
+      summary: "The cartilage of a destroyed hip is removed and the femur is fused to the pelvis in slight flexion. Pain goes but the joint no longer moves. Seen from the front left.",
+      points: [
+        "Considered for a destroyed hip on one side in a young, active person, in whom a hip replacement would not last. It is rarely done today",
+        "The target is 20–30° of flexion with neutral abduction and rotation. Fusion in abduction tilts the pelvis and tends to cause back pain",
+        "The lower back, the knee on the same side and the opposite hip make up for the lost motion and may hurt years later. It does not suit people with a diseased opposite hip or spine",
+        "In a series of 28 children and young people, all were free of hip pain and walking at the last visit",
+        "It can later be converted to a hip replacement. Walking then depends on whether the abductors, such as the gluteus medius, still work",
+      ],
+      steps: ["Open the joint and remove the remaining cartilage and hardened bone", "Press the bones together in slight flexion", "Pass screws from the femur through the head into the ilium"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fused",
+      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The number (3), diameter (6.5 mm) and paths of the screws. Plates are also used", "Flexion is drawn at 25°, the middle of the target range", "The thickness of bone removed and the resulting leg shortening are not shown"],
+    },
+  },
+  {
+    id: "hip-resurfacing",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "hip",
+    name_ja: "股関節の表面置換術 (左)",
+    name_en: "Hip resurfacing arthroplasty (left)",
+    summary: "骨頭を切り落とさず、表面を削って金属の覆いをかぶせる。寛骨臼には薄い金属のカップを入れる。大腿骨の中の骨が残る人工関節。",
+    points: [
+      "活動の多い、骨のしっかりした若めの男性が主な対象。大腿骨の骨を残せるので、あとで普通の人工股関節に替えやすい",
+      "金属どうしがこすれる。カップの向きが悪いと金属の粉が増え、まわりの組織が傷んで入れ直しになることがある",
+      "女性と、覆いの直径が 50 mm より小さい人では、入れ直しが多い。英国の登録では、女性には勧めないとしている",
+      "米国の追跡では、10 年で入れ直さずにすんだのは全体で 92.9%、65 歳未満の男性で 96.0%",
+      "骨頭の下で頸部が折れることがある。骨頭壊死、大きな嚢胞、弱い骨の人には向かない",
+    ],
+    groups: GROUPS,
+    focus: ARTHROPLASTY_FOCUS,
+    hidden: LEFT_HIP_ONLY,
+    view: "anterior",
+    measures: [],
+    before: { ...arthritis, fractures: [traumaticHipDislocation("L", { shift: HIP_MIGRATION })] },
+    after: { ...resurfaced(false, 2), ghost: ["hip_L", "femur_L"] },
+    steps: () => [resurfaced(true, 0), resurfaced(true, 1), resurfaced(true, 2)],
+    stepLabels: ["脱臼させ、骨頭の表面を削って形を整える", "寛骨臼に薄い金属のカップを入れる", "骨頭に金属の覆いをかぶせる", "関節に戻す"],
+    beforeLabel: "手術前",
+    afterLabel: "置換後",
+    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "覆いとカップの大きさ・厚さ、芯の太さと長さ。このモデルの覆いは直径 約 49 mm で、成績が落ちるとされる 50 mm よりわずかに小さい", "脱臼させた位置 (外へ 55 mm、下へ 20 mm、前へ 15 mm)", "骨頭を削った量は描いていない"],
+    en: {
+      name: "Hip resurfacing arthroplasty (left)",
+      summary: "The femoral head is kept. Its surface is trimmed and capped with metal, and a thin metal cup is placed in the socket. The bone inside the femur is preserved.",
+      points: [
+        "Used mainly in active, younger men with good bone. Because the femoral bone is kept, later conversion to a standard hip replacement is easier",
+        "Metal rubs on metal. A badly angled cup releases more metal debris, which can damage nearby tissue and lead to revision",
+        "Revision is more frequent in women and with caps under 50 mm. The authors of a UK registry study advise against it in women",
+        "In a US follow-up, 92.9% of hips were free of revision at 10 years, and 96.0% in men under 65",
+        "The neck can break below the cap. It is unsuitable with osteonecrosis, large cysts or weak bone",
+      ],
+      steps: ["Dislocate the hip and trim the surface of the head", "Place a thin metal cup in the socket", "Cap the head with metal", "Put the joint back"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Resurfaced",
+      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The size and thickness of the cap and cup, and the size of the stem. The cap here is about 49 mm across, slightly under the 50 mm below which results worsen", "The dislocated position (55 mm lateral, 20 mm down, 15 mm forward)", "The bone removed from the head is not shown"],
     },
   },
 ];

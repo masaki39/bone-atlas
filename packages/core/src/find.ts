@@ -455,6 +455,8 @@ const MORE_LINKS: Record<string, string[]> = {
   "segond-fixation-acl-reconstruction": ["segond-fracture"],
   "pcl-avulsion-screw-fixation": ["pcl-avulsion-fracture"],
   "macrodactyly-ray-resection": ["macrodactyly"],
+  "hip-arthrodesis": ["hip-osteoarthritis"],
+  "hip-resurfacing": ["hip-osteoarthritis"],
   "halo-vest": ["jefferson-fracture", "odontoid-fracture", "hangman-fracture"],
   "acetabular-rim-trimming": ["pincer-morphology"],
   "pronator-release": ["anterior-interosseous-palsy"],
