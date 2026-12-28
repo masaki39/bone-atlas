@@ -427,6 +427,7 @@ export type ImplantSpec =
   | { kind: "lateralTibialPlate"; side: Side } // 脛骨高原骨折の外側プレートと骨幹のスクリュー
   | { kind: "raftScrews"; side: Side } // その近位で関節面を下から支えるスクリュー (4 本)
   | { kind: "mtp1Plate" | "mtp1LagScrew"; side: Side } // 母趾 MTP 関節固定術の背側プレートと、引き寄せスクリュー
+  | { kind: "scarfScrews"; side: Side } // 第 1 中足骨のスカーフ法の 2 本のスクリュー
   | { kind: "chevronScrew"; side: Side } // 第 1 中足骨のシェブロン法の、頭のないスクリュー
   | { kind: "distalClaviclePlate"; side: Side } // 鎖骨遠位端の上面のプレートとスクリュー
   | { kind: "metatarsal1Plate"; side: Side } // 第 1 中足骨の近位骨切りの内側のプレートとスクリュー
@@ -518,6 +519,7 @@ export type ImplantSpec =
   | { kind: "coreDecompression"; side: Side } // 大腿骨頭の圧迫除去: 大転子の下の外側から壊死部へあけた 3 本の孔
   | { kind: "slapAnchors" | "slapSutures"; side: Side } // 上方の関節唇の修復: 二頭筋腱の付け根よりうしろのアンカー 2 本 / 関節唇を回す糸
   | { kind: "labrumAnchors" | "labrumSutures"; side: Side } // バンカート修復: 関節窩の縁のアンカー 3 本 / 関節唇を回す糸
+  | { kind: "wristFixatorPins" | "wristFixatorBar"; side: Side } // 手関節をまたぐ創外固定: 橈骨と第2中手骨のピン / つなぐ棒
   | { kind: "phalanxFixatorPins" | "phalanxFixatorBar"; side: Side } // 示指の基節骨の創外固定: 橈背側から入れた 4 本のピン / つなぐ棒と留め具
   | { kind: "ankleFixatorPins" | "ankleFixatorBars"; side: Side } // 足関節をまたぐ創外固定: 脛骨の 2 本と踵骨を貫く 1 本のピン / ピンをつなぐ棒と留め具
   | { kind: "pilonPlate"; side: Side; face: "anterolateral" | "medial" } // ピロン骨折のプレート (前外側は関節面を支えるスクリューつき)

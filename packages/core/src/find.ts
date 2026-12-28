@@ -54,6 +54,8 @@ export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
   [["マイクロフラクチャー", "マイクロフラクチャ", "microfracture"], ["骨髄刺激"]],
   [["レンプリッサージュ", "レンプリサージ"], ["レンプリサージュ"]],
   [["下腿の腱移行", "drop foot", "ドロップフット"], ["下垂足"]],
+  [["scarf", "スカーフ"], ["スカーフ骨切り"]],
+  [["bridging external fixator", "ligamentotaxis", "靱帯性整復", "手関節の創外固定"], ["橋渡し創外固定"]],
   [["opponensplasty", "対立再建", "母指対立", "カミッツ"], ["camitz"]],
   [["bimalleolar equivalent", "両果骨折相当", "三角靱帯損傷"], ["三角靱帯断裂"]],
   [["akin", "アキン"], ["エーキン骨切り"]],
