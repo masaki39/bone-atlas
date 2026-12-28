@@ -72,3 +72,12 @@ export function footAmputation(side: Side, level: FootAmputationLevel): Fracture
     ...(level === "syme" ? ["tibia", "fibula"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame: `tibia_${side}`, osteotomy: true, fragments: [{ planes: [SYME], removed: true }, { planes: [] }] })) : []),
   ];
 }
+
+/** 下肢の切断の高さ。knee・hip は関節で外す (離断) */
+export type LegAmputationLevel = "transtibial" | "knee" | "transfemoral" | "hip";
+export function legAmputation(side: Side, level: LegAmputationLevel): FractureSpec[] {
+  if (level === "transtibial") return transtibialAmputation(side, false);
+  const foot = footMoved(side, { planes: [], removed: true });
+  if (level === "transfemoral") return [...transfemoralAmputation(side), ...foot];
+  return [...["tibia", "fibula", ...(level === "hip" ? ["patella", "femur"] : [])].map((b) => gone(b, side)), ...foot];
+}

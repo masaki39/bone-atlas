@@ -410,6 +410,7 @@ export const LEGEND_COLORS: Record<string, string> = {
   "bone-tumor-sites": "bone:5fa8d3 bone:e9b949 bone:7fb77e",
   "sinding-larsen-johansson": "patellarTendon:a8483f patellarTendon:d8705c patellarTendon:eadfc4 bone:e9b949",
   "aneurysmal-bone-cyst-curettage": "boneLesion:b23a3f boneLesion:c9a67c boneLesion:d9824a",
+  "lower-limb-amputation-levels": "bone:ff4d4f",
   "ankle-fracture": "bone:e9b949",
   "weber-classification": "aitfl:d8705c bone:e9b949",
   "haraguchi-classification": "bone:e9b949 bone:dd8a5a",

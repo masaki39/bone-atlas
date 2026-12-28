@@ -1,3 +1,4 @@
+import { legAmputation, type LegAmputationLevel } from "../amputation";
 import { apexApophysitis } from "../fracture";
 import { expandedTibia, longBoneZones, type LongBoneZone } from "../boneLesions";
 import { toddlerFracture, tibialDefectFill } from "../fracture";
@@ -257,6 +258,8 @@ const ACL_HIDDEN = ["patella_R", "patella_L", "femur_L", "tibia_L", "fibula_L"];
 const aclTorn: SceneSpec = { fractures: anteriorTibialTranslation("R", 7), soft: none, jointLigaments: [{ kind: "acl", side: "R", torn: true }] };
 
 /** 左が短い脚長差。差の数字は骨頭の中心から足関節の中心まで */
+/** 下肢の切断の高さ (左)。赤が取り除く骨 */
+const legCut = (level?: LegAmputationLevel): SceneSpec => ({ soft: none, ...(level && { fractures: legAmputation("L", level) }) });
 const LEG_FOCUS = ["femoral_head_center_L", "femoral_head_center_R", "medial_malleolus_L", "medial_malleolus_R"];
 const KNEES_FOCUS = ["femoral_canal4_L", "femoral_canal4_R", "tibial_tuberosity_L", "tibial_tuberosity_R", "lateral_epicondyle_L", "lateral_epicondyle_R"];
 const KNEE_PLATES: SceneSpec["implants"] = (["R", "L"] as const).flatMap((side) => (["femur", "tibia"] as const).map((at) => ({ kind: "growthPlate", side, at }) as const));
@@ -7227,6 +7230,49 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After grafting",
       assumptions: [STEP_ASSUMPTION_EN, "The site and size of the lesion and the bulge of the bone. The bulge is kept after surgery; remodeling over time is not shown", "The window in the bone is not drawn"],
+    },
+  },
+  {
+    id: "lower-limb-amputation-levels",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "下肢切断の高さ (下腿〜股関節離断、左)",
+    name_en: "Levels of lower limb amputation (transtibial to hip disarticulation, left)",
+    summary: "下肢の切断を、残す長さの順に並べた図。赤が取り除く骨。前から見て、右脚と比べる。足首より先は「足の切断の高さ」の図にある。",
+    points: [
+      "下腿切断: 膝を残せる。大きな切断の中では、義足で歩ける見込みがもっとも高い",
+      "膝関節離断: 大腿骨を切らないので、端で体重を受けられ、内転筋の付着も残る。端が太く、義足の膝の位置が低くなるのが難点",
+      "大腿切断: 膝を失う。内転筋を骨に縫い付けて、大腿骨が外へ開くのを防ぐ",
+      "股関節離断: 腫瘍や重い外傷・感染で行う。大腿骨をすべて外し、骨盤で義足を支える",
+      "高い所で切るほど、歩くのに力が要る。よく引かれる値では、けがなどでは下腿 25%・大腿 55%、血流の病気では 65%・120% 増える。残せる関節は残す",
+    ],
+    classification: true,
+    groups: [...GROUPS, "foot"],
+    focus: LEG_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: legCut(),
+    after: legCut("hip"),
+    steps: () => (["transtibial", "knee", "transfemoral"] as const).map(legCut),
+    stepLabels: ["下腿切断", "膝関節離断", "大腿切断", "股関節離断"],
+    beforeLabel: "切断前",
+    afterLabel: "股関節離断",
+    assumptions: ["切る高さを並べて見せるための図で、順に切っていくという意味ではない", "下腿と大腿で骨を切る高さ (それぞれの術式のページと同じ)", "筋・皮弁と、義足は描いていない"],
+    en: {
+      name: "Levels of lower limb amputation (transtibial to hip disarticulation, left)",
+      summary: "Amputations of the leg, from the longest to the shortest remaining limb. The bone to be removed is red. Seen from the front beside the right leg. Levels below the ankle are in the figure of foot amputation levels.",
+      points: [
+        "Transtibial: the knee is kept. Of the major amputations, it offers the best chance of walking with a prosthesis",
+        "Knee disarticulation: the femur is not cut, so the end can bear weight and the adductors stay attached. The bulky end and the low position of the prosthetic knee are drawbacks",
+        "Transfemoral: the knee is lost. The adductors are sutured to the bone to keep the femur from drifting outward",
+        "Hip disarticulation: for tumors, severe injury or infection. The whole femur is removed and the prosthesis is carried by the pelvis",
+        "The higher the level, the more effort walking takes. Commonly quoted increases are 25% (transtibial) and 55% (transfemoral) without vascular disease, and 65% and 120% with it. Joints that can be kept are kept",
+      ],
+      steps: ["Transtibial", "Knee disarticulation", "Transfemoral", "Hip disarticulation"],
+      beforeLabel: "Before amputation",
+      afterLabel: "Hip disarticulation",
+      assumptions: ["The levels are shown side by side; they are not steps of one operation", "The levels at which the tibia and femur are cut (the same as in the pages of each operation)", "Muscles, flaps and the prosthesis are not drawn"],
     },
   },
 ];
