@@ -410,6 +410,7 @@ export const LEGEND_CASES: Record<string, Record<string, Name>> = {
   "pauwels-classification": { e9b949: ["Head side", "骨頭の側"] },
   "delbet-classification": { e9b949: ["Head fragment", "骨頭の側の骨片"] },
   "slip-angle-classification": { e9b949: ["Epiphysis", "骨端"] },
+  "sinding-larsen-johansson": { e9b949: ["Bone fragments at the lower tip", "分かれた下の端の骨"] },
   "transient-hip-osteoporosis": { "8fb7d9": ["Marrow edema on MRI", "MRI で見える骨髄のむくみ"] },
   "arco-classification": { "8fb7d9": ["Necrosis visible only on MRI", "MRI だけで見える壊死"] },
   "tonnis-classification": { c98f3f: ["Sclerosis", "骨硬化"], "7d2b26": ["Cysts", "嚢胞"] },

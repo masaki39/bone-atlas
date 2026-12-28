@@ -4817,6 +4817,20 @@ export function patellarSleeveFracture(side: Side, m: { up?: number; forward?: n
   return { bone: `patella_${side}`, fragments: [{ planes: SLEEVE.fleck }, { planes: SLEEVE.cartilage, material: "cartilage" }, { planes: [], rotate: [-(m.tilt ?? 0), 0, 0], shift: [0, m.up ?? 0, m.forward ?? 0] }] };
 }
 
+/** シンディング・ラーセン・ヨハンソン病。膝蓋骨の下の端の骨が、腱に引かれて細かく分かれる (大きさと隙間は推定) */
+export function apexApophysitis(side: Side): FractureSpec {
+  const tint = SMALL_FRAGMENT;
+  const [fleck] = SLEEVE.fleck;
+  return {
+    bone: `patella_${side}`,
+    fragments: [
+      { planes: [{ ...fleck, k: 14.5 }, { n: [1, 0, 0], k: 0.6 }], shift: [0.5, -1.6, 0.4], tint },
+      { planes: [{ ...fleck, k: 14.5 }], shift: [-0.5, -1.2, 0.2], tint },
+      { planes: [] },
+    ],
+  };
+}
+
 /** 分裂膝蓋骨の骨片の境目。外上方の角 (Saupe III 型) を切り取る面で、骨片は正面の面積の約 1 割 (推定) */
 const BIPARTITE = { n: [0.8, 0.6, 0] as Local, k: 14.6, thickness: 1.8 };
 
@@ -7614,6 +7628,22 @@ export function ao43Fracture(side: Side, type: AoEndType): FractureSpec {
   ];
   if (type === "A3" || type === "C2") return spec(...whole, ...metaphysis);
   return spec(...driven(-4, 4, 7, 6), ...driven(3.8, 11, 4, -5, "#c9d36a"), ...whole, ...metaphysis);
+}
+
+/** 前腕の骨折の高さ (肘の座標系) と、折れた所の中心。推定 */
+const FLOATING_CUT: CutPlane = { n: [0, 1, 0], k: -165 };
+/** 小児のフローティングエルボー。上腕骨顆上骨折と前腕の両骨の骨折が同じ腕に起こり、肘が上下から切り離される。ずれは推定 */
+export function floatingElbow(side: Side): FractureSpec[] {
+  const frame = `elbow_${side}`;
+  const [{ fragments: [, move] }] = supracondylarFracture(side, { back: 10, medial: 4, up: 4, extend: 14 });
+  const elbow: Turn = { pivot: move.pivot!, rotate: move.rotate!, shift: move.shift! };
+  const wrist: Turn = { pivot: [8, -165, 0], rotate: [-16, 0, 0], shift: [-3, 5, 6] };
+  const hand: FragmentSpec = { planes: [], ...composeTurns([wrist, elbow]) };
+  return [
+    { bone: `humerus_${side}`, frame, fragments: [{ planes: [SUPRACONDYLAR] }, move] },
+    ...["ulna", "radius"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [{ ...move, planes: [FLOATING_CUT] }, hand] })),
+    ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [hand] })),
+  ];
 }
 
 /**

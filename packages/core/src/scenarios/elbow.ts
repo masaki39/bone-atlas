@@ -1,3 +1,4 @@
+import { floatingElbow } from "../fracture";
 import { dubberleyFracture, type DubberleyType } from "../fracture";
 import type { OlecranonBursaState } from "../olecranonBursa";
 import { judetFracture, type JudetType, odriscollFracture, type ODriscollType, ao13Fracture, type Ao13Type, bryanMorreyFracture, type BryanMorreyType, jakobFracture, milchFracture, mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
@@ -2876,6 +2877,46 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Dislocated",
       afterLabel: "Reduced",
       assumptions: [STEP_ASSUMPTION_EN, "The displacement of the forearm, the traction (24 mm), the angles of bending (45° and 70°) and the path during the reduction", "The attachments and width of the ligament and the site of the tear. The medial ligament, capsule, muscles, nerves and vessels are not drawn"],
+    },
+  },
+  {
+    id: "floating-elbow",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "小児のフローティングエルボー (左)",
+    name_en: "Floating elbow in a child (left)",
+    summary: "同じ腕で、肘のすぐ上の上腕骨と、前腕の両方の骨が折れる。肘が上下の骨から切り離されて浮いた形になる。左の腕を外側から見た図。",
+    points: [
+      "高い所からの転落など、強い力で起こる。顆上骨折を見たら、手首まで写して前腕の骨折を探す",
+      "腫れが強い。前腕の区画症候群を疑い、指を伸ばしたときの痛みと、増えていく痛み止めの量に気を付ける",
+      "区画症候群は昔考えられていたほど多くない。11 研究 433 人のまとめで 2%、多施設の報告では 0.2%",
+      "両方の骨折を、肘は鋼線で、前腕は鋼線か髄内釘で留めることが多い。固定すると、きついギプスを避けられる",
+      "大人では、上腕骨の骨幹と前腕の骨幹の骨折の組み合わせを指すことが多い",
+    ],
+    groups: GROUPS,
+    focus: ["humeral_shaft_dist_L", "radial_styloid_L", "ulnar_styloid_L", "humeral_epicondyle_lateral_L"],
+    hidden: UCL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { soft: none },
+    after: { soft: none, fractures: floatingElbow("L") },
+    beforeLabel: "正常",
+    afterLabel: "受傷後",
+    assumptions: [CHILD, "前腕の骨折の高さ、骨片のずれと傾き", "筋・神経・血管は描いていない"],
+    en: {
+      name: "Floating elbow in a child (left)",
+      summary: "The humerus just above the elbow and both forearm bones break in the same arm, so the elbow is cut off from the bones above and below. The left arm is seen from the lateral side.",
+      points: [
+        "Caused by high energy, such as a fall from a height. With a supracondylar fracture, image down to the wrist to look for a forearm fracture",
+        "Swelling is severe. Watch for forearm compartment syndrome: pain on stretching the fingers and a growing need for painkillers",
+        "Compartment syndrome is less common than once believed: 2% of 433 patients in 11 studies, and 0.2% in a multicenter report",
+        "Both fractures are often fixed, the elbow with wires and the forearm with wires or nails. Fixation avoids a tight cast",
+        "In adults the term usually means shaft fractures of the humerus and the forearm together",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "After the injury",
+      assumptions: [CHILD_EN, "The level of the forearm fractures and the shift and tilt of the fragments", "Muscles, nerves and vessels are not drawn"],
     },
   },
 ];
