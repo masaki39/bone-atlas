@@ -231,6 +231,10 @@ const camTorn: SceneSpec = { soft: none, heading: 15, fractures: [camFemur("L")]
 /** 寛骨臼が骨頭を余分に覆う角度 (度) */
 const OVERCOVERAGE = 14;
 
+/** pincer 型の寛骨臼。over: 余分に覆う角度 (度)。TRIMMED: 縁を削ったあとの角度 (LCE 角が 30° になる) */
+const TRIMMED = -4;
+const pincer = (over: number): SceneSpec => ({ soft: none, heading: 15, overlays: ["centerEdgeL"], fractures: [acetabularDysplasia("L", { dysplasia: -over })], jointLigaments: hipLabrum() });
+
 /** 非定型大腿骨骨折 (左)。外側の皮質の肥厚と裂け目が見えるように、すこし外側から見る */
 const atypical = (m: Parameters<typeof atypicalFemoralFracture>[1]): SceneSpec => ({ soft: none, heading: 25, fractures: [atypicalFemoralFracture("L", m)] });
 const ATYPICAL_DISPLACED = atypical({ broken: { flexion: 20, abduction: 12, external: 10, shortening: 14, medial: 8 } });
@@ -4387,5 +4391,44 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     afterLabel: "切断後",
     assumptions: [STEP_ASSUMPTION, "大内転筋の形・太さと、縫い付ける位置。坐骨結節から内転筋結節へ向かう部分だけを描いた", "ほかの筋、皮膚、神経と血管は描いていない"],
     en: { name: "Transfemoral amputation (left, adductor myodesis)", summary: "When the knee cannot be saved, the femur is divided above it. The adductor magnus loses its insertion, so it is passed under the cut end and sutured to the lateral side of the femur to stop the bone drifting outwards. The left thigh is seen from the front.", points: ["One report aims for 25-30 cm of femur measured from the greater trochanter. Here it is 27 cm", "The adductor magnus inserts just above the inner side of the knee (adductor tubercle), so its insertion is lost when the femur is cut above the knee", "Without the myodesis nothing balances the pull of the abductors. The femur tends to become fixed in abduction and flexion, which makes a prosthesis hard to wear", "The quadriceps and hamstrings are also brought together over the bone end", "The sciatic nerve is cut high and buried in muscle to prevent a painful neuroma. It can also be joined to a motor nerve of a nearby muscle", "The extra energy needed for walking is put at 50-65%, more than after transtibial amputation. The knee is kept whenever possible"], beforeLabel: "Before", afterLabel: "After amputation", steps: ["Divide the femur above the knee. The adductor magnus is detached and held aside (not shown)", "Pass the adductor magnus under the cut end and fix it to the lateral side with sutures (blue) through drill holes"], assumptions: [STEP_ASSUMPTION_EN, "The shape and thickness of the adductor magnus and where it is sutured. Only the part running from the ischial tuberosity to the adductor tubercle is drawn", "The other muscles, skin, nerves and vessels are not drawn"] },
+  },
+  {
+    id: "acetabular-rim-trimming",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "pincer 型の寛骨臼の縁の切除と関節唇の縫い直し (左)",
+    name_en: "Acetabular rim trimming and labral refixation for pincer impingement (left)",
+    summary: "余分に張り出した寛骨臼の縁を削って覆いを減らし、いったん外した関節唇を新しい縁に縫い直す。少し外側の前から見た図。",
+    points: [
+      "削る前に、縁から関節唇を外す。残せる関節唇は、切り取らずに縫い直す",
+      "削りすぎると覆いが足りなくなり、関節が不安定になる。手術のあとに LCE 角が 22° 未満か 32° を超える股関節では、成績が悪かったという報告がある",
+      "寛骨臼の全体が後ろを向いているときは、縁を削るより、寛骨臼ごと向きを変える骨切りのほうが 10 年の成績が良かった (79% と 23%)",
+    ],
+    groups: GROUPS,
+    focus: FAI_FOCUS,
+    zoom: 0.8,
+    view: "anterior",
+    measures: m("LCE-L"),
+    before: pincer(OVERCOVERAGE),
+    after: { ...pincer(TRIMMED), ghost: ["hip_L"], implants: [{ kind: "hipLabrumAnchors", side: "L" }] },
+    steps: () => [{ ...pincer(OVERCOVERAGE), jointLigaments: hipLabrum(true) }, { ...pincer(TRIMMED), jointLigaments: hipLabrum(true) }],
+    stepLabels: ["張り出した縁から、関節唇を外す", "縁を削って、骨頭の覆いを減らす", "新しい縁にアンカーを打ち、関節唇を縫い直す (寛骨を透かしてある)"],
+    beforeLabel: "pincer 型",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "もとの覆いすぎの角度 (14°) と、削る量 (LCE 角で 18°)。寛骨臼の縁を骨頭の中心のまわりに戻して描いたもので、実際に削る範囲は人によって違う", "アンカーの数と位置、糸の掛け方", "関節唇の形と厚さ。関節包・筋・関節鏡は描いていない"],
+    en: {
+      name: "Acetabular rim trimming and labral refixation for pincer impingement (left)",
+      summary: "The projecting rim of the acetabulum is trimmed to reduce the coverage, and the labrum, detached first, is sewn back to the new rim. Seen from the front and slightly from the outer side.",
+      points: [
+        "The labrum is detached before trimming. A labrum that can be saved is sewn back rather than cut away",
+        "Trimming too much leaves the head uncovered and the joint unstable. One report found worse results when the LCE angle after surgery was below 22° or above 32°",
+        "When the whole socket faces backward, turning the socket by osteotomy gave better 10-year results than trimming the rim (79% versus 23%)",
+      ],
+      steps: ["Detach the labrum from the projecting rim", "Trim the rim to reduce the coverage of the head", "Place anchors in the new rim and sew the labrum back (the hip bone is made transparent)"],
+      beforeLabel: "Pincer morphology",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The original over-coverage (14°) and the amount trimmed (18° of the LCE angle). The rim is drawn by turning it back around the center of the head; the area trimmed differs between patients", "The number and position of the anchors and the suture pattern", "The shape and thickness of the labrum. The capsule, muscles and arthroscope are not drawn"],
+    },
   },
 ];

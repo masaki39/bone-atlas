@@ -30,7 +30,7 @@ import { ADDUCTUS_WIRES, adductusGraft } from "../fracture";
 import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
-import { HUMERAL_NAIL, HUMERAL_NAIL_LOCKS, HUMERAL_NAIL_RADIUS } from "../humeralNail";
+import { HUMERAL_NAIL, HUMERAL_NAIL_LOCKS, HUMERAL_NAIL_RADIUS, SHORT_HUMERAL_NAIL, SHORT_HUMERAL_NAIL_LOCKS } from "../humeralNail";
 import { alongPath, type FlexorSheathState, SHEATH_SPAN, sheathSac } from "../flexorSheath";
 import { FLOATING_SKIN, POLLEX_WIRE } from "../pollicization";
 import { bedSuture, glomusSkin, type GlomusStage, glomusTumor, nailPlate } from "../glomusTumor";
@@ -59,7 +59,7 @@ import { OMOVERTEBRAL, originShift, TRAPEZIUS } from "../trapeziusPalsy";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
-import { DORSAL_BRIDGE_PLATE, RETROGRADE_NAIL, WRIST_FIXATOR, SCARF_SCREWS, AKIN_SCREW, SHOULDER_FUSION_SCREWS, HILL_SACHS, OLECRANON_PLATE, LATERAL_PLAFOND, MEDIAL_GUTTER, CMC_SPURS, KNEE_SPURS, WIDE_HUMERAL_PHYSIS, LATERAL_GROWTH_SCREWS, EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TUBEROSITY_CERCLAGE, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, HIP_SCREW_PLATE, TRIPLANE_SCREWS, CHEVRON_SCREW, DISTAL_CLAVICLE_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { DORSAL_BRIDGE_PLATE, FIBULAR_NAIL, RETROGRADE_NAIL, WRIST_FIXATOR, SCARF_SCREWS, AKIN_SCREW, SHOULDER_FUSION_SCREWS, HILL_SACHS, OLECRANON_PLATE, LATERAL_PLAFOND, MEDIAL_GUTTER, CMC_SPURS, KNEE_SPURS, WIDE_HUMERAL_PHYSIS, LATERAL_GROWTH_SCREWS, EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TUBEROSITY_CERCLAGE, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, HIP_SCREW_PLATE, TRIPLANE_SCREWS, CHEVRON_SCREW, DISTAL_CLAVICLE_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
@@ -866,6 +866,8 @@ export class Implants {
       case "retrogradeFemoralLocks":
       case "dorsalBridgePlate":
       case "dorsalBridgeScrews":
+      case "fibularNail":
+      case "fibularNailLocks":
       case "phalanxFixatorPins":
       case "phalanxFixatorBar":
       case "ankleFixatorPins":
@@ -1195,9 +1197,9 @@ export class Implants {
       case "femoralShaftNail":
         return this.addLongNail(ctx, `femur_${spec.side}`, ["nail_top", "nail_bend", "canal1", "canal2", "canal3", "canal4"].map((x) => `femoral_${x}_${spec.side}`), `femoral-shaft-nail-${spec.side}`, 6.5);
       case "humeralNail":
-        return this.addHumeralNail(ctx, spec.side);
+        return this.addHumeralNail(ctx, spec.side, spec.short);
       case "humeralNailLocks":
-        return this.addHumeralNailLocks(ctx, spec.side);
+        return this.addHumeralNailLocks(ctx, spec.side, spec.short);
       case "tibialNail":
         return this.addLongNail(ctx, `tibia_${spec.side}`, [1, 2, 3, 4, 5].map((i) => `tibial_nail${i}_${spec.side}`), `tibial-nail-${spec.side}`, spec.thick ? 6.3 : 5.5, spec.thick ? 6 : 5);
       case "tibialLock":
@@ -1753,6 +1755,9 @@ export class Implants {
       case "slapAnchors":
       case "slapSutures":
         return this.addLabrumRepair(ctx, spec.side, "slap", 2, spec.kind === "slapSutures");
+      case "fibularNail":
+      case "fibularNailLocks":
+        return this.addFibularNail(ctx, spec.side, spec.kind === "fibularNailLocks");
       case "c1RingRod":
         return this.addC1RingRod(ctx);
       case "wristFixatorPins":
@@ -6041,6 +6046,22 @@ export class Implants {
     this.attach(ctx, bone, at(levels[0], 0).toArray() as Vec3, g);
   }
 
+  /** 外果の先から髄腔を上る腓骨の釘 / 外果の横止めスクリュー 2 本 (前から後ろへ) */
+  private addFibularNail(ctx: SceneContext, side: Side, locks: boolean): void {
+    const at = ([x, y, z]: Vec3) => new THREE.Vector3(side === "R" ? -x : x, y, z);
+    const { path, radius, locks: screws } = FIBULAR_NAIL;
+    if (locks) {
+      screws.forEach(([a, b], i) => this.addLagScrewAlong(ctx, `fibula_${side}`, at(a), at(b), 2.7, `fibular-nail-lock${i + 1}-${side}`));
+      return;
+    }
+    const pts = new THREE.CatmullRomCurve3(path.map(at)).getSpacedPoints(60);
+    const g = new THREE.Group();
+    g.name = `fibular-nail-${side}`;
+    g.userData.axis = pts[0].clone().sub(pts[6]).normalize();
+    g.add(new THREE.Mesh(buildTube(pts, pts.map((_, i) => (i > 57 ? radius.shaft - (i - 57) * 0.3 : radius.shaft + (radius.end - radius.shaft) * Math.max(0, Math.min(1, (16 - i) / 6)))), 24, 2), this.materials.ti));
+    this.attach(ctx, `fibula_${side}`, at(path[1]).toArray() as Vec3, g);
+  }
+
   /** 顆間窩から入れた逆行性の髄内釘 / 遠位 2 本 (外側から) と近位 2 本 (前から) の横止めスクリュー */
   private addRetrogradeNail(ctx: SceneContext, side: Side, locks: boolean): void {
     const at = ([x, y, z]: Vec3) => new THREE.Vector3(side === "R" ? -x : x, y, z);
@@ -9638,22 +9659,22 @@ export class Implants {
   }
   /** 髄腔の弯曲に沿う長い髄内釘。ids: 近位から順に通る点、top: 近位の太い所の半径 (骨幹部は 5 mm) */
   /** 上腕骨の髄内釘。上の 45 mm は太い */
-  private addHumeralNail(ctx: SceneContext, side: Side): void {
+  private addHumeralNail(ctx: SceneContext, side: Side, short = false): void {
     const f = limbAxes(ctx.atlas, `humerus_${side}`);
     if (!f) return;
-    const pts = new THREE.CatmullRomCurve3(HUMERAL_NAIL.map((p) => v3(fromLocal(f, p)))).getSpacedPoints(80);
+    const pts = new THREE.CatmullRomCurve3(HUMERAL_NAIL.slice(0, short ? SHORT_HUMERAL_NAIL : undefined).map((p) => v3(fromLocal(f, p)))).getSpacedPoints(80);
     const { top, shaft } = HUMERAL_NAIL_RADIUS;
     const g = new THREE.Group();
     g.name = `humeral-nail-${side}`;
     g.userData.axis = pts[0].clone().sub(pts[6]).normalize();
-    g.add(new THREE.Mesh(buildTube(pts, pts.map((_, i) => (i > 77 ? shaft - (i - 77) * 0.6 : shaft + (top - shaft) * Math.max(0, Math.min(1, (20 - i) / 6)))), 24, 2), this.materials.ti));
+    g.add(new THREE.Mesh(buildTube(pts, pts.map((_, i) => (i > 77 ? shaft - (i - 77) * 0.6 : shaft + (top - shaft) * Math.max(0, Math.min(1, ((short ? 30 : 20) - i) / 6)))), 24, 2), this.materials.ti));
     this.attach(ctx, `humerus_${side}`, fromLocal(f, HUMERAL_NAIL[1]), g);
   }
 
-  private addHumeralNailLocks(ctx: SceneContext, side: Side): void {
+  private addHumeralNailLocks(ctx: SceneContext, side: Side, short = false): void {
     const f = limbAxes(ctx.atlas, `humerus_${side}`);
     if (!f) return;
-    for (const [at, list] of Object.entries(HUMERAL_NAIL_LOCKS)) list.forEach(([a, b], i) => this.addLagScrewAlong(ctx, `humerus_${side}`, v3(fromLocal(f, a)), v3(fromLocal(f, b)), at === "proximal" ? 4.5 : 4, `humeral-lock-${at}-${i + 1}-${side}`));
+    for (const [at, list] of Object.entries(short ? SHORT_HUMERAL_NAIL_LOCKS : HUMERAL_NAIL_LOCKS)) list.forEach(([a, b], i) => this.addLagScrewAlong(ctx, `humerus_${side}`, v3(fromLocal(f, a)), v3(fromLocal(f, b)), at === "proximal" ? 4.5 : 4, `humeral-lock-${at}-${i + 1}-${side}`));
   }
 
   private addLongNail(ctx: SceneContext, bone: string, ids: string[], name: string, top: number, shaft = 5): void {
