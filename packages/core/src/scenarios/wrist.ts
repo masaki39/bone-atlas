@@ -1,3 +1,4 @@
+import type { ForearmStage } from "../forearmCompartments";
 import { preiserScaphoid } from "../fracture";
 import { torusFracture, type WehbeType, wehbeFracture } from "../fracture";
 import { rheumatoidThumb, type RheumatoidThumbType } from "../fracture";
@@ -28,6 +29,9 @@ import type { SceneSpec } from "../scene";
 /** 前腕・手関節 (左)。 */
 
 const GROUPS = ["forearm", "hand"];
+/** 前腕の筋区画 (左)。中央の輪切りを、肘の側から手へ向かって見る。上が手のひらの側 */
+const forearm = (stage: ForearmStage): SceneSpec => ({ soft: none, toesUp: true, implants: [{ kind: "forearmSection", stage }] });
+const FOREARM_FOCUS = ["fcr1_L", "ulnar_nerve11_L", "ecrl5_L", "ecrl6_L"];
 const FOCUS = ["volar_plate1_L", "ulnar_styloid_L", "metacarpal3_head_L"];
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const OVERLAYS: SceneSpec["overlays"] = ["wristL"];
@@ -6521,6 +6525,90 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Swelling at the crossing",
       assumptions: ["The level of the crossing and the extent and thickness of the swelling", "The thumb tendons are cut off just before they join their muscles"],
+    },
+  },
+  {
+    id: "forearm-compartment-syndrome",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "前腕の急性コンパートメント症候群 (左)",
+    name_en: "Acute compartment syndrome of the forearm (left)",
+    summary: "骨折や圧迫で筋がむくみ、筋膜に囲まれた区画の圧が上がって、筋と神経に血が通わなくなる。左の前腕の中央の輪切りを、肘の側から見た図。上が手のひらの側、左が親指の側。",
+    points: [
+      "区画は、掌側 (指・母指・手首を曲げる筋)、背側 (伸ばす筋)、外側 (腕橈骨筋と 2 本の橈側手根伸筋。mobile wad) の 3 つ。掌側を浅部と深部に分けて 4 つと数えることもある",
+      "いちばん深い深指屈筋と長母指屈筋が傷みやすい。手遅れになるとフォルクマン拘縮になる",
+      "小児では上腕骨顆上骨折、大人では橈骨遠位端骨折のあとに多い。ギプスや包帯の締めすぎ、腕の下敷きでも起こる",
+      "けがに見合わない痛みと、指を他動的に伸ばしたときの痛みが手がかり。脈は触れることが多く、否定の根拠にならない",
+      "診断は診察が基本。圧の正常は 0〜8 mmHg で、30 mmHg を超えると危険とされる",
+    ],
+    groups: ["forearm"],
+    focus: FOREARM_FOCUS,
+    hidden: RIGHT_ARM,
+    section: { landmark: "monteggia_plate6_tip_L", offset: -2, fill: true },
+    view: "superior",
+    zoom: 0.95,
+    measures: [],
+    before: forearm("normal"),
+    after: forearm("swollen"),
+    beforeLabel: "正常",
+    afterLabel: "コンパートメント症候群",
+    assumptions: ["筋膜の輪郭と区画の境、皮膚の厚み (骨の縁の位置は骨のモデルから取った)", "神経と血管の太さと位置、むくんでふくらむ量 (4 mm)。どの区画も同じだけふくらませた"],
+    en: {
+      name: "Acute compartment syndrome of the forearm (left)",
+      summary: "Muscle swells after a fracture or compression. Pressure rises inside the fascia and blood no longer reaches the muscle and nerves. The middle of the left forearm is cut across and seen from the elbow, with the palm side up and the thumb side on the left.",
+      points: [
+        "There are three compartments: volar (flexors of the fingers, thumb and wrist), dorsal (extensors) and lateral (brachioradialis and the two radial wrist extensors, the mobile wad). Counting the volar one as superficial and deep gives four",
+        "The deepest muscles, flexor digitorum profundus and flexor pollicis longus, suffer first. Left untreated, this ends in Volkmann contracture",
+        "It most often follows a supracondylar fracture in children and a distal radius fracture in adults. Tight casts or dressings and lying on the arm are other causes",
+        "Pain out of proportion and pain when the fingers are extended passively are the main clues. The pulse is usually present and does not rule it out",
+        "The diagnosis is clinical. Normal pressure is 0-8 mmHg, and more than 30 mmHg is considered critical",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Compartment syndrome",
+      assumptions: ["The outline of the fascia, the borders of the compartments and the thickness of the skin (the bony edges come from the bone models)", "The size and position of the nerves and vessels, and the swelling (4 mm), drawn equal in every compartment"],
+    },
+  },
+  {
+    id: "forearm-fasciotomy",
+    category: "surgery",
+    topic: "decompression",
+    region: "wrist",
+    name_ja: "前腕の筋膜切開 (左)",
+    name_en: "Fasciotomy of the forearm (left)",
+    summary: "掌側と背側の 2 か所で皮膚と筋膜を縦に切り開き、区画の圧を下げる。左の前腕の中央の輪切りを、肘の側から見た図。上が手のひらの側。",
+    points: [
+      "掌側を先に開く。肘から手のひらまで切り、手根管も開くことが多い",
+      "浅い筋の間を分けて、深部 (深指屈筋・長母指屈筋) の筋膜も必ず開く",
+      "掌側を開くと、背側と外側の圧も下がることがある。測るか触って、まだ高ければ背側も開く",
+      "傷は縫わずに開けておき、腫れが引いてから閉じる。5 日以内に閉じられなければ皮膚を移植する",
+      "正中神経と尺骨神経、皮下の神経を傷つけないように切る",
+    ],
+    groups: ["forearm"],
+    focus: FOREARM_FOCUS,
+    hidden: RIGHT_ARM,
+    section: { landmark: "monteggia_plate6_tip_L", offset: -2, fill: true },
+    view: "superior",
+    zoom: 0.95,
+    measures: [],
+    before: forearm("swollen"),
+    after: forearm("released"),
+    beforeLabel: "手術前",
+    afterLabel: "切開後",
+    assumptions: ["皮膚と筋膜を開く位置と幅、筋が盛り上がる量", "背側の切開は、必要なときだけ行う。図では 2 か所とも開いた状態を描いた", "手根管の開放は、輪切りより先なので描いていない"],
+    en: {
+      name: "Fasciotomy of the forearm (left)",
+      summary: "The skin and fascia are opened lengthwise on the volar and dorsal sides to lower the pressure. The middle of the left forearm is cut across and seen from the elbow, with the palm side up.",
+      points: [
+        "The volar side is opened first. The cut runs from the elbow to the palm, and the carpal tunnel is often released as well",
+        "The superficial muscles are parted and the fascia of the deep muscles (flexor digitorum profundus and flexor pollicis longus) is always opened",
+        "Opening the volar side may also lower the pressure in the dorsal and lateral compartments. They are checked, and the dorsal side is opened if it is still tight",
+        "The wounds are left open and closed once the swelling goes down. If that is not possible within 5 days, they are skin grafted",
+        "The median and ulnar nerves and the nerves under the skin are protected",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Released",
+      assumptions: ["Where and how widely the skin and fascia are opened, and how far the muscle bulges", "The dorsal incision is made only when needed. Both are drawn open here", "The carpal tunnel release lies beyond this section and is not drawn"],
     },
   },
 ];

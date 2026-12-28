@@ -39,7 +39,7 @@ const out = (a: P2, b: P2): P2 => {
 const SEG = 10;
 
 /** 閉じた曲線 (Catmull–Rom)。制御点ごとに SEG 点 */
-function closedCurve(c: P2[]): P2[] {
+export function closedCurve(c: P2[]): P2[] {
   const n = c.length;
   return c.flatMap((_, i) => {
     const [a, b, d, e] = [c[(i + n - 1) % n], c[i], c[(i + 1) % n], c[(i + 2) % n]];
@@ -62,7 +62,7 @@ export function outset(p: P2[], d: number | ((i: number) => number)): P2[] {
 }
 
 /** 閉じた多角形の縁の、from から to まで (添字) を残した帯 */
-const strip = (inner: P2[], outer: P2[], from: number, to: number): P2[] => {
+export const strip = (inner: P2[], outer: P2[], from: number, to: number): P2[] => {
   const ids = Array.from({ length: to - from + 1 }, (_, i) => (from + i) % inner.length);
   const [first, last] = [ids[0], ids[ids.length - 1]];
   // 角の点を重ね、端の面の陰影が外の面に回り込まないようにする

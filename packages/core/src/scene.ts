@@ -5,6 +5,7 @@ import type { LodwickType } from "./lodwick";
 import type { MeniscalTear } from "./meniscalTears";
 import type { CampanacciGrade } from "./campanacci";
 import type { GrafType } from "./graf";
+import type { ForearmStage } from "./forearmCompartments";
 import type { BilskyGrade, DiscShape, EllmanType, GoutallierStage, LeeGrade, SchizasGrade } from "./crossSection";
 import type { CamptodactylyStage } from "./camptodactyly";
 import type { MacrodactylyStage } from "./macrodactyly";
@@ -613,6 +614,7 @@ export type ImplantSpec =
   | { kind: "ennekingStageSection"; stage: EnnekingStage } // 同じ断面に描く、骨の肉腫の病期。体の一部
   | { kind: "grafSection"; type: GrafType } // 乳児の左の股関節の超音波の模式図 (Graf 分類)。骨のモデルは隠して使う
   | { kind: "tendonSection"; tear?: EllmanType } // 左の棘上筋腱の縦の断面と、部分断裂の裂け目 (Ellman 分類)。体の一部
+  | { kind: "forearmSection"; stage: ForearmStage } // 左の前腕の輪切りに描く筋区画・筋膜・皮膚・神経・血管。これも体の一部
   | { kind: "cuffSection"; stage: GoutallierStage } // 左の肩甲骨の輪切りに描く棘上筋と脂肪 (Goutallier 分類)。これも体の一部
   | { kind: "physealBar"; side: Side; fat?: boolean } // 大腿骨遠位の成長軟骨の外側をまたぐ骨の橋 (fat: 橋を削った穴に詰めた脂肪)。成長軟骨の残りは growthPlate の femurBar
   | { kind: "ringFdpAnchor" | "ringFdpSuture"; side: Side } // 薬指の深指屈筋腱の付け直し: 末節骨のアンカーと、腱に掛けた糸
