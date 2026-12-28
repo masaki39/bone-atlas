@@ -64,6 +64,11 @@ import { cutLine, cutSolid, cutSolidAll, islands } from "./solid";
 export type ViewName = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
 
 /** 視点の方向 (注視点からカメラへの向き) と上方向。 */
+/** 視線がこれより縦に近いとき (水平から約 55° 以上)、手前をふさぐ立体を描かない */
+const STEEP = 0.82;
+/** カメラの近い面 (mm) */
+const NEAR = 1;
+
 const VIEWS: Record<ViewName, { dir: Vec3; up: Vec3 }> = {
   anterior: { dir: [0, 0, 1], up: [0, 1, 0] },
   posterior: { dir: [0, 0, -1], up: [0, 1, 0] },
@@ -263,6 +268,11 @@ export class AtlasViewer {
   // 描画の予定 (変化があったときだけ描く)
   private frameId = 0;
   private renderRequested = false;
+  /** 最後に枠に収めた範囲 (`fitBox`) */
+  private framed: THREE.Sphere | null = null;
+  private clearSight = false;
+  /** 真上・真下から見るときに、手前をふさぐので描いていない立体 */
+  private readonly outOfSight = new Set<THREE.Object3D>();
   /** 骨・線・ラベルの位置も計算し直す (false なら視点が動いただけ) */
   private stale = true;
   private onScreen = true;
@@ -282,7 +292,7 @@ export class AtlasViewer {
     const { width, height } = this.size();
     this.stage = { width, height, dpr: window.devicePixelRatio };
 
-    this.camera = new THREE.PerspectiveCamera(options.fov ?? 25, width / height, 1, 20000);
+    this.camera = new THREE.PerspectiveCamera(options.fov ?? 25, width / height, NEAR, 20000);
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: options.background === null });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.dissolve = new Dissolve(this.renderer, this.labelRenderer.domElement);
@@ -1573,6 +1583,15 @@ export class AtlasViewer {
     this.requestRender();
   }
 
+  /**
+   * 真上・真下から見るときに、枠に収めた範囲より手前の立体を描かないようにする。
+   * はじめから上か下を向いている症例は、隠すものを症例の側で選んであるので使わない (`clearsSight`)
+   */
+  setClearSight(on: boolean): void {
+    this.clearSight = on;
+    this.requestRender();
+  }
+
   /** 表示中の骨 (または指定した骨) が収まるようにカメラを合わせる。 */
   frame(ids?: string[], margin = 1.15): void {
     this.fit(ids, margin);
@@ -1633,6 +1652,7 @@ export class AtlasViewer {
     const dir = this.camera.position.clone().sub(this.controls.target).normalize();
     this.controls.target.copy(sphere.center);
     this.camera.position.copy(sphere.center).addScaledVector(dir, dist);
+    this.framed = sphere;
     this.controls.update();
     this.requestRender();
   }
@@ -1873,12 +1893,54 @@ export class AtlasViewer {
     this.stale = false;
     this.skyLight.position.set(0, 1, 0).applyQuaternion(this.camera.quaternion);
     this.scene.environmentRotation.setFromQuaternion(this.camera.quaternion);
+    this.clearLineOfSight();
     this.renderer.render(this.scene, this.camera);
     this.dissolve.draw(this.camera);
     this.structures?.faceCamera(this.camera);
     this.labelRenderer.render(this.scene, this.camera);
     this.placeLabels();
     this.dissolve.drawLabels();
+  }
+
+  /**
+   * 真上や真下から見るとき、見せる範囲とカメラの間にある立体を描かない (足を上から見ると、骨盤が手前に写って足が隠れるため)。
+   * 表示の設定 (visible) には触れず、カメラに写らない層 (1) へ移すだけなので、書き出しや骨の一覧には影響しない。
+   * 脛骨のように見せる範囲から手前へ長くのびる骨は、範囲のすぐ手前でカメラの近い面を使って切る。
+   */
+  private clearLineOfSight(): void {
+    const { framed } = this;
+    const dir = this.camera.position.clone().sub(this.controls.target).normalize().y;
+    const side = framed && this.clearSight && Math.abs(dir) > STEEP ? Math.sign(dir) : 0;
+    if (!side && !this.outOfSight.size && this.camera.near === NEAR) return;
+    for (const m of this.outOfSight) m.layers.set(0);
+    this.outOfSight.clear();
+    this.setNear(NEAR);
+    if (!side || !framed) return;
+    this.root.updateMatrixWorld();
+    const box = new THREE.Box3();
+    let tall = false;
+    this.root.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const g = o.geometry as THREE.BufferGeometry;
+      if (!g.boundingBox) g.computeBoundingBox();
+      if (!g.boundingBox || g.boundingBox.isEmpty()) return;
+      box.copy(g.boundingBox).applyMatrix4(o.matrixWorld);
+      const [low, high] = side > 0 ? [box.min.y, box.max.y] : [-box.max.y, -box.min.y];
+      const edge = side * framed.center.y + framed.radius;
+      if (low <= edge) {
+        tall ||= high > edge + framed.radius;
+        return;
+      }
+      o.layers.set(1);
+      this.outOfSight.add(o);
+    });
+    if (tall) this.setNear(Math.max(NEAR, this.camera.position.distanceTo(framed.center) - framed.radius * 1.7));
+  }
+
+  private setNear(near: number): void {
+    if (this.camera.near === near) return;
+    this.camera.near = near;
+    this.camera.updateProjectionMatrix();
   }
 
   /** 骨に付いて動くもの (軟部組織・インプラント・切り口・線・ラベル) を今の姿勢に合わせる。 */

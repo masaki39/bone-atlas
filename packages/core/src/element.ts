@@ -1,6 +1,6 @@
 import { createAtlas, type Atlas, type InlineModels } from "./atlas";
 import { DEFAULT_LOCALE, type Locale } from "./i18n";
-import { displayScenario, frameMargin, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type ScenarioView } from "./scenarios";
+import { clearsSight, displayScenario, frameMargin, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type ScenarioView } from "./scenarios";
 import { AtlasViewer } from "./three/viewer";
 import type { LandmarkOverrides, Manifest } from "./types";
 
@@ -216,6 +216,7 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
       viewer.applyScene(stages[0]);
       viewer.setSection(s.section ?? null);
       const view = this.getAttribute("view") as ScenarioView | null;
+      viewer.setClearSight(clearsSight(s));
       viewer.setView(view && VIEWS.includes(view) ? view : s.view);
       viewer.frameScenes(stages, s.focus ?? shown.filter((b) => !b.startsWith("femur")), frameMargin(s));
 
