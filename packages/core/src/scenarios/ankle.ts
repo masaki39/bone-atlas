@@ -2733,7 +2733,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     stepLabels: ["中足骨を元の位置に戻す", "第2・3足根中足関節の軟骨を取り、骨の粒を詰める", "スクリューと背側のプレートで固定する", "第4・5列を鋼線で仮に留める"],
     beforeLabel: "手術前",
     afterLabel: "固定後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "骨のずれの量", "骨の粒の量と置き方。取る軟骨は元のモデルにないので描いていない", "スクリュー・プレート・鋼線は、骨接合の図と同じ位置。第1列は安定しているとみて固定していない"],
+    assumptions: [STEP_ASSUMPTION, "骨のずれの量", "骨の粒の量と置き方。取る軟骨は元のモデルにないので描いていない", "スクリュー・プレート・鋼線は、骨接合の図と同じ位置。第1列は安定しているとみて固定していない"],
     en: {
       name: "Primary arthrodesis of a Lisfranc injury (left)",
       summary: "At the first operation after the injury, cartilage is removed from the displaced second and third tarsometatarsal joints. Bone graft is packed in and the joints are fixed so that the bones unite.",
@@ -2747,7 +2747,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       steps: ["Return the metatarsals to their original position", "Remove the cartilage from the second and third tarsometatarsal joints and pack in bone graft", "Fix with a screw and dorsal plates", "Hold the fourth and fifth rays temporarily with wires"],
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The displacement of the bones", "The amount and position of the bone graft. The cartilage is not in the source model and is not drawn", "The screw, plates and wires are in the same positions as in the fixation scenario. The first ray is assumed stable and is not fixed"],
+      assumptions: [STEP_ASSUMPTION_EN, "The displacement of the bones", "The amount and position of the bone graft. The cartilage is not in the source model and is not drawn", "The screw, plates and wires are in the same positions as in the fixation scenario. The first ray is assumed stable and is not fixed"],
     },
   },
   {
@@ -5899,7 +5899,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     stepLabels: ["外果の長さと回旋を戻し、距骨をもとの位置に収める", "外果の先から、骨折部を越えて釘を通す", "外果に、前から横止めのスクリューを入れる", "内果を 2 本のスクリューで締める"],
     beforeLabel: "手術前",
     afterLabel: "固定後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "釘の長さ (約 135 mm)・太さ (3.6 mm、外果で 6 mm) と通り道、スクリューの本数・向き。脛骨まで届く脛腓間のスクリューは描いていない"],
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "釘の長さ (約 135 mm)・太さ (3.6 mm、外果で 6 mm) と通り道、スクリューの本数・向き。脛骨まで届く脛腓間のスクリューは描いていない"],
     en: {
       name: "Fibular nailing of an ankle fracture (left)",
       summary: "A thin nail is passed up the canal of the fibula through a small cut at the tip of the lateral malleolus. It avoids the long incision needed for a plate, which means fewer wound problems in fragile skin.",
@@ -5912,7 +5912,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       steps: ["Restore the length and rotation of the lateral malleolus and bring the talus back into place", "Pass the nail from the tip of the lateral malleolus across the fracture", "Insert locking screws into the lateral malleolus from the front", "Compress the medial malleolus with two screws"],
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The length (about 135 mm), diameter (3.6 mm, 6 mm at the malleolus) and course of the nail, and the number and direction of the screws. A syndesmotic screw into the tibia is not drawn"],
+      assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The length (about 135 mm), diameter (3.6 mm, 6 mm at the malleolus) and course of the nail, and the number and direction of the screws. A syndesmotic screw into the tibia is not drawn"],
     },
   },
   {
@@ -5941,7 +5941,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     stepLabels: ["腱を 3 か所で、半分ずつ切る", "足を起こすと、切れ目の間で線維が滑って延びる"],
     beforeLabel: "手術前 (尖足)",
     afterLabel: "延長後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "尖足の角度 (22°) と、延ばしたあとに起きる角度 (背屈 6°)", "切る高さ (付着部の 18・40・62 mm 上) と、すき間の広がり。長さは引き延ばした分を模式で示した", "踵骨の動きの軸"],
+    assumptions: [STEP_ASSUMPTION, "尖足の角度 (22°) と、延ばしたあとに起きる角度 (背屈 6°)", "切る高さ (付着部の 18・40・62 mm 上) と、すき間の広がり。長さは引き延ばした分を模式で示した", "踵骨の動きの軸"],
     en: {
       name: "Achilles tendon lengthening (left, equinus, triple hemisection)",
       summary: "In a foot fixed pointing down (equinus), the Achilles tendon is cut halfway across at three levels. The foot is then raised and the tendon slides longer. Seen from behind and medially.",
@@ -5955,7 +5955,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       steps: ["Cut halfway across the tendon at three levels", "Raise the foot so that the fibers slide between the cuts and the tendon lengthens"],
       beforeLabel: "Before surgery (equinus)",
       afterLabel: "Lengthened",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The equinus angle (22°) and the position after lengthening (6° of dorsiflexion)", "The levels of the cuts (18, 40 and 62 mm above the insertion) and the width of the gaps. The stretch is schematic", "The axis of heel motion"],
+      assumptions: [STEP_ASSUMPTION_EN, "The equinus angle (22°) and the position after lengthening (6° of dorsiflexion)", "The levels of the cuts (18, 40 and 62 mm above the insertion) and the width of the gaps. The stretch is schematic", "The axis of heel motion"],
     },
   },
 ];

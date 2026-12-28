@@ -4424,7 +4424,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     stepLabels: ["張り出した縁から、関節唇を外す", "縁を削って、骨頭の覆いを減らす", "新しい縁にアンカーを打ち、関節唇を縫い直す (寛骨を透かしてある)"],
     beforeLabel: "pincer 型",
     afterLabel: "手術後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "もとの覆いすぎの角度 (14°) と、削る量 (LCE 角で 18°)。寛骨臼の縁を骨頭の中心のまわりに戻して描いたもので、実際に削る範囲は人によって違う", "アンカーの数と位置、糸の掛け方", "関節唇の形と厚さ。関節包・筋・関節鏡は描いていない"],
+    assumptions: [STEP_ASSUMPTION, "もとの覆いすぎの角度 (14°) と、削る量 (LCE 角で 18°)。寛骨臼の縁を骨頭の中心のまわりに戻して描いたもので、実際に削る範囲は人によって違う", "アンカーの数と位置、糸の掛け方", "関節唇の形と厚さ。関節包・筋・関節鏡は描いていない"],
     en: {
       name: "Acetabular rim trimming and labral refixation for pincer impingement (left)",
       summary: "The projecting rim of the acetabulum is trimmed to reduce the coverage, and the labrum, detached first, is sewn back to the new rim. Seen from the front and slightly from the outer side.",
@@ -4436,7 +4436,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       steps: ["Detach the labrum from the projecting rim", "Trim the rim to reduce the coverage of the head", "Place anchors in the new rim and sew the labrum back (the hip bone is made transparent)"],
       beforeLabel: "Pincer morphology",
       afterLabel: "After surgery",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The original over-coverage (14°) and the amount trimmed (18° of the LCE angle). The rim is drawn by turning it back around the center of the head; the area trimmed differs between patients", "The number and position of the anchors and the suture pattern", "The shape and thickness of the labrum. The capsule, muscles and arthroscope are not drawn"],
+      assumptions: [STEP_ASSUMPTION_EN, "The original over-coverage (14°) and the amount trimmed (18° of the LCE angle). The rim is drawn by turning it back around the center of the head; the area trimmed differs between patients", "The number and position of the anchors and the suture pattern", "The shape and thickness of the labrum. The capsule, muscles and arthroscope are not drawn"],
     },
   },
   {
@@ -4465,7 +4465,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     stepLabels: ["関節を開き、残った軟骨と硬くなった骨を削る", "少し曲げた位置で、骨どうしを密着させる", "大腿骨から骨頭を通し、腸骨へスクリューを入れる"],
     beforeLabel: "手術前",
     afterLabel: "固定後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "スクリューの本数 (3 本)、太さ (6.5 mm)、通り道。プレートで留める方法もある", "曲げた角度は 25°。目安の範囲の中ほどにした", "削った骨の厚さと、脚が短くなる量は描いていない"],
+    assumptions: [STEP_ASSUMPTION, "スクリューの本数 (3 本)、太さ (6.5 mm)、通り道。プレートで留める方法もある", "曲げた角度は 25°。目安の範囲の中ほどにした", "削った骨の厚さと、脚が短くなる量は描いていない"],
     en: {
       name: "Hip arthrodesis (left)",
       summary: "The cartilage of a destroyed hip is removed and the femur is fused to the pelvis in slight flexion. Pain goes but the joint no longer moves. Seen from the front left.",
@@ -4479,7 +4479,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       steps: ["Open the joint and remove the remaining cartilage and hardened bone", "Press the bones together in slight flexion", "Pass screws from the femur through the head into the ilium"],
       beforeLabel: "Before surgery",
       afterLabel: "Fused",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The number (3), diameter (6.5 mm) and paths of the screws. Plates are also used", "Flexion is drawn at 25°, the middle of the target range", "The thickness of bone removed and the resulting leg shortening are not shown"],
+      assumptions: [STEP_ASSUMPTION_EN, "The number (3), diameter (6.5 mm) and paths of the screws. Plates are also used", "Flexion is drawn at 25°, the middle of the target range", "The thickness of bone removed and the resulting leg shortening are not shown"],
     },
   },
   {
@@ -4508,7 +4508,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     stepLabels: ["脱臼させ、骨頭の表面を削って形を整える", "寛骨臼に薄い金属のカップを入れる", "骨頭に金属の覆いをかぶせる", "関節に戻す"],
     beforeLabel: "手術前",
     afterLabel: "置換後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "覆いとカップの大きさ・厚さ、芯の太さと長さ。このモデルの覆いは直径 約 49 mm で、成績が落ちるとされる 50 mm よりわずかに小さい", "脱臼させた位置 (外へ 55 mm、下へ 20 mm、前へ 15 mm)", "骨頭を削った量は描いていない"],
+    assumptions: [STEP_ASSUMPTION, "覆いとカップの大きさ・厚さ、芯の太さと長さ。このモデルの覆いは直径 約 49 mm で、成績が落ちるとされる 50 mm よりわずかに小さい", "脱臼させた位置 (外へ 55 mm、下へ 20 mm、前へ 15 mm)", "骨頭を削った量は描いていない"],
     en: {
       name: "Hip resurfacing arthroplasty (left)",
       summary: "The femoral head is kept. Its surface is trimmed and capped with metal, and a thin metal cup is placed in the socket. The bone inside the femur is preserved.",
@@ -4522,7 +4522,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       steps: ["Dislocate the hip and trim the surface of the head", "Place a thin metal cup in the socket", "Cap the head with metal", "Put the joint back"],
       beforeLabel: "Before surgery",
       afterLabel: "Resurfaced",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The size and thickness of the cap and cup, and the size of the stem. The cap here is about 49 mm across, slightly under the 50 mm below which results worsen", "The dislocated position (55 mm lateral, 20 mm down, 15 mm forward)", "The bone removed from the head is not shown"],
+      assumptions: [STEP_ASSUMPTION_EN, "The size and thickness of the cap and cup, and the size of the stem. The cap here is about 49 mm across, slightly under the 50 mm below which results worsen", "The dislocated position (55 mm lateral, 20 mm down, 15 mm forward)", "The bone removed from the head is not shown"],
     },
   },
 ];

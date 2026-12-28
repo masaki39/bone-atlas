@@ -1,4 +1,4 @@
-import { tibialDefectFill } from "../fracture";
+import { toddlerFracture, tibialDefectFill } from "../fracture";
 import { microfracture, type MicrofractureStage } from "../icrs";
 import type { EnnekingStage } from "../ennekingStage";
 import type { EnnekingMargin } from "../ennekingMargin";
@@ -528,7 +528,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     stepLabels: ["外側から、楔の形に骨を取る", "すき間を閉じて、荷重線を外側へ移す", "外側のプレートで固定する"],
     beforeLabel: "手術前",
     afterLabel: "矯正後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "骨切りの線と支点の位置、取る楔の角度 (9°) は、内側を開く方法の図と同じだけ矯正するように決めた値", "プレートとスクリューの形と位置", "腓骨は、近位の脛腓関節をゆるめて脛骨と一緒に動くものとして描いた。関節の動きと神経は描いていない"],
+    assumptions: [STEP_ASSUMPTION, "骨切りの線と支点の位置、取る楔の角度 (9°) は、内側を開く方法の図と同じだけ矯正するように決めた値", "プレートとスクリューの形と位置", "腓骨は、近位の脛腓関節をゆるめて脛骨と一緒に動くものとして描いた。関節の動きと神経は描いていない"],
     en: {
       name: "Lateral closing-wedge high tibial osteotomy (left)",
       summary: "A wedge of bone is removed from the lateral side of the tibia and the gap is closed, moving the weight-bearing line laterally. The broad bone contact makes a graft unnecessary.",
@@ -541,7 +541,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       steps: ["Remove a wedge of bone from the lateral side", "Close the gap to move the weight-bearing line laterally", "Fix with a lateral plate"],
       beforeLabel: "Before surgery",
       afterLabel: "Corrected",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The cuts, the position of the hinge and the 9° wedge are chosen to give the same correction as the opening-wedge scenario", "The shape and position of the plate and screws", "The fibula is drawn moving with the tibia after its upper joint is loosened. That joint movement and the nerve are not drawn"],
+      assumptions: [STEP_ASSUMPTION_EN, "The cuts, the position of the hinge and the 9° wedge are chosen to give the same correction as the opening-wedge scenario", "The shape and position of the plate and screws", "The fibula is drawn moving with the tibia after its upper joint is loosened. That joint movement and the nerve are not drawn"],
     },
   },
   {
@@ -834,7 +834,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     stepLabels: ["骨折部の上と下に、ピンを 2 本ずつ入れる", "ピンを持って引き、長さと向きを合わせる", "棒でつないで締める"],
     beforeLabel: "手術前",
     afterLabel: "固定後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "ピンの位置・向き・太さ (5 mm) と、棒までの距離。皮膚と傷は描いていない", "整復は完全な形で示した。実際には、おおよその位置で留めることも多い"],
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "ピンの位置・向き・太さ (5 mm) と、棒までの距離。皮膚と傷は描いていない", "整復は完全な形で示した。実際には、おおよその位置で留めることも多い"],
     en: {
       name: "External fixation of a tibial shaft fracture (left)",
       summary: "Pins placed into the bone through the skin are joined by a bar outside the leg to hold length and alignment. It is often the first step in a severe open fracture or in an unstable patient.",
@@ -848,7 +848,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       steps: ["Place two pins above and two below the fracture", "Pull on the pins to restore length and alignment", "Join the pins with a bar and tighten the clamps"],
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The position, direction and diameter (5 mm) of the pins and the distance to the bar. The skin and the wound are not drawn", "The reduction is shown as complete. In practice only approximate alignment is often accepted"],
+      assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The position, direction and diameter (5 mm) of the pins and the distance to the bar. The skin and the wound are not drawn", "The reduction is shown as complete. In practice only approximate alignment is often accepted"],
     },
   },
   {
@@ -2009,7 +2009,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     stepLabels: ["近位の骨片を引き下げて、関節面を合わせる", "前の面に 2 枚のプレートを当て、上下の骨片にスクリューで留める"],
     beforeLabel: "手術前",
     afterLabel: "固定後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "プレートの形・大きさ・置き方と、スクリューの本数・長さ (6〜10.5 mm)。製品により、網の形のものや縁を囲むものもある", "骨折は単純な横骨折で示した。実際にプレートを選ぶのは、砕けた骨折が多い"],
+    assumptions: [STEP_ASSUMPTION, "プレートの形・大きさ・置き方と、スクリューの本数・長さ (6〜10.5 mm)。製品により、網の形のものや縁を囲むものもある", "骨折は単純な横骨折で示した。実際にプレートを選ぶのは、砕けた骨折が多い"],
     en: {
       name: "Plating of a patella fracture (left)",
       summary: "The fragments are brought together and held by two small plates placed lengthwise on the front of the patella with short screws. It can also be used in comminuted fractures that wires hold poorly.",
@@ -2022,7 +2022,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       steps: ["Pull the proximal fragment down and match the joint surface", "Place two plates on the front and fix them to both fragments with screws"],
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The shape, size and position of the plates and the number and length (6–10.5 mm) of the screws. Some implants are mesh-shaped or wrap around the rim", "A simple transverse fracture is shown. In practice plates are chosen mostly for comminuted fractures"],
+      assumptions: [STEP_ASSUMPTION_EN, "The shape, size and position of the plates and the number and length (6–10.5 mm) of the screws. Some implants are mesh-shaped or wrap around the rim", "A simple transverse fracture is shown. In practice plates are chosen mostly for comminuted fractures"],
     },
   },
   {
@@ -7014,6 +7014,47 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The entry point, course, length and diameter (11 mm) of the nail and the number and position of the locking screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "toddler-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "よちよち歩きの子どもの脛骨骨折 (左、トドラー骨折)",
+    name_en: "Toddler's fracture of the tibia (left)",
+    summary: "歩き始めの子どもが足をひねって、脛骨の下のほうにずれのないらせん状のひび (赤) が入る。腓骨は折れない。",
+    points: [
+      "急に足をつかなくなった、歩き方がおかしいという子どもで疑う。転んだ所を見ていないことも多い",
+      "はじめの X 線では見えないことがある。その場合も、疑って治療し、1〜2 週後に骨膜の新しい骨で気付くことがある",
+      "ずれず安定しているので、手術は要らない。固定の方法によらず、多くは 4 週までに体重をかけて歩く",
+      "9 か月〜4 歳の比較試験では、4 週でほぼいつもの動きに戻っていたのは、外せるブーツで 77%、ギプスで 41% だった",
+      "まだ歩かない子ども、説明と合わないけが、ほかの傷があるときは、虐待も考える",
+    ],
+    groups: GROUPS,
+    focus: ["tibial_nail3_L", "lateral_malleolus_L", "medial_malleolus_L"],
+    hidden: DISLOCATION_HIDDEN,
+    zoom: 1.2,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: { soft: none, fractures: [toddlerFracture("L")] },
+    beforeLabel: "正常",
+    afterLabel: "トドラー骨折",
+    assumptions: ["大人の骨の形で描いている", "骨折の高さとらせんの向き、線 (赤) の幅 (約 1 mm)。実際は細い線で、X 線で見えないこともある"],
+    en: {
+      name: "Toddler's fracture of the tibia (left)",
+      summary: "A child who has just begun to walk twists the leg, and an undisplaced spiral crack (red) forms in the lower tibia. The fibula is intact.",
+      points: [
+        "Suspect it when a small child suddenly refuses to bear weight or walks oddly. Often nobody saw the fall",
+        "The first radiograph may look normal. Treatment then starts on suspicion, and new periosteal bone may show the fracture 1–2 weeks later",
+        "It is stable and undisplaced, so surgery is not needed. Most children walk on it by 4 weeks whatever the immobilization",
+        "In a randomized trial of children aged 9 months to 4 years, 77% with a removable boot and 41% with a cast were back to usual activity almost all the time at 4 weeks",
+        "Consider abuse if the child does not walk yet, the story does not fit, or there are other injuries",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Toddler's fracture",
+      assumptions: ["Drawn with adult bones", "The level and direction of the spiral and the width of the line (red, about 1 mm). In reality it is a hairline and may not be visible on radiographs"],
     },
   },
 ];

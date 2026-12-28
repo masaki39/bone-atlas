@@ -319,6 +319,7 @@ describe("scenario text", () => {
       }
       // どのシナリオも推定値の但し書きを持つ。片方の言語だけに書かない
       expect(s.text.ja.assumptions?.length ?? 0, `${s.id} assumptions`).toBeGreaterThan(0);
+      for (const t of [s.text.ja, s.text.en]) expect(new Set(t.assumptions).size, `${s.id} の推定値に同じ文が 2 回ある`).toBe(t.assumptions?.length ?? 0);
       expect(s.text.en.assumptions?.length ?? 0, `${s.id} assumptions`).toBe(s.text.ja.assumptions?.length ?? 0);
       expect(/[ぁ-んァ-ン一-龥]/.test(s.text.en.name + s.text.en.summary), `${s.id} en has Japanese`).toBe(false);
     }

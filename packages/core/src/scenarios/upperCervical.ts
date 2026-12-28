@@ -1622,7 +1622,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     stepLabels: ["頭を引いて、外へ開いた外側塊を寄せる", "後方から、左右の外側塊にスクリューを入れる", "ロッドを横に渡し、左右を引き寄せて締める"],
     beforeLabel: "破裂骨折",
     afterLabel: "固定後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "外側塊の転位は片側 3 mm (左右対称)、骨折線の位置は模式", "スクリューの向き・長さと、ロッドの通り道"],
+    assumptions: [STEP_ASSUMPTION, "外側塊の転位は片側 3 mm (左右対称)、骨折線の位置は模式", "スクリューの向き・長さと、ロッドの通り道"],
     en: {
       name: "C1 ring fixation of an atlas burst fracture",
       summary: "Screws in both lateral masses are drawn together with a rod across the back, closing the ring of the atlas. The axis is not included, so the neck can still rotate.",
@@ -1634,7 +1634,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       steps: ["Pull on the head to bring the spread lateral masses together", "From behind, insert a screw into each lateral mass", "Join the screws with a transverse rod and tighten it to draw the two sides together"],
       beforeLabel: "Burst fracture",
       afterLabel: "Fixed",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "Displacement of the lateral masses is 3 mm on each side (symmetric), and the fracture lines are schematic", "The direction and length of the screws and the course of the rod"],
+      assumptions: [STEP_ASSUMPTION_EN, "Displacement of the lateral masses is 3 mm on each side (symmetric), and the fracture lines are schematic", "The direction and length of the screws and the course of the rod"],
     },
   },
   {
@@ -1663,7 +1663,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     stepLabels: ["輪を頭に合わせ、4 本のピンで留める", "胸にベストを着ける", "輪とベストを支柱でつなぐ"],
     beforeLabel: "固定前",
     afterLabel: "固定後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "輪・ピン・支柱・ベストの大きさと形、ピンの太さ。製品によって違う", "皮膚は描いていないので、輪と頭の間が実際より広く見える", "環椎の骨折 (ずれ 3 mm) は、固定の前後で変えていない。整復が要るときは、先に牽引する"],
+    assumptions: [STEP_ASSUMPTION, "輪・ピン・支柱・ベストの大きさと形、ピンの太さ。製品によって違う", "皮膚は描いていないので、輪と頭の間が実際より広く見える", "環椎の骨折 (ずれ 3 mm) は、固定の前後で変えていない。整復が要るときは、先に牽引する"],
     en: {
       name: "Halo vest immobilization (upper cervical fracture)",
       summary: "A ring is fixed to the skull with four pins and joined by rods to a vest on the chest, holding the neck still from outside. Seen from the front left.",
@@ -1677,7 +1677,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       steps: ["Fit the ring to the head and fix it with four pins", "Put the vest on the chest", "Join the ring and the vest with rods"],
       beforeLabel: "Before",
       afterLabel: "Immobilized",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The size and shape of the ring, pins, rods and vest, which differ between products", "The skin is not drawn, so the gap between ring and head looks wider than it is", "The atlas fracture (3 mm displacement) is the same before and after. If reduction is needed, traction is applied first"],
+      assumptions: [STEP_ASSUMPTION_EN, "The size and shape of the ring, pins, rods and vest, which differ between products", "The skin is not drawn, so the gap between ring and head looks wider than it is", "The atlas fracture (3 mm displacement) is the same before and after. If reduction is needed, traction is applied first"],
     },
   },
 ];

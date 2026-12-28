@@ -23,7 +23,9 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
 <style>html,body{margin:0;height:100%;background:#0f1216}bone-atlas{height:100vh;height:100dvh}</style>
 </head>
 <body>
+<main aria-label="${esc(s.text.en.name)}">
 <bone-atlas case="${id}"></bone-atlas>
+</main>
 <noscript><img src="${SITE}/media/${id}/all.png" alt="${esc(s.text.en.name)}" style="width:100%"></noscript>
 <script>
 const el = document.querySelector("bone-atlas");

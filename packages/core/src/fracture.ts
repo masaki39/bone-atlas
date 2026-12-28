@@ -7423,6 +7423,20 @@ function shaftPieces(tube: ShaftTube, type: AoShaftType, distal: FragmentSpec): 
   ];
 }
 
+/** よちよち歩きの子どもの、ずれのない脛骨のらせん骨折。腓骨は折れない。線の太さと高さは推定 */
+const TODDLER_TUBE: ShaftTube = { l: 3.5, a: 11.5, level: -240, spiral: 74, corners: [[-50, 12.5], [45, 12.5], [210, 11.5], [310, 13.5]] };
+export function toddlerFracture(side: Side): FractureSpec {
+  const above = spiralPieces(TODDLER_TUBE);
+  // 骨折線は、らせんの面のすぐ下の薄い帯に色を付けて示す
+  const line = above.map((x): FragmentSpec => ({ planes: x.planes.map((p) => (p.n[1] > 0.2 ? { ...p, k: p.k - 1.3 } : p)), material: "stress" }));
+  return { bone: `tibia_${side}`, fragments: [...above, ...line, { planes: [] }] };
+}
+/** 小児の橈骨遠位の隆起骨折 (torus)。背側の皮質が押しつぶされて盛り上がる。高さ (手首から約 2.5 cm) と盛り上がり (3 mm) は推定 */
+export const torusFracture = (side: Side, amount = 1): FractureSpec => ({ bone: `radius_${side}`, bump: { center: [-3, -26, -2.5], dir: [-0.15, 0, -1], half: 0, radius: 10, rise: 3, swell: true, fine: true, amount }, fragments: [{ planes: [] }] });
+/** 肩の下方脱臼 (直立脱臼)。out: 1 で骨頭が関節窩の下へ外れ、腕が上がったまま動かない。角度とずれは推定 */
+export function inferiorShoulderDislocation(side: Side, out = 1): FractureSpec {
+  return { bone: `humerus_${side}`, fragments: [{ planes: [], rotate: [0, 0, 135 * out], shift: [-10 * out, -36 * out, 4 * out] }] };
+}
 /** 脛骨骨幹部骨折の AO/OTA 分類 (42、2018 年版) */
 export function ao42Fracture(side: Side, type: AoShaftType): FractureSpec[] {
   const distal: FragmentSpec = { planes: [], shift: [0, -1.4, 0] };

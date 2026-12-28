@@ -2013,7 +2013,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     stepLabels: ["前のロッドを外し、T2–T8 にスクリューを足す (潰れた T9 には入れない)", "折れ曲がった所を後ろへ起こす", "T2 から骨盤まで届くロッドに替える"],
     beforeLabel: "PJK",
     afterLabel: "延長後",
-    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "起こす角度 (T9/10・T8/9 の動きの合計 15°) と、延ばす高さ (T2 まで)", "頸椎や股関節による代償は入れていない"],
+    assumptions: [STEP_ASSUMPTION, "起こす角度 (T9/10・T8/9 の動きの合計 15°) と、延ばす高さ (T2 まで)", "頸椎や股関節による代償は入れていない"],
     en: {
       name: "Proximal extension of the fusion for proximal junctional kyphosis (T10 to T2)",
       summary: "The fusion is extended past the collapsed T9 up to T2. The forward fold is corrected and the trunk moves back over the pelvis.",
@@ -2026,7 +2026,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       steps: ["Remove the old rods and add screws at T2–T8 (none in the collapsed T9)", "Bring the folded segment back", "Replace the rods with ones reaching from T2 to the pelvis"],
       beforeLabel: "PJK",
       afterLabel: "Extended",
-      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The angle of correction (15° in total at T9/10 and T8/9) and the upper level of the extension (T2)", "Compensation by the neck and hips is not modeled"],
+      assumptions: [STEP_ASSUMPTION_EN, "The angle of correction (15° in total at T9/10 and T8/9) and the upper level of the extension (T2)", "Compensation by the neck and hips is not modeled"],
     },
   },
 ];
