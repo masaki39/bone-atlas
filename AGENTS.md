@@ -111,7 +111,7 @@
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
 | `three/structures.ts` | 大腰筋・大血管・椎骨動脈・後頭骨・胸骨・肋骨・気管・胸の大血管・左の前鋸筋・頭蓋骨・胸鎖乳突筋・左の小円筋と大円筋と上腕三頭筋の長頭・後上腕回旋動脈・左の腸骨筋と縫工筋 (`soft.structures`。頭蓋骨は環椎と一緒に動く。前鋸筋は肩甲骨と一緒に動く。後頭骨は `soft.craniectomy` で大後頭孔の減圧の範囲を切り取れ、`soft.condyles` で翼状靱帯と後頭顆の裂離を描ける。後頭骨は環椎と一緒に動き、`soft.occiputShift` で環椎からずらせる。モデルは manifest の `structures`、はじめて使うときに読み込み、椎体に合わせて動かす) |
 | `three/solid.ts` / `three/section.ts` | 骨を平面で切って断面にふたをする (`deform.ts` の `cutTree` がある切除) / 水平断の切り口に張る面 (シナリオの `section.fill`) |
-| `three/viewer.ts` | `AtlasViewer`。`applyScene` / `animateScene` / `setSection` (水平断。`plane: "coronal"` で前額断、`"sagittal"` で矢状断) / `frameScenes` (前後の両方が収まる視点)。変化があったときだけ描くので、見た目を変えるメソッドは最後に `requestRender()` を呼ぶ |
+| `three/viewer.ts` | `AtlasViewer`。`applyScene` / `animateScene` / `setSection` (水平断。`plane: "coronal"` で前額断、`"sagittal"` で矢状断) / `frameScenes` (前後の両方が収まる視点)。真上・真下から見ると、枠に収めた範囲より手前の立体は描かない (`clearLineOfSight`)。変化があったときだけ描くので、見た目を変えるメソッドは最後に `requestRender()` を呼ぶ |
 | `three/timeline.ts` / `three/dissolve.ts` | 移行の時刻割り (溶け込み → 動き → 溶け込み) / 写し取った画面を薄めながら重ねる。補間できない違い (インプラント・半透明・作図・切り方) は、骨が止まっている間に溶け込むので、新しい種類の部品を足しても突然現れることはない。溶け込みで骨が二重に見えるときは、動き始め (`lerpFractures(…, 0)` など) の位置が元の状態とずれている |
 | `three/outward.ts` | 閉じた形の面を外向きにそろえる純関数。インプラントは骨に付けるとき (`attach`) に自動で通るので、手で組む形の面の順番や左右の鏡映しは気にしなくてよい。`three/soft.ts` などの、頂点を動かし続ける形は通らない |
 | `three/exportGlb.ts` | 画面に見えている立体を glb にする (`viewer.exportGlb`。症例ページの「今の形を 3D で保存」)。縁と断面で三角形を実際に切ってふたをする。作図の線 (`renderOrder` 9 以上と Line2) と文字は入れない。変えたら Khronos の glTF Validator で確かめる |
