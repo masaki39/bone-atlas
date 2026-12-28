@@ -2249,7 +2249,7 @@ export class Implants {
       case "thumbExtensor":
         return this.addThumbExtensor(ctx, spec.side, spec.moved ? "moved" : spec.torn ? "torn" : "whole");
       case "firstCompartment":
-        return this.addFirstCompartment(ctx, spec.side, !!spec.swollen, !!spec.released);
+        return this.addFirstCompartment(ctx, spec.side, !!spec.swollen, !!spec.released, !!spec.crossing);
       case "peronealTendons":
         return this.addPeronealTendons(ctx, spec.side, spec.torn ? "out" : spec.released ? "open" : "whole");
       case "retinaculumAnchors":
@@ -6822,7 +6822,7 @@ export class Implants {
   }
 
   /** 手首の背側第1区画。swollen: 支帯が厚くなり、手前で腱がふくらむ。released: 支帯を背側寄りで縦に切り開く (厚みと開く幅は推定) */
-  private addFirstCompartment(ctx: SceneContext, side: Side, swollen: boolean, released: boolean): void {
+  private addFirstCompartment(ctx: SceneContext, side: Side, swollen: boolean, released: boolean, crossing = false): void {
     if (!ctx.atlas.landmarks.has(`apl1_${side}`)) return;
     const g = new THREE.Group();
     g.name = `first-compartment-${side}`;
@@ -6836,6 +6836,14 @@ export class Implants {
         return { p, w: w * s, h: h * s };
       });
       g.add(new THREE.Mesh(bellyTube(q, new THREE.Vector3(side === "L" ? 0.47 : -0.47, 0, 0.88), [1, 1]), swollen ? this.materials.inflamed : this.materials.tendon));
+      // 手首を反らす腱を越える所 (支帯の入口から約 3 cm 上) の腫れ。位置と太さは推定
+      if (crossing) {
+        const part = q.filter(({ p }) => Math.abs(p.y - entry.y - 32) < 16).map((x): BellyPoint => {
+          const s = 1.02 + 0.7 * Math.cos(((x.p.y - entry.y - 32) / 16) * (Math.PI / 2));
+          return { p: x.p, w: x.w * s, h: x.h * s };
+        });
+        g.add(new THREE.Mesh(bellyTube(part, new THREE.Vector3(side === "L" ? 0.47 : -0.47, 0, 0.88), [1, 1]), this.materials.inflamed));
+      }
     }
     const nerve = new THREE.CatmullRomCurve3(Array.from({ length: 7 }, (_, i) => v3(ctx.local(`superficial_radial_nerve${i + 1}_${side}`))), false, "centripetal").getSpacedPoints(40);
     g.add(new THREE.Mesh(buildTube(nerve, nerve.map(() => 0.8), 10, 40), this.materials.nerve));
