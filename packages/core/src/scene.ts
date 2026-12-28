@@ -520,6 +520,8 @@ export type ImplantSpec =
   | { kind: "slapAnchors" | "slapSutures"; side: Side } // 上方の関節唇の修復: 二頭筋腱の付け根よりうしろのアンカー 2 本 / 関節唇を回す糸
   | { kind: "labrumAnchors" | "labrumSutures"; side: Side } // バンカート修復: 関節窩の縁のアンカー 3 本 / 関節唇を回す糸
   | { kind: "haloRing" | "haloVest" | "haloRods" } // ハローベスト: 頭の輪とピン / ベスト / 支柱
+  | { kind: "hipFusionScrews"; side: Side } // 股関節固定術: 大腿骨から骨頭を貫いて腸骨へ入れる 3 本
+  | { kind: "resurfacingHead"; side: Side } // 股関節の表面置換の骨頭の覆いと、頸部へ入る細い芯
   | { kind: "tmtGraft"; side: Side } // 第2・3足根中足関節に詰めた骨の粒 (一次固定術)
   | { kind: "closingWedgePlate"; side: Side } // 外側楔状閉鎖式の高位脛骨骨切りの外側のプレート
   | { kind: "tibialFixatorPins" | "tibialFixatorBar"; side: Side } // 脛骨の骨幹の創外固定: ピン / つなぐ棒

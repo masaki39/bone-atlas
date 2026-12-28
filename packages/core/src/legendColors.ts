@@ -251,6 +251,8 @@ export const LEGEND_COLORS: Record<string, string> = {
   "prophylactic-femoral-nailing": "femoralMetastasis:9b4d96",
   "transfemoral-amputation": "adductorMagnus:a8483f adductorMagnus:d8705c adductorMagnus:7fb6d6",
   "acetabular-rim-trimming": "hipLabrum:7fb6d6 hipLabrumAnchors:e9e4d3",
+  "hip-arthrodesis": "hip-cartilage:8fc1e0 hip-femur-spurs:e39a45 hip-rim-spurs:e39a45",
+  "hip-resurfacing": "hip-cartilage:8fc1e0 hip-femur-spurs:e39a45 hip-rim-spurs:e39a45",
   "high-tibial-osteotomy": "cutline:ff4d4f",
   "closing-wedge-tibial-osteotomy": "cutline:ff4d4f bone:ff4d4f",
   "distal-femoral-osteotomy": "cutline:ff4d4f",

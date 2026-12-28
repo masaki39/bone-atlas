@@ -5839,6 +5839,15 @@ export function traumaticHipDislocation(side: Side, posture: HipPosture = {}): F
   return { bone: `femur_${side}`, frame: `hip_${side}`, osteotomy: true, fragments: [{ planes: [], ...hipPosture(posture) }] };
 }
 
+/**
+ * 股関節固定術のスクリュー 3 本 (頭 → 先。寛骨の座標系で、大腿骨を 25° 曲げた位置)。
+ * 大腿骨の外側から頸部と骨頭を通り、寛骨臼の上の腸骨で止まる。軸が骨の面から 5.9 mm 以上離れる向きを探した (推定)
+ */
+export const HIP_FUSION_SCREWS: [Local, Local][] = [
+  [[40.6, -80.8, 29.1], [-23, 38, -24.3]],
+  [[41.6, -82.6, 39.9], [-22.6, 37.2, -14]],
+  [[46.9, -61.4, 22.1], [-20.1, 40.5, -2.3]],
+];
 /** 人工股関節 (頸部は切除済み) の大腿骨の位置。ステムと人工骨頭は大腿骨と一緒に動く */
 export function prostheticHip(side: Side, posture: HipPosture = {}): FractureSpec {
   const base = hipResection(side);
