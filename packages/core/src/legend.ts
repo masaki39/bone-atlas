@@ -448,6 +448,7 @@ export const LEGEND_CASES: Record<string, Record<string, Name>> = {
   "scaphocapitate-syndrome": { "8fc3e8": ["Capitate", "有頭骨"] },
   "scaphocapitate-fixation": { "8fc3e8": ["Capitate", "有頭骨"] },
   "cleft-hand-reconstruction": { f0bd8c: ["Index ray that is moved", "移す示指"] },
+  "macrodactyly-ray-resection": { f0bd8c: ["Index ray that is moved", "移す示指"] },
   "nalebuff-thumb-classification": { e9b949: ["Proximal phalanx of the thumb", "母指の基節骨"] },
   "lichtman-classification": { "8fb7d9": ["Changes visible only on MRI", "MRI だけで見える変化"] },
   "mayfield-classification": { e9b949: ["Scaphoid", "舟状骨"], d9534f: ["Lunate", "月状骨"], "5b9bd5": ["Capitate", "有頭骨"], "7fb069": ["Triquetrum", "三角骨"] },

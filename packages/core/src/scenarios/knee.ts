@@ -25,7 +25,7 @@ import type { MilgramStage } from "../kneePouch";
 import type { GustiloType } from "../compartments";
 import { ao33Fracture, type Ao33Type, openTibialFracture } from "../fracture";
 import { transtibialAmputation } from "../amputation";
-import { fusedKneeFemur, ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, letenneurFracture, type LetenneurType, trimmedPatellarPole, tibialEminenceFracture, meyersFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { fusedKneeFemur, ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, letenneurFracture, type LetenneurType, trimmedPatellarPole, tibialEminenceFracture, meyersFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, closingWedgeTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { seeThroughFragments, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -501,6 +501,47 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Corrected",
       assumptions: [STEP_ASSUMPTION_EN, "The cut, the position of the hinge and the 9° opening are chosen so that the weight-bearing line comes close to the target in this model", "The shape and position of the plate and screws. The second, anterior cut behind the tibial tuberosity (biplanar osteotomy) is not drawn, and a faint line of the cut is visible on the lateral cortex that is kept"],
+    },
+  },
+  {
+    id: "closing-wedge-tibial-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "高位脛骨骨切り術 (左、外側閉鎖式)",
+    name_en: "Lateral closing-wedge high tibial osteotomy (left)",
+    summary: "脛骨の外側から楔の形に骨を取り、すき間を閉じて荷重線を外側へ移す。骨どうしが広く接するので、骨の移植が要らない。",
+    points: [
+      "内側の皮質を残して支点にする。腓骨がつかえるので、近位の脛腓関節をゆるめるか、腓骨を切る",
+      "22 件の比較のまとめでは、矯正の大きさは内側を開く方法と差がない。開く方法は脛骨の後ろへの傾きが大きくなり、膝蓋骨が低くなる",
+      "人工関節に替えずにすむ人は 5 年で 94% ほどで、開く方法 (95%) と同じくらい",
+      "総腓骨神経が腓骨の首を回るので、外側から入る手術では傷めないように注意する",
+    ],
+    groups: GROUPS,
+    focus: KNEE,
+    hidden: RIGHT_KNEE,
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: varus,
+    after: { fractures: closingWedgeTibia("L", { varus: VARUS, wedge: CORRECTION, closed: CORRECTION }), soft: none, overlays: OVERLAYS, showResected: false, implants: [{ kind: "closingWedgePlate", side: "L" }] },
+    steps: (before, after) => [{ ...before, fractures: closingWedgeTibia("L", { varus: VARUS, wedge: CORRECTION }) }, { ...after, implants: [] }],
+    stepLabels: ["外側から、楔の形に骨を取る", "すき間を閉じて、荷重線を外側へ移す", "外側のプレートで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "矯正後",
+    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "骨切りの線と支点の位置、取る楔の角度 (9°) は、内側を開く方法の図と同じだけ矯正するように決めた値", "プレートとスクリューの形と位置", "腓骨は、近位の脛腓関節をゆるめて脛骨と一緒に動くものとして描いた。関節の動きと神経は描いていない"],
+    en: {
+      name: "Lateral closing-wedge high tibial osteotomy (left)",
+      summary: "A wedge of bone is removed from the lateral side of the tibia and the gap is closed, moving the weight-bearing line laterally. The broad bone contact makes a graft unnecessary.",
+      points: [
+        "The medial cortex is kept as a hinge. The fibula blocks closure, so the proximal tibiofibular joint is loosened or the fibula is cut",
+        "In a pooled comparison of 22 studies, the correction did not differ from the opening-wedge method. Opening increases the posterior slope of the tibia and lowers the patella",
+        "About 94% of knees avoid replacement for 5 years, similar to the opening-wedge method (95%)",
+        "The common peroneal nerve winds around the neck of the fibula and must be protected in this lateral approach",
+      ],
+      steps: ["Remove a wedge of bone from the lateral side", "Close the gap to move the weight-bearing line laterally", "Fix with a lateral plate"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Corrected",
+      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The cuts, the position of the hinge and the 9° wedge are chosen to give the same correction as the opening-wedge scenario", "The shape and position of the plate and screws", "The fibula is drawn moving with the tibia after its upper joint is loosened. That joint movement and the nerve are not drawn"],
     },
   },
   {
