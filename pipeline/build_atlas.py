@@ -55,7 +55,7 @@ import humeral_shaft  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
 import long_head  # noqa: E402
-import compartments, cubitus_varus, extensor_hood, fai, femoral_physis, forearm_dislocation, guided_growth, lucl, madelung, navicular, pip, radius_malunion, radius_physis, rheumatoid, supracondylar, tibial_physis, tibial_tubercle, transitional, wrist_arthritis, wrist_extensors, wrist_fusion  # noqa: E402
+import compartments, cubitus_varus, deltoid, extensor_hood, fai, femoral_physis, forearm_dislocation, guided_growth, lucl, madelung, navicular, pip, radius_malunion, radius_physis, rheumatoid, supracondylar, tibial_physis, tibial_tubercle, transitional, wrist_arthritis, wrist_extensors, wrist_fusion  # noqa: E402
 import meniscus  # noqa: E402
 import mcl  # noqa: E402
 import mpfl  # noqa: E402
@@ -394,6 +394,7 @@ def main() -> None:
         ankle_ligaments.add_ankle_ligaments(lm, meshes, s)
         ankle_arthritis.add_ankle_arthritis(lm, meshes, s)
         transitional.add_transitional(lm, meshes, s)
+        deltoid.add_deltoid(lm, meshes, s)
         peroneal.add_peroneal(lm, meshes, s)
         plantar_fascia.add_plantar_fascia(lm, meshes, s)
         morton.add_morton(lm, meshes, s)

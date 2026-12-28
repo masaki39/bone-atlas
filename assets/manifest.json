@@ -7780,6 +7780,222 @@
       }
     },
     {
+      "id": "deltoid_upper1_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, anterior border 1",
+      "name_ja": "三角靱帯の前縁 1",
+      "position": [
+        -50.79,
+        -815.1,
+        7.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper2_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, anterior border 2",
+      "name_ja": "三角靱帯の前縁 2",
+      "position": [
+        -51.22,
+        -817.0,
+        9.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper3_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, anterior border 3",
+      "name_ja": "三角靱帯の前縁 3",
+      "position": [
+        -52.55,
+        -818.95,
+        10.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper4_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, anterior border 4",
+      "name_ja": "三角靱帯の前縁 4",
+      "position": [
+        -53.89,
+        -820.91,
+        11.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper5_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, anterior border 5",
+      "name_ja": "三角靱帯の前縁 5",
+      "position": [
+        -55.22,
+        -822.86,
+        12.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper6_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, anterior border 6",
+      "name_ja": "三角靱帯の前縁 6",
+      "position": [
+        -56.56,
+        -824.81,
+        14.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper7_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, anterior border 7",
+      "name_ja": "三角靱帯の前縁 7",
+      "position": [
+        -57.89,
+        -826.76,
+        15.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper8_R",
+      "bone": "talus_R",
+      "name_en": "Deltoid ligament, anterior border 8",
+      "name_ja": "三角靱帯の前縁 8",
+      "position": [
+        -59.23,
+        -828.72,
+        16.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower1_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, posterior border 1",
+      "name_ja": "三角靱帯の後縁 1",
+      "position": [
+        -49.18,
+        -810.1,
+        -8.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower2_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, posterior border 2",
+      "name_ja": "三角靱帯の後縁 2",
+      "position": [
+        -49.16,
+        -813.2,
+        -9.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower3_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, posterior border 3",
+      "name_ja": "三角靱帯の後縁 3",
+      "position": [
+        -49.13,
+        -816.31,
+        -10.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower4_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, posterior border 4",
+      "name_ja": "三角靱帯の後縁 4",
+      "position": [
+        -49.11,
+        -819.42,
+        -11.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower5_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, posterior border 5",
+      "name_ja": "三角靱帯の後縁 5",
+      "position": [
+        -49.09,
+        -822.52,
+        -11.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower6_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, posterior border 6",
+      "name_ja": "三角靱帯の後縁 6",
+      "position": [
+        -49.06,
+        -825.63,
+        -12.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower7_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament, posterior border 7",
+      "name_ja": "三角靱帯の後縁 7",
+      "position": [
+        -49.04,
+        -828.74,
+        -13.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower8_R",
+      "bone": "talus_R",
+      "name_en": "Deltoid ligament, posterior border 8",
+      "name_ja": "三角靱帯の後縁 8",
+      "position": [
+        -50.29,
+        -831.22,
+        -14.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_anchor_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament anchor, entry",
+      "name_ja": "三角靱帯の修復のアンカーの刺入点",
+      "position": [
+        -49.6,
+        -812.53,
+        -2.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_anchor_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Deltoid ligament anchor, tip",
+      "name_ja": "三角靱帯の修復のアンカーの先",
+      "position": [
+        -56.64,
+        -800.42,
+        -2.67
+      ],
+      "method": "auto"
+    },
+    {
       "id": "peroneal_brevis1_R",
       "bone": "fibula_R",
       "name_en": "Peroneus brevis tendon behind the malleolus, point 1",
@@ -38977,6 +39193,222 @@
       "meta": {
         "clearance": 4.95
       }
+    },
+    {
+      "id": "deltoid_upper1_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, anterior border 1",
+      "name_ja": "三角靱帯の前縁 1",
+      "position": [
+        51.07,
+        -814.84,
+        9.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper2_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, anterior border 2",
+      "name_ja": "三角靱帯の前縁 2",
+      "position": [
+        51.85,
+        -816.84,
+        10.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper3_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, anterior border 3",
+      "name_ja": "三角靱帯の前縁 3",
+      "position": [
+        52.97,
+        -818.77,
+        11.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper4_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, anterior border 4",
+      "name_ja": "三角靱帯の前縁 4",
+      "position": [
+        54.1,
+        -820.71,
+        13.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper5_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, anterior border 5",
+      "name_ja": "三角靱帯の前縁 5",
+      "position": [
+        55.23,
+        -822.64,
+        14.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper6_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, anterior border 6",
+      "name_ja": "三角靱帯の前縁 6",
+      "position": [
+        56.35,
+        -824.58,
+        15.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper7_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, anterior border 7",
+      "name_ja": "三角靱帯の前縁 7",
+      "position": [
+        57.48,
+        -826.51,
+        16.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_upper8_L",
+      "bone": "talus_L",
+      "name_en": "Deltoid ligament, anterior border 8",
+      "name_ja": "三角靱帯の前縁 8",
+      "position": [
+        58.6,
+        -828.45,
+        17.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower1_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, posterior border 1",
+      "name_ja": "三角靱帯の後縁 1",
+      "position": [
+        48.6,
+        -810.73,
+        -7.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower2_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, posterior border 2",
+      "name_ja": "三角靱帯の後縁 2",
+      "position": [
+        48.4,
+        -813.75,
+        -8.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower3_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, posterior border 3",
+      "name_ja": "三角靱帯の後縁 3",
+      "position": [
+        48.45,
+        -816.8,
+        -9.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower4_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, posterior border 4",
+      "name_ja": "三角靱帯の後縁 4",
+      "position": [
+        48.5,
+        -819.84,
+        -10.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower5_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, posterior border 5",
+      "name_ja": "三角靱帯の後縁 5",
+      "position": [
+        48.56,
+        -822.89,
+        -10.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower6_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, posterior border 6",
+      "name_ja": "三角靱帯の後縁 6",
+      "position": [
+        48.61,
+        -825.93,
+        -11.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower7_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament, posterior border 7",
+      "name_ja": "三角靱帯の後縁 7",
+      "position": [
+        48.66,
+        -828.98,
+        -12.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_lower8_L",
+      "bone": "talus_L",
+      "name_en": "Deltoid ligament, posterior border 8",
+      "name_ja": "三角靱帯の後縁 8",
+      "position": [
+        49.87,
+        -831.29,
+        -13.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_anchor_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament anchor, entry",
+      "name_ja": "三角靱帯の修復のアンカーの刺入点",
+      "position": [
+        49.47,
+        -812.33,
+        -1.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "deltoid_anchor_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Deltoid ligament anchor, tip",
+      "name_ja": "三角靱帯の修復のアンカーの先",
+      "position": [
+        56.5,
+        -800.22,
+        -1.14
+      ],
+      "method": "auto"
     },
     {
       "id": "peroneal_brevis1_L",

@@ -1689,6 +1689,12 @@ export function ankleFracture(side: Side, m: { external?: number; valgus?: numbe
   ];
 }
 
+/** 内果は折れず、三角靱帯が切れた足関節の骨折 (外果だけの骨折)。足と外果の下の骨片が、距骨といっしょに外側へずれる */
+export function bimalleolarEquivalent(side: Side, m: Parameters<typeof ankleFracture>[1] = {}): FractureSpec[] {
+  const [, ...rest] = ankleFracture(side, m);
+  return [{ bone: `tibia_${side}`, fragments: [{ planes: [] }] }, ...rest];
+}
+
 /** 前下脛腓靱帯の付着部 (約 -357〜-365) より下の横骨折と、上の短い斜骨折 (位置と向きは推定) */
 const WEBER_A: CutPlane = { n: [-0.1, 0.995, 0], k: -370.5 };
 const WEBER_C: CutPlane = { n: [-0.35, 0.937, 0], k: -293.5 };
@@ -3307,6 +3313,8 @@ const MT1_EMINENCE: CutPlane[] = [{ n: [-0.92, 0, -0.4], k: 16.6 }, { n: [0, 0, 
 /** 遠位骨切り (シェブロン法) の中心と、横から見て V 字 (頂点が前、開き 70°) に切る面。どちらかの面より前が骨頭の骨片。推定 */
 const MT1_NECK: Local = [-56.2, -28.6, 107];
 const MT1_CHEVRON: CutPlane[] = ([[0, 0.485, 0.875], [0, -0.988, 0.157]] as Local[]).map((n) => ({ n, k: n[1] * MT1_NECK[1] + n[2] * MT1_NECK[2] }));
+/** ずらしたあとに骨幹の内側へ残る角を落とす面 (推定) */
+const MT1_LEDGE: CutPlane = { n: [-0.99, 0, -0.141], k: 44.3 };
 /** シェブロン法のスクリューの入口と先 (近位の骨片に付けた、踵の座標系の点)。推定 */
 export const CHEVRON_SCREW: [Local, Local] = [[-51.5, -15.5, 97], [-55.5, -34, 114]];
 
@@ -3315,7 +3323,7 @@ export const CHEVRON_SCREW: [Local, Local] = [[-51.5, -15.5, 97], [-55.5, -34, 1
  * correction を与えると、近位で骨切りして遠位の骨片を外側へ回す (度)。eminence: 骨頭の内側の出っ張りを切除する。
  * slide を与えると、代わりに骨頭のすぐ手前で V 字に切り、骨頭を外側へ slide mm ずらす (シェブロン法)。
  */
-export function halluxValgus(side: Side, m: { adduction?: number; valgus?: number; correction?: number; eminence?: boolean; slide?: number } = {}): FractureSpec[] {
+export function halluxValgus(side: Side, m: { adduction?: number; valgus?: number; correction?: number; eminence?: boolean; slide?: number; /** ずらしたあとに残る、骨幹の内側の角を落とす */ trim?: boolean } = {}): FractureSpec[] {
   const { adduction = 0, valgus = 0, correction = 0, slide } = m;
   const center = slide === undefined ? MT1_CUT : MT1_NECK;
   const about = (c: Local, deg: number, p: Local): Local => {
@@ -3338,6 +3346,7 @@ export function halluxValgus(side: Side, m: { adduction?: number; valgus?: numbe
       fragments: [
         ...(m.eminence ? [{ planes: MT1_EMINENCE, removed: true, ...distal }] : []),
         ...(slide !== undefined ? MT1_CHEVRON : correction ? [MT1_OSTEOTOMY] : []).map((q) => ({ planes: [q], ...distal })),
+        ...(m.trim ? [{ planes: [MT1_LEDGE], removed: true, pivot: MT1_BASE, rotate: [0, -adduction, 0] as Local }] : []),
         { planes: [], pivot: MT1_BASE, rotate: [0, -adduction, 0] },
       ],
     },
@@ -3352,7 +3361,7 @@ export const AKIN_SCREW: [Local, Local] = [[-71.8, -36.6, 127.6], [-62.8, -38.4,
 /** 中足骨の遠位骨切りを終えた外反母趾に加えるエーキン骨切り。uncut: 趾の傾きが残った状態、cut: くさび形に骨を取る、closed: 閉じる */
 export function akinOsteotomy(side: Side, stage: "uncut" | "cut" | "closed"): FractureSpec[] {
   const lean = 3;
-  const posed = halluxValgus(side, { adduction: 8, valgus: lean, slide: 5.5, eminence: true });
+  const posed = halluxValgus(side, { adduction: 8, valgus: lean, slide: 5.5, eminence: true, trim: true });
   if (stage === "uncut") return posed;
   const { axis, hinge, angle } = AKIN;
   const wide = Math.tan((angle * Math.PI) / 180);
@@ -4350,6 +4359,20 @@ export function thumbCmcArthritis(side: Side, m: { lateral?: number; dorsal?: nu
     { bone: `trapezium_${side}`, fragments: [{ planes: [], ...(m.excised && { removed: true }) }] },
     { bone: `metacarpal1_${side}`, fragments: [{ planes: [], pivot: CMC_JOINT, rotate: [0, 0, -adduction], shift }] },
     { bone: `finger1_${side}`, fragments: [{ planes: [], pivot: THUMB_MP, rotate, shift: add(shift, sub(moved, w)) }] },
+  ];
+}
+
+/** 母指全体を CM 関節で動かす。abduction: 手のひらの前へ起こす (負なら手のひらの面へ寝る)、pronation: 指腹をほかの指へ向ける回旋 (度) */
+export function thumbOpposition(side: Side, m: { abduction?: number; pronation?: number }): FractureSpec[] {
+  const w = sub(THUMB_MP, CMC_JOINT);
+  const [A, B] = [turnMatrix([1, 0, 0], -(m.abduction ?? 0)), turnMatrix(w, m.pronation ?? 0)];
+  const M = A.map((row) => [0, 1, 2].map((j) => row[0] * B[0][j] + row[1] * B[1][j] + row[2] * B[2][j]));
+  const deg = 180 / Math.PI;
+  const rotate: Local = [Math.atan2(M[2][1], M[1][1]) * deg, Math.atan2(M[0][2], M[0][0]) * deg, -Math.asin(M[0][1]) * deg];
+  const moved = M.map((row) => dot(row as Vec3, w)) as Vec3;
+  return [
+    { bone: `metacarpal1_${side}`, fragments: [{ planes: [], pivot: CMC_JOINT, rotate }] },
+    { bone: `finger1_${side}`, fragments: [{ planes: [], pivot: THUMB_MP, rotate, shift: sub(moved, w) as Local }] },
   ];
 }
 
