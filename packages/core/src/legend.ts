@@ -306,6 +306,7 @@ export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   mcpVolarPlate: VOLAR,
   thumbRadialFlap: ["Rebuilt radial ligament", "作り直した橈側の靱帯"],
   extraThumb: ["Extra thumb", "余った母指"],
+  haloVest: { cfdbe6: ["Vest", "ベスト"] },
   floatingThumb: { f0c6ac: SKIN },
   palmarCord: ["Cord in the palmar fascia", "手掌腱膜の索"],
   scapholunate: ["Scapholunate ligament", "舟状月状骨靱帯"],
