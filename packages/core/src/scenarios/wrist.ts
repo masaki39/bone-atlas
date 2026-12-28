@@ -8,6 +8,7 @@ import { ao22Fracture, type AoShaftType } from "../fracture";
 import { fernandezFracture, type FernandezType } from "../fracture";
 import { ringTipAvulsion } from "../fracture";
 import type { PalmerType } from "../palmer";
+import { CLAW_POSTURES, clawPosture, type ClawStage } from "../clawHand";
 import { bentFinger, type CamptodactylyStage } from "../camptodactyly";
 import { giantFinger, type MacrodactylyStage, giantRayRemoved } from "../macrodactyly";
 import { type CleftStage, cleftHand } from "../cleftHand";
@@ -398,6 +399,9 @@ const syndactyly = (stage: SyndactylyStage): SceneSpec => ({ soft: none, jointLi
 const GIANT_FOCUS = ["radial_styloid_L", "fdp14_L", "finger2_pip_L", "metacarpal4_head_L", "ulnar_styloid_L"];
 const giant = (stage: MacrodactylyStage): SceneSpec => ({ soft: none, pitch: -15, fractures: giantFinger("L", stage), jointLigaments: [{ kind: "macrodactyly", side: "L", giant: stage }] });
 /** 屈指症 (左の小指)。小指の側から見る */
+/** 尺骨神経麻痺の鷲手 (左)。尺側から見る */
+const claw = (stage: ClawStage): SceneSpec => ({ soft: none, heading: 60, fractures: clawPosture("L", CLAW_POSTURES[stage]), jointLigaments: [{ kind: "clawHand", side: "L", claw: stage, posture: CLAW_POSTURES[stage] }] });
+const CLAW_FOCUS = ["finger5_mp_L", "finger4_pip_L", "fdp14_L", "hamate_hook_L"];
 const CAMPTO_FOCUS = ["finger5_mp_L", "finger4_pip_L", "fdp14_L"];
 const campto = (stage: CamptodactylyStage): SceneSpec => ({ soft: none, heading: 60, fractures: bentFinger("L", stage), jointLigaments: [{ kind: "camptodactyly", side: "L", campto: stage }] });
 /** 裂手 (左) */
@@ -6609,6 +6613,89 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Released",
       assumptions: ["Where and how widely the skin and fascia are opened, and how far the muscle bulges", "The dorsal incision is made only when needed. Both are drawn open here", "The carpal tunnel release lies beyond this section and is not drawn"],
+    },
+  },
+  {
+    id: "ulnar-claw-hand",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    name_ja: "鷲手 (左、手首での尺骨神経麻痺)",
+    name_en: "Ulnar claw hand (left, low ulnar nerve palsy)",
+    summary: "尺骨神経が手首の近くで傷み、骨間筋と、環指・小指の虫様筋が働かなくなる。伸筋の力で指の付け根 (MP 関節) が反り、屈筋の力で先の関節 (PIP・DIP) が曲がる。左手を尺側の斜め前から見た図。",
+    points: [
+      "手首の切り傷のあとや、ハンセン病、長く続いた肘部管症候群などで起こる",
+      "環指と小指に目立つ。示指と中指の虫様筋は正中神経で動くため",
+      "神経が肘より上で傷むと、環指と小指の深指屈筋も麻痺するので、指の曲がりはかえって軽くみえる (ulnar paradox)",
+      "MP 関節の反りを手で止めたときに PIP 関節を自分で伸ばせるか (Bouvier テスト) を調べる。伸ばせれば、反りを止めるだけの手術でよい",
+      "物を包むように握れず、つまむ力も弱くなる",
+    ],
+    groups: GROUPS,
+    focus: CLAW_FOCUS,
+    hidden: RIGHT_ARM,
+    view: "anterior",
+    measures: [],
+    before: claw("normal"),
+    after: claw("clawed"),
+    beforeLabel: "正常",
+    afterLabel: "鷲手",
+    assumptions: ["関節の角度 (力を抜いた手の形から、MP 関節が 32° 反り、PIP 関節が 62°、DIP 関節が 34° 曲がる)", "腱と滑車の通り道・太さ。描いた腱は浅指屈筋腱だけ"],
+    en: {
+      name: "Ulnar claw hand (left, low ulnar nerve palsy)",
+      summary: "Damage to the ulnar nerve near the wrist paralyzes the interossei and the lumbricals of the ring and little fingers. The extensors pull the knuckles (MCP joints) into hyperextension, and the flexors bend the joints beyond (PIP and DIP). The left hand is seen obliquely from the ulnar side.",
+      points: [
+        "Causes include cuts at the wrist, leprosy and long-standing cubital tunnel syndrome",
+        "It is most obvious in the ring and little fingers, because the lumbricals of the index and middle fingers are supplied by the median nerve",
+        "When the nerve is damaged above the elbow, the deep flexors of these fingers are weak too, so the fingers look less bent (ulnar paradox)",
+        "The Bouvier test checks whether the PIP joints can be straightened actively while the MCP joints are kept from hyperextending. If they can, an operation that only stops the hyperextension is enough",
+        "The hand cannot cup around an object, and pinch is weak",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Claw hand",
+      assumptions: ["The joint angles, from the resting hand (MCP 32° of hyperextension, PIP 62° and DIP 34° of flexion)", "The course and size of the tendons and pulleys. Only the superficial flexor tendons are drawn"],
+    },
+  },
+  {
+    id: "zancolli-lasso",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "鷲手に対するラッソ法 (左、Zancolli 法)",
+    name_en: "Zancolli lasso procedure for claw hand (left)",
+    summary: "浅指屈筋腱を切って指の付け根の A1 滑車に巻き、自分に縫い付ける。指の付け根が曲がる向きに引かれて反らなくなり、伸筋の力が先の関節に届く。左手を尺側の斜め前から見た図。",
+    points: [
+      "関節が固まっておらず、Bouvier テストで PIP 関節を伸ばせる手に向く",
+      "ここでは環指と小指を、それぞれの腱で直した。1 本の腱を 4 つに分けて、4 本の指に使うこともある",
+      "MP 関節を曲げた位置で、張りをかけて縫う。60° で縫った報告がある。そのあと 4 週ほど固定する",
+      "4 つに分けた腱を側索に縫う方法と比べると、鷲手の直り方では劣り、握る力の戻りでは勝ると報告されている",
+      "つまむ力は戻らないので、必要なら別の移行術を加える",
+    ],
+    groups: GROUPS,
+    focus: CLAW_FOCUS,
+    hidden: RIGHT_ARM,
+    view: "anterior",
+    measures: [],
+    before: claw("clawed"),
+    steps: () => [claw("cut")],
+    after: claw("lasso"),
+    stepLabels: ["浅指屈筋腱を滑車の先で切る", "腱を A1 滑車に巻いて引き、自分に縫い付ける"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "関節の角度と、手術のあとの形 (MP 関節 16°)", "腱と滑車の通り道・太さと、縫う位置。切り離した腱の先は描いていない"],
+    en: {
+      name: "Zancolli lasso procedure for claw hand (left)",
+      summary: "The superficial flexor tendon is cut, looped around the A1 pulley at the base of the finger and sewn to itself. It pulls the MCP joint into flexion and stops the hyperextension, so the extensors can straighten the joints beyond. The left hand is seen obliquely from the ulnar side.",
+      points: [
+        "It suits a hand with supple joints in which the PIP joints straighten in the Bouvier test",
+        "Here the ring and little fingers are each corrected with their own tendon. One tendon may also be split into four for all the fingers",
+        "The tendon is sutured under tension with the MCP joints bent; one report used 60°. The hand is then immobilized for about 4 weeks",
+        "Compared with a four-tail transfer into the lateral bands, it is reported to correct the claw less well but to restore grip better",
+        "Pinch does not recover, so another transfer is added if needed",
+      ],
+      steps: ["Cut the superficial flexor tendon beyond the pulley", "Loop it around the A1 pulley, tension it and sew it to itself"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The joint angles and the posture after surgery (MCP 16°)", "The course and size of the tendons and pulleys, and where they are sutured. The cut distal end is not drawn"],
     },
   },
 ];

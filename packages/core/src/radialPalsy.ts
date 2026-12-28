@@ -65,13 +65,15 @@ export function handPosture(side: Side, m: Posture): FractureSpec[] {
 
 /** 2 つの状態の間の手の形。角度を補って骨を置き直す (位置をまっすぐ補うと、指が手から離れて見えるため) */
 export function handBetween(from: SceneSpec, to: SceneSpec, t: number): FractureSpec[] {
-  const at = (s: SceneSpec) => s.jointLigaments?.find((x) => x.kind === "radialPalsy" || x.kind === "volkmann");
+  const at = (s: SceneSpec) => s.jointLigaments?.find((x) => x.kind === "radialPalsy" || x.kind === "volkmann" || x.kind === "clawHand");
   const [a, b] = [at(from), at(to)];
   if (!a?.posture || !b?.posture) return [];
   const [p, q] = [a.posture, b.posture];
   const mix = (x = 0, y = 0) => x + (y - x) * t;
   const distal = p.pip === undefined && q.pip === undefined ? {} : { pip: mix(p.pip, q.pip), dip: mix(p.dip, q.dip) };
-  return handPosture(a.side, { wrist: mix(p.wrist, q.wrist), mp: mix(p.mp, q.mp), ...distal });
+  const all = handPosture(a.side, { wrist: mix(p.wrist, q.wrist), mp: mix(p.mp, q.mp), ...distal });
+  // 鷲手で動くのは環指と小指だけ
+  return a.kind === "clawHand" ? all.filter((f) => f.bone === `finger4_${a.side}` || f.bone === `finger5_${a.side}`) : all;
 }
 
 interface Guided extends FlexorPoint {
