@@ -126,6 +126,7 @@ export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   vertebral_artery: ["Vertebral artery", "椎骨動脈"],
   trachea: ["Trachea", "気管"],
   ribs: ["Loose rib segments", "浮いた肋骨の部分"],
+  sternum: ["Lower fragment of the sternum", "胸骨の下の骨片"],
   // 骨盤・股関節・大腿
   "hip-cartilage": ["Cartilage of the socket", "臼蓋の軟骨"],
   "hip-femur-spurs": SPUR,

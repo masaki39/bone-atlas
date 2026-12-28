@@ -12,6 +12,7 @@ import type { CamptodactylyStage } from "./camptodactyly";
 import type { MacrodactylyStage } from "./macrodactyly";
 import type { FemoralCutaneousStage } from "./lateralFemoralCutaneous";
 import type { FlailSpec } from "./flail";
+import type { SternumSpec } from "./sternum";
 import type { ScmId, TorticollisSpec } from "./torticollis";
 import type { GlomusStage } from "./glomusTumor";
 import type { ConstrictionStage } from "./constrictionRing";
@@ -357,6 +358,8 @@ export interface SoftTissueSpec {
   ribResection?: Side;
   /** 動揺胸郭。左の第4〜7肋骨を 2 か所で折る (structures に ribs が要る) */
   flail?: FlailSpec;
+  /** 胸骨体の骨折 (structures に sternum が要る) */
+  sternum?: SternumSpec;
   /** 筋性斜頸の、縮んだ胸鎖乳突筋 (structures にその側の sternocleidomastoid が要る) */
   torticollis?: TorticollisSpec;
   /** 麻痺して薄く色のあせた筋として描く構造 */
