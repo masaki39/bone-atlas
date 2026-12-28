@@ -1697,6 +1697,13 @@ export function ankleFracture(side: Side, m: { external?: number; valgus?: numbe
   ];
 }
 
+/** 腓骨の髄内釘 (左の骨の atlas 座標)。外果の先から骨幹まで通る点、半径 (外果・骨幹)、前から後ろへ入れる横止めスクリュー。推定 */
+export const FIBULAR_NAIL = {
+  path: [[97, -835, -23], [97, -821, -18.5], [95.5, -809, -18.5], [95.5, -790, -18], [96, -765, -18.8], [97, -735, -19], [98, -700, -19.3]] as Vec3[],
+  radius: { end: 3, shaft: 1.8 },
+  locks: [[[96.5, -819, -5.5], [96.5, -819, -28.5]], [[95.5, -807, -7.5], [95.5, -807, -27.5]]] as [Vec3, Vec3][],
+};
+
 /** 内果は折れず、三角靱帯が切れた足関節の骨折 (外果だけの骨折)。足と外果の下の骨片が、距骨といっしょに外側へずれる */
 export function bimalleolarEquivalent(side: Side, m: Parameters<typeof ankleFracture>[1] = {}): FractureSpec[] {
   const [, ...rest] = ankleFracture(side, m);

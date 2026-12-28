@@ -250,6 +250,7 @@ export const LEGEND_COLORS: Record<string, string> = {
   "femoral-metastasis": "femoralMetastasis:9b4d96",
   "prophylactic-femoral-nailing": "femoralMetastasis:9b4d96",
   "transfemoral-amputation": "adductorMagnus:a8483f adductorMagnus:d8705c adductorMagnus:7fb6d6",
+  "acetabular-rim-trimming": "hipLabrum:7fb6d6 hipLabrumAnchors:e9e4d3",
   "high-tibial-osteotomy": "cutline:ff4d4f",
   "distal-femoral-osteotomy": "cutline:ff4d4f",
   "fraser-classification": "bone:e9b949 bone:d9534f",

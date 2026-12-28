@@ -61,7 +61,7 @@ describe("文献と照らした記録 (docs/sources.md) と症例のひも付け
 });
 
 /** PMC の公開データに書誌情報がないもの */
-const NO_CITATION = "PMC3048241 PMC3048639 PMC4363805 PMC4709312 PMC6919349".split(" ");
+const NO_CITATION = "PMC3048241 PMC3048639 PMC4363805 PMC4709312 PMC5014816 PMC6919349".split(" ");
 
 /** 行のない症例はない。足した症例には必ず行を書く */
 const MISSING: string[] = [];

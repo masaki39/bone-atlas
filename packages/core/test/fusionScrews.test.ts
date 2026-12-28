@@ -1,7 +1,8 @@
 import { expect, it } from "vitest";
 import { fromLocal } from "../src/anatomy";
-import { AKIN_SCREW, DORSAL_BRIDGE_PLATE, limbAxes, RETROGRADE_NAIL, SCARF_SCREWS, SHOULDER_FUSION_SCREWS, WRIST_FIXATOR } from "../src/fracture";
+import { AKIN_SCREW, DORSAL_BRIDGE_PLATE, FIBULAR_NAIL, limbAxes, RETROGRADE_NAIL, SCARF_SCREWS, SHOULDER_FUSION_SCREWS, WRIST_FIXATOR } from "../src/fracture";
 import type { Vec3 } from "../src/types";
+import { SHORT_HUMERAL_NAIL_LOCKS } from "../src/humeralNail";
 import { atlas, geometry, signedDepth } from "./helpers";
 
 const along = ([a, b]: Vec3[], t: number) => a.map((v, k) => v + (b[k] - v) * t) as Vec3;
@@ -38,4 +39,15 @@ it("dorsal bridge plate: every screw crosses its bone from the back", () => {
     const inside = [0.1, 0.2, 0.3, 0.4].map((t) => signedDepth(geometry(`${bone}_L`), along([tip, entry], t) as [number, number, number]));
     expect(Math.max(...inside)).toBeGreaterThan(2);
   }
+});
+
+it("fibular nail: the nail and its locking screws stay in the fibula", () => {
+  const g = geometry("fibula_L");
+  for (const p of FIBULAR_NAIL.path.slice(1)) expect(signedDepth(g, p)).toBeGreaterThan(FIBULAR_NAIL.radius.shaft);
+  for (const s of FIBULAR_NAIL.locks) for (const t of [0.3, 0.6, 0.95]) expect(signedDepth(g, along(s, t))).toBeGreaterThan(0);
+});
+
+it("short humeral nail: the head screws stop short of the joint surface", () => {
+  const f = limbAxes(atlas, "humerus_L")!;
+  for (const s of SHORT_HUMERAL_NAIL_LOCKS.proximal) expect(signedDepth(geometry("humerus_L"), fromLocal(f, s[1]))).toBeGreaterThan(3);
 });
