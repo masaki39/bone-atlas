@@ -313,6 +313,8 @@ const watanabe = (type: "none" | "complete" | "incomplete" | "wrisberg"): SceneS
 /** 内側半月板の裂け方の型。水平の裂け目の口が見えるよう、前の上から見る */
 const tearPattern = (tear: MeniscalTear): SceneSpec => ({ soft: none, pitch: -52, heading: 25, jointLigaments: [{ kind: "menisci", side: "L", tear }] });
 /** 外側円板状半月 (左) */
+const transplant = (graft: "absent" | "placed"): SceneSpec => ({ soft: none, pitch: -52, heading: 25, jointLigaments: [{ kind: "menisci", side: "L", graft }] });
+const TRANSPLANT_TUNNELS = { kind: "meniscalTunnels" as const, side: "L" as const };
 const discoid: SceneSpec = { soft: none, jointLigaments: [{ kind: "menisci", side: "L", swollen: true }] };
 /** 内側半月板の後根断裂 (左) */
 const rootTorn: SceneSpec = { soft: none, jointLigaments: [{ kind: "menisci", side: "L", retracted: true }] };
@@ -6804,6 +6806,48 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Infected",
       afterLabel: "Fused",
       assumptions: [STEP_ASSUMPTION_EN, "How much the leg shortens (20 mm). The bone loss is often larger", "The foot stays in place in the drawing and the femur is lowered instead", "The thickness (11 mm) and length of the nail and the position of the locking screws", "The patella is left in place. In practice it may be removed or used as graft"],
+    },
+  },
+  {
+    id: "meniscal-transplantation",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "内側半月板の同種移植 (左)",
+    name_en: "Medial meniscal allograft transplantation (left)",
+    summary: "切除で半月板をほとんど失った膝に、提供者の半月板 (緑) を移す。前角と後角に付けた骨栓を脛骨の骨孔にはめ、まわりを残った縁に縫う。大腿骨を外し、左の脛骨を前の上から見た図 (左が内側)。",
+    points: [
+      "半月板を失ったあとに、その側の痛みが続く、比較的若い人が対象。軟骨の傷みが軽いことが望ましい",
+      "脚の並びのずれや靱帯のゆるみがあれば、一緒に直す",
+      "端の留め方は、骨栓のほか、2 つの端を 1 つの骨でつないだまま溝にはめる方法や、糸だけで留める方法がある",
+      "10 年以上みた研究のまとめでは、移植した半月板が残っている割合は 10 年で 73.5%、15 年で 60.3%",
+    ],
+    groups: GROUPS,
+    zoom: 1.4,
+    focus: ["meniscus_medial2_L", "meniscus_medial5_L", "meniscus_medial8_L", "meniscus_medial11_L"],
+    hidden: MENISCUS_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: transplant("absent"),
+    after: { ...transplant("placed"), implants: [TRANSPLANT_TUNNELS, { kind: "meniscalPlugs", side: "L" }, { kind: "meniscalGraftSutures", side: "L" }] },
+    steps: (before, after) => [{ ...before, implants: [TRANSPLANT_TUNNELS] }, { ...after, implants: after.implants!.slice(0, 2) }],
+    stepLabels: ["残った縁を整え、前角と後角の付着部に骨孔をあける", "移植する半月板を入れ、両端の骨栓を骨孔にはめる", "まわりを、残った縁と関節包に縫う"],
+    beforeLabel: "半月板を失った状態",
+    afterLabel: "移植後",
+    assumptions: [STEP_ASSUMPTION, "残った縁の幅", "骨栓と骨孔の太さ・深さ、糸の本数と位置", "移植する半月板は、もとの半月板と同じ形で描いた。実際は大きさの合うものを選ぶ", "実際は小さな切開と関節鏡で行う"],
+    en: {
+      name: "Medial meniscal allograft transplantation (left)",
+      summary: "A donor meniscus (green) is placed in a knee that has lost most of its own to resection. Bone plugs on the front and back horns fit into tunnels in the tibia, and the edge is sewn to the remaining rim. The femur is removed and the left tibia is seen from the front and above (the inner side is on the left).",
+      points: [
+        "It is for fairly young people who keep having pain on that side after losing the meniscus, preferably with little cartilage damage",
+        "Malalignment or ligament laxity is corrected as well",
+        "The ends can also be fixed with a single bridge of bone in a trough, or with sutures alone",
+        "In a review of studies with at least 10 years of follow-up, 73.5% of the grafts survived at 10 years and 60.3% at 15 years",
+      ],
+      steps: ["Trim the remaining rim and drill tunnels at the front and back horn attachments", "Bring in the graft and fit its two bone plugs into the tunnels", "Sew the edge to the remaining rim and capsule"],
+      beforeLabel: "Meniscus lost",
+      afterLabel: "Transplanted",
+      assumptions: [STEP_ASSUMPTION_EN, "The width of the remaining rim", "The width and depth of the plugs and tunnels and the number and position of the sutures", "The graft has the shape of the original meniscus. In practice one of matching size is chosen", "The operation is done through small incisions with an arthroscope"],
     },
   },
 ];

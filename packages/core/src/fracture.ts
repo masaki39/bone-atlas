@@ -3345,6 +3345,29 @@ export function halluxValgus(side: Side, m: { adduction?: number; valgus?: numbe
   ];
 }
 
+/** 母趾の基節骨の楔状骨切り (エーキン法。座標系 heel)。基部寄りの面の向き・外側に残す支点・閉じる角度 (度)。推定 */
+const AKIN = { axis: normalize([-0.112, -0.139, 0.984]), hinge: [-58.3, -37.5, 134.4] as Local, angle: 9 };
+/** エーキン骨切りを留めるスクリュー [基部の内側の入口, 遠位の先] (踵の座標系)。推定 */
+export const AKIN_SCREW: [Local, Local] = [[-71.8, -36.6, 127.6], [-62.8, -38.4, 140.4]];
+/** 中足骨の遠位骨切りを終えた外反母趾に加えるエーキン骨切り。uncut: 趾の傾きが残った状態、cut: くさび形に骨を取る、closed: 閉じる */
+export function akinOsteotomy(side: Side, stage: "uncut" | "cut" | "closed"): FractureSpec[] {
+  const lean = 3;
+  const posed = halluxValgus(side, { adduction: 8, valgus: lean, slide: 5.5, eminence: true });
+  if (stage === "uncut") return posed;
+  const { axis, hinge, angle } = AKIN;
+  const wide = Math.tan((angle * Math.PI) / 180);
+  const far = normalize([axis[0] + 0.99 * wide, axis[1], axis[2] + 0.113 * wide]);
+  const [near, distal]: CutPlane[] = [{ n: axis, k: dot(axis, hinge) }, { n: far, k: dot(far, hinge) }];
+  return posed.map((s) => {
+    if (s.bone !== `toe1_${side}`) return s;
+    const toe = s.fragments[0];
+    const [t, l, a] = [(lean * Math.PI) / 180, hinge[0] - toe.pivot![0], hinge[2] - toe.pivot![2]];
+    const at: Local = [toe.pivot![0] + l * Math.cos(t) + a * Math.sin(t), hinge[1], toe.pivot![2] + a * Math.cos(t) - l * Math.sin(t)];
+    const shift = at.map((v, i) => v + toe.shift![i] - hinge[i]) as Local;
+    return { ...s, fragments: [{ planes: [distal], pivot: hinge, rotate: [0, lean - (stage === "closed" ? angle : 0), 0], shift }, { ...toe, planes: [near], removed: true }, toe] };
+  });
+}
+
 /** 第1足根中足関節の固定 (ラピダス法)。関節面から削る厚さ (mm) と、関節の軸 (近位から遠位)。推定 */
 const TMT1_AXIS: Local = [-0.32, -0.37, 0.872];
 const TMT1_TRIM = 2.3;
@@ -6499,6 +6522,17 @@ export function fusedKneeFemur(side: Side): FractureSpec {
   const shift = KNEE_AXES[1].map((v) => -v * KNEE_FUSION_SHORTENING) as Local;
   return { ...open, fragments: open.fragments.map((x) => ({ ...x, shift })) };
 }
+
+/**
+ * 腕神経叢麻痺でゆるんだ肩と、肩関節固定術 (座標系 humerus)。flail: 骨頭が重みで下がる、fused: 屈曲・外転・内旋 30° ずつで関節窩に押し当てる。
+ * 下がる量と、関節窩へ寄せる量は推定
+ */
+export function shoulderFusion(side: Side, stage: "flail" | "fused"): FractureSpec {
+  const move: FragmentSpec = stage === "flail" ? { planes: [], shift: [1, -14, 0] } : { planes: [], pivot: [0, 0, 0], rotate: [-30, -30, 30], shift: [-2.5, 1.5, 0] };
+  return { bone: `humerus_${side}`, fragments: [move] };
+}
+/** 肩関節固定のスクリュー [外側の入口, 先] (座標系 glenoid)。1〜3 は骨頭から関節窩へ、4 は肩峰から骨頭へ。推定 */
+export const SHOULDER_FUSION_SCREWS: [Local, Local][] = [[[42, 9, 0], [-20, 6, -2]], [[43, -4, 5], [-14, -4, 1]], [[43, -3, -6], [-18, 0, -5]], [[24, 42, 2], [20, 2, 0]]];
 
 export type TileType = "A" | "B1" | "B2" | "B3" | "C1" | "C2" | "C3";
 /** Tile 分類の図の色: 回旋だけ不安定な半骨盤と、上下にも不安定な半骨盤 */

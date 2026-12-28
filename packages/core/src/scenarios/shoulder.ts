@@ -1,4 +1,4 @@
-import { robinsonFracture, type RobinsonType } from "../fracture";
+import { robinsonFracture, type RobinsonType, shoulderFusion } from "../fracture";
 import { ao12Fracture, type AoShaftType } from "../fracture";
 import { CUFF_Z, type EllmanType, type GoutallierStage } from "../crossSection";
 import { samilsonShoulder, type SamilsonGrade } from "../fracture";
@@ -230,6 +230,7 @@ const MASSIVE_FOCUS = ["infraspinatus2_L", "infraspinatus10_L", "acromion_inferi
 /** Hill–Sachs 損傷 (左) と棘下筋。うしろ外側から見る */
 const hillSachs = (filled = false): SceneSpec => ({ soft: none, showResected: false, heading: -15, fractures: [shoulderDislocation("L", { hillSachs: true })], jointLigaments: [{ kind: "infraspinatus", side: "L", clear: true, ...(filled && { moved: true }) }] });
 const HILL_FOCUS = ["infraspinatus7_L", "infraspinatus10_L", "humeral_head_screw5_L"];
+const ARTHRODESIS_FOCUS = ["glenoid_plate1_L", "acromion_inferior_L", "greater_tuberosity_L", "humeral_plate6_L", "cc_coracoid_top_L"];
 /** 浜田分類 (左) */
 const walch = (type?: WalchType): SceneSpec => ({ soft: none, ...(type && { fractures: walchGlenoid("L", type) }) });
 const hamada = (grade: HamadaGrade): SceneSpec => ({ ...JOINT, overlays: ["acromiohumeralL"], fractures: hamadaShoulder("L", grade) });
@@ -3990,6 +3991,90 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Filled",
       assumptions: [STEP_ASSUMPTION_EN, "The position and size of the dent and how deep the tendon sinks", "The number (two), position and length of the anchors and the path of the sutures", "The Bankart repair done at the same time and the capsule are not drawn"],
+    },
+  },
+  {
+    id: "shoulder-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "shoulder",
+    name_ja: "肩関節固定術 (腕神経叢麻痺、左)",
+    name_en: "Shoulder arthrodesis for brachial plexus palsy (left)",
+    summary: "肩を動かす筋が麻痺して腕がぶら下がった肩を、使いやすい向きで固める。軟骨を取り除いた骨頭を関節窩と肩峰に押し当て、太いスクリューで留める。固めたあとは、肩甲骨の動きで腕を上げる。",
+    points: [
+      "腕神経叢麻痺のほか、治まらない感染、人工関節を入れられない肩で選ぶ。肩甲骨を動かす筋 (僧帽筋・前鋸筋など) が働くことが条件",
+      "向きは、屈曲・外転・内旋を 30° ずつとするのが多い。報告には屈曲 15〜40°、外転 15〜60°、内旋 0〜50° の幅がある",
+      "手術のあと、腕は平均で前へ 61°、横へ 56° 上がり、69% の人が手を口へ運べた",
+      "合併症は 28%。骨の付きが遅い・付かないものがいちばん多い",
+      "別の総説 (17 研究、316 人) では、骨が付いたのは 88.7%、付くまで平均 3.9 か月",
+    ],
+    groups: GROUPS,
+    focus: ARTHRODESIS_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, fractures: [shoulderFusion("L", "flail")] },
+    after: { soft: none, fractures: [shoulderFusion("L", "fused")], ghost: ["scapula_L", "humerus_L"], implants: ([1, 2, 3, 4] as const).map((index) => ({ kind: "shoulderFusionScrew", side: "L", index })) },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }],
+    stepLabels: ["軟骨を取り除き、屈曲・外転・内旋 30° ずつの向きで骨頭を関節窩に押し当てる", "骨頭から関節窩へ、肩峰から骨頭へ、太いスクリューで留める"],
+    beforeLabel: "麻痺した肩",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "麻痺で骨頭が下がる量 (14 mm)", "スクリューの本数 (4 本)・向き・長さ。肩甲棘から上腕骨へ曲げたプレートを当てる方法も多い", "取り除く軟骨と、足す移植骨は描いていない", "腕の向きは肩甲骨に対する角度で描いた"],
+    en: {
+      name: "Shoulder arthrodesis for brachial plexus palsy (left)",
+      summary: "A shoulder that hangs because its muscles are paralyzed is fused in a useful position. The cartilage is removed, the humeral head is pressed against the socket and the acromion, and thick screws hold it. Afterwards the arm is raised by moving the shoulder blade.",
+      points: [
+        "It is chosen for brachial plexus palsy, infection that does not settle, and shoulders in which a replacement is not possible. The muscles that move the shoulder blade, such as the trapezius and serratus anterior, must work",
+        "30° each of flexion, abduction and internal rotation is the usual position. Reports range over 15° to 40° of flexion, 15° to 60° of abduction and 0° to 50° of internal rotation",
+        "After surgery the arm rose 61° forward and 56° to the side on average, and 69% could bring the hand to the mouth",
+        "Complications occurred in 28%, most often delayed union or nonunion",
+        "In another review (17 studies, 316 patients) 88.7% fused, after 3.9 months on average",
+      ],
+      steps: ["Remove the cartilage and press the head against the socket in 30° each of flexion, abduction and internal rotation", "Fix with thick screws from the head into the socket and from the acromion into the head"],
+      beforeLabel: "Paralyzed shoulder",
+      afterLabel: "Fused",
+      assumptions: [STEP_ASSUMPTION_EN, "How far the paralyzed head drops (14 mm)", "The number (four), direction and length of the screws. A plate bent from the scapular spine onto the humerus is also common", "The cartilage removed and the bone graft added are not drawn", "The position of the arm is drawn relative to the shoulder blade"],
+    },
+  },
+  {
+    id: "clavicle-elastic-nailing",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "鎖骨骨幹部骨折の弾性髄内釘 (左)",
+    name_en: "Elastic nailing of a midshaft clavicle fracture (left)",
+    summary: "鎖骨の内側の端の前に小さな孔をあけ、しなるチタンの釘を髄腔に通して、骨折をまたいで外側まで進める。骨折部を大きく開かずに固定できる。",
+    points: [
+      "ずれが大きくて、砕けていない中央 1/3 の骨折に向く。砕けた骨折では長さを保ちにくい",
+      "プレートと比べた試験のまとめ (10 試験) では、肩の働きと治療の失敗に差がなく、感染はプレートのほうが多かった",
+      "別のまとめでも、骨の付く割合と肩の働きは同じくらいだった",
+      "内側の端で釘の先が皮膚に当たって痛むことがあり、骨が付いたあとに抜くことが多い",
+    ],
+    groups: GROUPS,
+    focus: CLAVICLE_FOCUS,
+    zoom: 1.4,
+    view: "anterior",
+    measures: [],
+    before: clavicleBroken,
+    after: { fractures: clavicleShaftFracture("L"), soft: none, implants: [{ kind: "clavicleNail", side: "L" }], ghost: ["clavicle_L"] },
+    steps: (_, after) => [{ ...after, implants: [], ghost: [] }],
+    stepLabels: ["肩を持ち上げ、鎖骨の長さと並びを戻す", "内側の端の前の孔から、しなる釘を外側の骨片まで進める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "釘の太さ (2.8 mm)・通り道・長さと、入れる孔の位置"],
+    en: {
+      name: "Elastic nailing of a midshaft clavicle fracture (left)",
+      summary: "A small hole is made in the front of the inner end of the clavicle, and a flexible titanium nail is passed along the canal, across the fracture and into the outer fragment. The fracture need not be opened widely.",
+      points: [
+        "It suits displaced middle-third fractures that are not comminuted. It does not keep the length of a comminuted fracture well",
+        "In a pooled analysis of 10 trials against plating, function and treatment failure did not differ, and infection was more common with plates",
+        "Another pooled analysis also found similar union rates and shoulder function",
+        "The end of the nail can irritate the skin at the inner end, and it is often removed after union",
+      ],
+      steps: ["Lift the shoulder and restore the length and alignment of the clavicle", "Advance the flexible nail from a hole in the front of the inner end into the outer fragment"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement", "The thickness (2.8 mm), path and length of the nail and the position of the entry hole"],
     },
   },
 ];
