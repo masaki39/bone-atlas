@@ -18,6 +18,7 @@ import { caseSheet } from "@/lib/media";
 import { creditText, SITE, SITE_NAME } from "@/lib/site";
 import { casePath, formatPhase, readCaseUrl, readLocation, writeCaseUrl, DATA_PAGE, dataPath } from "@/lib/caseUrl";
 import { useLocale } from "@/lib/i18n";
+import { slidesFile } from "@/lib/media";
 
 const ALL_GROUPS = ["pelvis", "femur", "leg", "foot", "shoulder", "forearm", "hand", "lumbar", "thoracic", "cervical"];
 const PLAY_MS = 3000;
@@ -662,6 +663,12 @@ export function Cases() {
                       <button disabled={!viewer || saving !== null} onClick={onSaveSheet} title={t("Every stage side by side in one 16:9 picture", "すべての段階を 16:9 の 1 枚に並べる")}>
                         <Icon name="sheet" /> {s.classification ? t("Save all types in one", "全部の型を 1 枚に") : steps ? t("Save all steps in one", "全部の手順を 1 枚に") : t("Save before and after in one", "前後を 1 枚に")}
                       </button>
+                    </section>
+                    <section>
+                      <h3>{t("Slides (PowerPoint)", "スライド (PowerPoint)")}</h3>
+                      <a className="save-link" href={`/media/${s.id}/${slidesFile(locale)}`} download title={t("The summary, a slide for each stage and the key points. The text can be edited", "説明・段階ごとの図・要点のスライド。文字は後から直せる")}>
+                        <Icon name="slides" /> {t("Download the slides", "スライドをダウンロード")}
+                      </a>
                     </section>
                     <section>
                       <h3>{t("3D model (GLB)", "3D モデル (GLB)")}</h3>

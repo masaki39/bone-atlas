@@ -7,6 +7,10 @@ const STORE = "https://raw.githubusercontent.com/masaki39/bone-atlas/refs/media/
 /** 動画の時間割 (秒)。tools/media.mjs の HOLD と MOVE と同じにする (test/media.test.ts が確かめる) */
 export const VIDEO = { hold: 1.2, move: 2 };
 
+/** PowerPoint のファイル。画像と違い、取りに来たときに画像から組み立てる (lib/slides.ts) */
+export const slidesFile = (locale: "en" | "ja") => (locale === "ja" ? "slides.ja.pptx" : "slides.pptx");
+export const caseSlidesUrl = (site: string, id: string) => both(`${site}/media/${id}`, "slides", "pptx");
+
 const NAME = /^(?:(?:before|after|\d{1,2}(?:\.\d)?)(?:-clear)?(?:\.ja)?\.png|all(?:\.ja)?\.png|animation(?:\.ja)?\.mp4)$/;
 
 /** 配ってよいファイルなら、置き場の URL を先に試す順に返す。日本語のものは文字が入る症例にしかないので、なければ英語のものを使う */

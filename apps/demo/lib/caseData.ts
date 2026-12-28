@@ -5,15 +5,9 @@ import { stageMeasures } from "bone-atlas/three";
 import { about } from "@/lib/caseIndex";
 import { casePath, dataPath } from "@/lib/caseUrl";
 import { embedCode, ogImage } from "@/lib/cases";
-import { caseSheet, caseVideo, stageImages } from "@/lib/media";
-import { type Reference, parseReferences } from "@/lib/references";
+import { caseSheet, caseSlidesUrl, caseVideo, stageImages } from "@/lib/media";
+import { referencesOf } from "@/lib/caseReferences";
 import { SITE } from "@/lib/site";
-import citations from "@/lib/citations.json";
-
-let references: Map<string, Reference[]> | undefined;
-/** 文献と照らした記録。ビルドのときに docs/sources.md と英訳を読む (ページは静的なので、公開後には読まない) */
-const referencesOf = (id: string) => (references ??= parseReferences(doc("sources.md"), citations, JSON.parse(doc("sources.en.json")))).get(id) ?? [];
-const doc = (name: string) => readFileSync(path.join(process.cwd(), "../../docs", name), "utf8");
 
 let atlas: Atlas | undefined;
 const asset = (name: string) => JSON.parse(readFileSync(path.join(process.cwd(), "../../assets", name), "utf8"));
@@ -35,6 +29,7 @@ export function caseData(s: Scenario) {
     embed: embedCode(s.id),
     stages: stages.map((x) => ({ ...x, url: `${url}?phase=${x.phase}`, ...stageImages(SITE, s.id, x.phase) })),
     allStagesImage: caseSheet(SITE, s.id),
+    slidesFile: caseSlidesUrl(SITE, s.id),
     video: caseVideo(SITE, s.id, stages.map((x) => x.phase)),
     references: referencesOf(s.id),
     related: related.map(link),

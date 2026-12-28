@@ -9,6 +9,7 @@ const PATHS = {
   save: <path d="M12 3.5v11.5M7 10.5l5 5 5-5M4 20.5h16" />,
   image: <><rect x="3" y="4.5" width="18" height="15" rx="2" /><circle cx="8.5" cy="10" r="1.5" /><path d="M4 18l5.5-5 3.5 3 3-2.5 4.5 4" /></>,
   sheet: <><rect x="3" y="4.5" width="18" height="15" rx="2" /><path d="M12 4.5v15M3 12h18" /></>,
+  slides: <><rect x="3" y="4" width="18" height="12" rx="1.5" /><path d="M12 16v4M8 20.5h8" /></>,
   model: <><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /><path d="M4 7.5l8 4.5 8-4.5M12 12v9" /></>,
   video: <><rect x="2.5" y="6" width="13" height="12" rx="2" /><path d="M15.5 10.5l6-3.5v10l-6-3.5" /></>,
   copy: <><rect x="8.5" y="8.5" width="12" height="12" rx="2" /><path d="M15.5 5.5v-2h-12v12h2" /></>,
