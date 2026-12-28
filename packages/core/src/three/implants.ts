@@ -1,6 +1,7 @@
 import { BONE_DEFECT, LAPIDUS_SCREWS, PIP_WIRE, SLING_END } from "../fracture";
 import { type EnnekingStage, ennekingStageSection } from "../ennekingStage";
 import { type EnnekingMargin, ennekingSection } from "../ennekingMargin";
+import { CALF_X, calfSection, type CalfStage } from "../calfStrain";
 import { MOREL_Z, type MorelStage, morelSection } from "../morelLavallee";
 import { HEALING_Z, type HealingStage, healingSection } from "../fractureHealing";
 import { type LodwickType, lodwickSection } from "../lodwick";
@@ -577,6 +578,10 @@ export class Implants {
     cutLine: new THREE.MeshStandardMaterial({ color: 0xd81e2c, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -600 }),
     reactiveZone: new THREE.MeshStandardMaterial({ color: 0xf0a24a, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -200 }),
     sectionMuscle: new THREE.MeshStandardMaterial({ color: 0xa8615a, roughness: 0.85 }),
+    deepMuscle: new THREE.MeshStandardMaterial({ color: 0x7c4a50, roughness: 0.85 }),
+    muscleEdema: new THREE.MeshStandardMaterial({ color: 0xf0a860, roughness: 0.8 }),
+    muscleBlood: new THREE.MeshStandardMaterial({ color: 0xc8141f, roughness: 0.6 }),
+    muscleFiber: new THREE.MeshStandardMaterial({ color: 0xd99a90, roughness: 0.8 }),
     degloveFluid: new THREE.MeshStandardMaterial({ color: 0x7d2328, roughness: 0.5 }),
     pseudocapsule: new THREE.MeshStandardMaterial({ color: 0x8c6bb0, roughness: 0.8 }),
     skinBand: new THREE.MeshStandardMaterial({ color: 0xe8b591, roughness: 0.8 }),
@@ -1624,6 +1629,8 @@ export class Implants {
         return this.addDiscSection(ctx, spec.shape);
       case "campanacciSection":
         return this.addCampanacciSection(ctx, spec.grade);
+      case "calfSection":
+        return this.addCalfSection(ctx, spec.stage);
       case "morelSection":
         return this.addMorelSection(ctx, spec.stage);
       case "healingSection":
@@ -5740,6 +5747,22 @@ export class Implants {
       { shapes: [...s.cortex, ...s.rim].map(down), material: this.materials.corticalBand },
       { shapes: s.tumor.length ? [down(s.tumor)] : [], material: this.materials.tumorFlat },
     ], 0.04);
+  }
+
+  /** ふくらはぎの矢状断に、筋と腱と、肉離れの血腫を描く */
+  private addCalfSection(ctx: SceneContext, stage: CalfStage): void {
+    const s = calfSection(stage);
+    const back = (p: Point2[]) => p.map(([z, y]): Point2 => [-z, -y]);
+    this.addPlanar(ctx, "tibia_L", "calf-section", new THREE.Vector3(CALF_X, 0, 0), [new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, -1, 0)], [
+      { shapes: s.deep.map(back), material: this.materials.deepMuscle },
+      { shapes: s.muscle.map(back), material: this.materials.sectionMuscle },
+      { shapes: s.edema.map(back), material: this.materials.muscleEdema },
+      { shapes: s.fibers.map(back), material: this.materials.muscleFiber },
+      { shapes: s.fat.map(back), material: this.materials.fat },
+      { shapes: s.skin.map(back), material: this.materials.skinBand },
+      { shapes: s.hematoma.map(back), material: this.materials.muscleBlood },
+      { shapes: s.tendon.map(back), material: this.materials.corticalBand },
+    ], 0.12);
   }
 
   /** 股関節の外側の前額断に、皮下が筋膜からはがれた病変を描く。骨の外なので、層の間は広めにとる */

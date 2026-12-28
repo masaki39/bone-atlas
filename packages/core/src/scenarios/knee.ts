@@ -1,3 +1,4 @@
+import type { CalfStage } from "../calfStrain";
 import { legAmputation, rotationplasty, type LegAmputationLevel } from "../amputation";
 import { apexApophysitis } from "../fracture";
 import { expandedTibia, longBoneZones, type LongBoneZone } from "../boneLesions";
@@ -238,6 +239,8 @@ const GCT_BASE: SceneSpec = { soft: none, ghost: ["femur_L", "patella_L"], showR
 const enneking = (margin: EnnekingMargin): SceneSpec => ({ soft: none, implants: [{ kind: "ennekingSection", margin }] });
 /** 骨の肉腫の病期 (Enneking 分類)。同じ断面 */
 const ennekingStage = (stage: EnnekingStage): SceneSpec => ({ soft: none, implants: [{ kind: "ennekingStageSection", stage }] });
+/** 肉離れ (左のふくらはぎの矢状断) */
+const calf = (stage: CalfStage): SceneSpec => ({ soft: none, implants: [{ kind: "calfSection", stage }] });
 /** 骨の壊れ方の型 (Lodwick 分類)。Campanacci 分類と同じ断面に描く */
 const lodwick = (type: LodwickType): SceneSpec => ({ soft: none, implants: [{ kind: "lodwickSection", type }] });
 /** Campanacci 分類。前額断に皮質と腫瘍を描く */
@@ -7494,6 +7497,101 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After transfer",
       assumptions: [STEP_ASSUMPTION_EN, "The height of the patella (raised 32 mm from the original model) and the distance moved (14 mm)", "The length and slope of the cut, and the position and size of the screws"],
+    },
+  },
+  {
+    id: "tennis-leg",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "テニスレッグ (左、腓腹筋の内側頭の肉離れ)",
+    name_en: "Tennis leg (left, tear of the medial gastrocnemius)",
+    summary: "膝を伸ばして踏み込んだときに、ふくらはぎの腓腹筋の内側頭が、腱膜に移る所で切れる。血腫がヒラメ筋との間に広がる。左のふくらはぎを縦に切り、外側から見た模式図 (左が前)。",
+    points: [
+      "「後ろから蹴られた」ような急な痛みで始まる。テニスに限らず、走る・跳ぶ動きや、日常の動作でも起こる",
+      "141 人の超音波では、内側頭の断裂が 67%、断裂のない筋の間の液が 21%、足底筋腱の完全断裂は 1.4%",
+      "超音波で、切れた所と、腓腹筋とヒラメ筋の間の血腫を調べる",
+      "ふくらはぎの肉離れでは 6〜20% に深部静脈血栓を伴う。腫れが強いときや続くときは一緒に調べる",
+      "アキレス腱断裂と見分ける。腹ばいでふくらはぎをつかむと足首が動く (トンプソンテスト陰性)",
+      "ほとんどは手術をせず、安静・圧迫から始めて段階的に動かす。元の活動に戻るまで平均 39 日",
+    ],
+    groups: [...GROUPS, "foot"],
+    hidden: [...RIGHT_LEG, "fibula_L"],
+    focus: ["achilles2_L", "achilles5_L", "tibial_nail3_L"],
+    zoom: 1.25,
+    section: { landmark: "knee_center_L", plane: "sagittal", offset: -0.14, fill: true },
+    view: "left",
+    measures: [],
+    before: calf("normal"),
+    steps: () => [calf("grade2")],
+    after: calf("spread"),
+    stepLabels: ["筋と腱膜の境目で線維が切れる", "血腫が、ヒラメ筋との間に広がる"],
+    beforeLabel: "正常",
+    afterLabel: "血腫が広がる",
+    assumptions: [STEP_ASSUMPTION, "筋・腱・皮膚の形と厚さ (元のデータに筋がないので描いた)", "切れた位置と深さ、血腫の広がり", "内側頭の断面を、下腿の真ん中の断面に重ねて描いた"],
+    en: {
+      name: "Tennis leg (left, tear of the medial gastrocnemius)",
+      summary: "When pushing off with the knee straight, the medial head of the gastrocnemius tears where it joins the aponeurosis, and a hematoma spreads between it and the soleus. A schematic of the left calf cut lengthwise and seen from the outer side (front on the left).",
+      points: [
+        "It starts with sudden pain, as if kicked from behind. It is not limited to tennis and occurs in running, jumping and everyday movements",
+        "In an ultrasound study of 141 patients, 67% had a tear of the medial head, 21% had fluid between the muscles without a tear, and 1.4% had a complete plantaris rupture",
+        "Ultrasound shows the tear and the hematoma between the gastrocnemius and soleus",
+        "Deep vein thrombosis accompanies 6–20% of calf muscle injuries, so it is checked for when swelling is marked or persists",
+        "It is distinguished from Achilles tendon rupture: squeezing the calf still moves the ankle (negative Thompson test)",
+        "Most are treated without surgery, starting with rest and compression and then gradual loading. Return to previous activity takes 39 days on average",
+      ],
+      steps: ["Fibers tear where the muscle joins the aponeurosis", "The hematoma spreads between the muscle and the soleus"],
+      beforeLabel: "Normal",
+      afterLabel: "Spreading hematoma",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape and thickness of the muscles, tendon and skin (drawn, because the source data have no muscles)", "The site and depth of the tear and the extent of the hematoma", "The medial head is drawn onto a cut through the middle of the leg"],
+    },
+  },
+  {
+    id: "muscle-strain-grades",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "肉離れの重症度 (3 段階、左のふくらはぎ)",
+    name_en: "Grades of muscle strain (three grades, left calf)",
+    summary: "肉離れを、切れた線維の多さで 3 つに分ける。左のふくらはぎを縦に切り、腓腹筋の内側頭を例に、外側から見た模式図 (左が前)。",
+    points: [
+      "1 度 (軽症): 切れた線維はわずか。痛みはあるが、力と動きはほぼ保たれる。MRI ではむくみが主",
+      "2 度 (中等症): 線維の 10〜50% が切れる。しばらく歩けず、足首を動かす力が落ちる",
+      "3 度 (重症): 線維の 50〜100% が切れる。筋が縮み、へこみを触れることがある",
+      "復帰の目安は、軽症から中等症で 2〜6 週、重症で 6〜12 週",
+      "腱や腱膜まで切れていると長引く。腱膜の損傷があると、復帰が平均 8 日遅れた",
+      "British Athletics 分類 (0〜4 度) や Pedret 分類のように、切れた場所 (筋膜・筋腱移行部・腱) も合わせて見る方法が増えている",
+    ],
+    groups: [...GROUPS, "foot"],
+    hidden: [...RIGHT_LEG, "fibula_L"],
+    focus: ["achilles2_L", "achilles5_L", "tibial_nail3_L"],
+    zoom: 1.25,
+    section: { landmark: "knee_center_L", plane: "sagittal", offset: -0.14, fill: true },
+    view: "left",
+    measures: [],
+    classification: true,
+    before: calf("normal"),
+    steps: () => [calf("grade1"), calf("grade2")],
+    after: calf("grade3"),
+    stepLabels: ["1 度: わずかな線維の損傷とむくみ", "2 度: 一部が切れる", "3 度: 完全に切れて縮む"],
+    beforeLabel: "正常",
+    afterLabel: "3 度",
+    assumptions: [STEP_ASSUMPTION, "段階を並べて見せるための図で、順に進むという意味ではない", "筋・腱・皮膚の形と厚さ (元のデータに筋がないので描いた)", "切れた位置と深さ、むくみと血腫の大きさ、縮む量"],
+    en: {
+      name: "Grades of muscle strain (three grades, left calf)",
+      summary: "Muscle strains are divided into three grades by how many fibers are torn. A schematic using the medial gastrocnemius of the left calf, cut lengthwise and seen from the outer side (front on the left).",
+      points: [
+        "Grade 1 (mild): few fibers are torn. It hurts, but strength and motion are nearly normal. MRI mainly shows edema",
+        "Grade 2 (moderate): 10–50% of the fibers are torn. Walking is not possible for a time and ankle strength falls",
+        "Grade 3 (severe): 50–100% of the fibers are torn. The muscle retracts and a gap may be felt",
+        "Return takes about 2–6 weeks for mild to moderate and 6–12 weeks for severe injuries",
+        "Injury to the tendon or aponeurosis takes longer. Disruption of the aponeurosis delayed return by 8 days on average",
+        "Newer systems such as the British Athletics classification (grades 0–4) and the Pedret classification also record where the tear is (fascia, muscle–tendon junction or tendon)",
+      ],
+      steps: ["Grade 1: slight fiber damage and edema", "Grade 2: partial tear", "Grade 3: complete tear with retraction"],
+      beforeLabel: "Normal",
+      afterLabel: "Grade 3",
+      assumptions: [STEP_ASSUMPTION_EN, "The grades are shown side by side; they do not follow one another", "The shape and thickness of the muscles, tendon and skin (drawn, because the source data have no muscles)", "The site and depth of the tear, the size of the edema and hematoma, and the retraction"],
     },
   },
 ];
