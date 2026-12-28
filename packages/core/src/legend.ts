@@ -191,6 +191,7 @@ export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   medialTibialTray: PE,
   tibialCone: ["Porous metal cone", "多孔質の金属コーン"],
   campanacciSection: { f7f1e2: CORTEX },
+  healingSection: { f7f1e2: CORTEX, a83232: ["Hematoma", "血腫"], "8fc4e8": ["Soft callus (cartilage)", "軟らかい仮骨 (軟骨)"], e0a04c: ["Hard callus (woven bone)", "硬い仮骨 (線維骨)"], "9b4d96": ["Cutting cones", "カッティングコーン"] },
   lodwickSection: { f7f1e2: CORTEX, "9b4d96": ["Destroyed bone", "壊れた骨"] },
   ennekingSection: { a8615a: MUSCLE, f7f1e2: ["Cortex", "皮質"], f0a24a: ["Reactive zone", "反応層"], d81e2c: ["Line of the cut", "切る線"] },
   ennekingStageSection: { a8615a: MUSCLE, f7f1e2: ["Cortex", "皮質"], dcaee0: ["Low-grade tumor", "低悪性度の腫瘍"], "9b4d96": ["High-grade tumor", "高悪性度の腫瘍"] },

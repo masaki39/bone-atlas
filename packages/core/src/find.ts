@@ -86,6 +86,8 @@ export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
   [["eosinophilic granuloma", "langerhans", "ランゲルハンス", "好酸球性肉芽腫"], ["扁平椎"]],
   [["隅角解離", "椎体隅角解離", "anterior schmorl"], ["椎体辺縁分離"]],
   [["breastbone fracture", "胸骨の骨折", "sternum fracture"], ["胸骨骨折"]],
+  [["骨癒合", "bone healing", "bone union", "secondary healing", "indirect healing", "間接治癒", "二次性骨癒合", "callus", "仮骨"], ["骨折の治り方"]],
+  [["primary healing", "primary bone healing", "一次性骨癒合", "cutting cone", "絶対的安定性", "absolute stability"], ["直接治癒"]],
   [["patella baja", "patella infera", "膝蓋骨低位"], ["膝蓋骨の高さ", "伸展拘縮"]],
   [["patella alta", "膝蓋骨高位", "insall-salvati", "caton-deschamps", "caton"], ["膝蓋骨の高さ", "脛骨粗面の遠位"]],
   [["arthrofibrosis", "関節線維症"], ["伸展拘縮"]],
@@ -487,6 +489,8 @@ const LOOKS: ReadonlySet<string> = new Set<keyof SceneSpec>(["ghost", "overlays"
 
 /** 手術前の状態が疾患の状態と同じではないが、その疾患に行う手術 (手術 → 疾患)。 */
 const MORE_LINKS: Record<string, string[]> = {
+  "direct-bone-healing": ["fracture-healing"],
+  "femoral-shaft-nailing": ["fracture-healing"],
   "subtalar-arthroereisis": ["pediatric-flatfoot"],
   "hallux-mtp-arthrodesis": ["hallux-varus"],
   "supracondylar-pinning": ["floating-elbow"],

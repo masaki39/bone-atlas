@@ -1,3 +1,4 @@
+import { type HealingStage, healingBone } from "../fractureHealing";
 import { transientHipEdema } from "../fracture";
 import type { GrafType } from "../graf";
 import { ddhHip, type DdhGrade } from "../ddhGrades";
@@ -294,6 +295,9 @@ const CHILD_FOCUS = ["greater_trochanter_L", "femoral_head_apex_L", "lateral_epi
 const CHILD_PLATE: SceneSpec["implants"] = [{ kind: "growthPlate", side: "L", at: "femur" }];
 const childBroken: SceneSpec = { soft: none, fractures: [pediatricFemoralShaftFracture("L", { flexion: 12, abduction: 5, external: 10, shortening: 15, posterior: 10 })], implants: CHILD_PLATE };
 const CHILD_BONES = ["大人の骨の形で描いている。成長軟骨は平らな板とした (実際は波打つ)", "Drawn with adult bones. The growth plate is shown flat; in reality it undulates"];
+
+/** 骨折の治り方の模式図 (大腿骨の骨幹の縦断) */
+const healing = (stage: HealingStage, broken = false): SceneSpec => ({ soft: none, ...(broken && { fractures: [healingBone()], showResected: false }), implants: [{ kind: "healingSection", stage }] });
 
 export const HIP_SCENARIOS: ScenarioDef[] = [
   {
@@ -4604,6 +4608,100 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Marrow edema",
       assumptions: ["The extent of the edema. The real border is indistinct", "Blue marks edema on MRI, not the color on radiographs or to the eye"],
+    },
+  },
+  {
+    id: "fracture-healing",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "骨折の治り方 (仮骨ができる治癒、大腿骨の骨幹)",
+    name_en: "How a fracture heals (with callus, femoral shaft)",
+    summary: "骨折の多くは、仮骨という仮の骨でつながってから、元の形に作り直される (間接治癒)。左の大腿骨の骨幹を縦に切り、前から見た模式図。",
+    points: [
+      "炎症期: 折れた所に血腫ができる。炎症は 24 時間以内にいちばん強くなり、7 日ほどで収まる",
+      "軟らかい仮骨: 折れた端の間は軟骨でつながる。少し離れた骨膜の下では、軟骨を経ずに直接骨ができる",
+      "硬い仮骨: 軟骨が石灰化し、線維骨に置き換わる。橋渡しができると、体重を支えられるようになる",
+      "作り直し: 余分な仮骨が吸収されて層板骨になり、髄腔が戻る。3〜4 週で始まり、終わるまでに何年もかかる",
+      "ギプス、髄内釘、創外固定のように、骨折部がわずかに動く固定で起こる。きっちり合わせる必要はない",
+      "動きすぎると肥厚性の、血流が足りないと萎縮性の偽関節になりやすい",
+    ],
+    groups: ["femur"],
+    hidden: ["femur_R", "patella_L", "patella_R"],
+    focus: ["femoral_canal1_L", "femoral_canal2_L"],
+    section: { landmark: "femoral_canal1_L", plane: "coronal", offset: 1.64, fill: true },
+    zoom: 0.8,
+    view: "anterior",
+    measures: [],
+    before: healing("intact"),
+    steps: () => [healing("hematoma", true), healing("soft", true), healing("hard", true)],
+    after: healing("remodeled"),
+    stepLabels: ["炎症期: 血腫ができる (数日)", "軟らかい仮骨 (およそ 2〜3 週)", "硬い仮骨 (およそ 1〜3 か月)", "作り直し (数か月〜数年)"],
+    beforeLabel: "骨折の前",
+    afterLabel: "作り直し",
+    assumptions: [STEP_ASSUMPTION, "段階の時期は目安。年齢・骨の場所・固定の仕方で大きく変わり、段階は重なり合って進む", "血腫と仮骨の大きさ・形、骨折のすき間", "元のモデルに髄腔がないので、皮質の厚さと髄腔は模式的に描いた"],
+    en: {
+      name: "How a fracture heals (with callus, femoral shaft)",
+      summary: "Most fractures are first joined by callus, a temporary bone, and then rebuilt into the original shape (indirect healing). A schematic of the left femoral shaft cut lengthwise and seen from the front.",
+      points: [
+        "Inflammation: a hematoma forms at the break. The response peaks within 24 hours and is over by about 7 days",
+        "Soft callus: cartilage joins the broken ends. A little further away, under the periosteum, bone forms directly without cartilage",
+        "Hard callus: the cartilage calcifies and is replaced by woven bone. Once it bridges the break, the bone can bear weight",
+        "Remodeling: extra callus is resorbed, lamellar bone forms and the canal returns. It starts at 3–4 weeks and can take years to finish",
+        "This happens when the fixation allows slight motion, as with a cast, a nail or an external fixator. A perfect reduction is not needed",
+        "Too much motion tends to give a hypertrophic nonunion, and too little blood supply an atrophic one",
+      ],
+      steps: ["Inflammation: hematoma (days)", "Soft callus (about 2–3 weeks)", "Hard callus (about 1–3 months)", "Remodeling (months to years)"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Remodeled",
+      assumptions: [STEP_ASSUMPTION_EN, "The times are rough guides. They vary widely with age, bone and fixation, and the stages overlap", "The size and shape of the hematoma and callus, and the fracture gap", "The source model has no medullary canal, so the canal and the thickness of the cortex are schematic"],
+    },
+  },
+  {
+    id: "direct-bone-healing",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "仮骨のできない治り方 (直接治癒、プレート固定)",
+    name_en: "Healing without callus (direct healing after plating)",
+    summary: "骨折をすき間なく合わせ、プレートで押し付けて動かないように固めると、仮骨を作らずに骨どうしが直接つながる。左の大腿骨の骨幹を縦に切り、前から見た模式図。",
+    points: [
+      "すき間が 0.01 mm 未満で、骨折部のひずみが 2% 未満なら、骨折線をまたいで直接つながる (接触治癒)",
+      "破骨細胞が先頭に立って骨に縦の穴を掘り (カッティングコーン)、1 日に 50〜100 μm 進む。うしろを骨芽細胞が埋める",
+      "すき間がおよそ 1 mm 以下なら、まず 3〜8 週で層板骨がすき間を横向きに埋め、あとから縦に作り直される (間隙治癒)",
+      "X 線では仮骨が見えず、骨折線がゆっくり消えていく。このとき仮骨が出てきたら、固定がゆるんで動いている可能性を考える",
+      "完全に治るまで、数か月から数年かかる",
+      "関節の中の骨折や、前腕の骨幹部の骨折で目指すことが多い",
+    ],
+    groups: ["femur"],
+    hidden: ["femur_R", "patella_L", "patella_R"],
+    focus: ["femoral_canal1_L", "femoral_canal2_L"],
+    section: { landmark: "femoral_canal1_L", plane: "coronal", offset: 1.64, fill: true },
+    zoom: 0.8,
+    view: "anterior",
+    measures: [],
+    before: healing("hematoma", true),
+    steps: () => [healing("plated"), healing("cones")],
+    after: healing("united"),
+    stepLabels: ["すき間なく合わせ、プレートで固める", "カッティングコーンが骨折線を越える", "新しい骨で直接つながる"],
+    beforeLabel: "骨折",
+    afterLabel: "癒合",
+    assumptions: [STEP_ASSUMPTION, "カッティングコーンの大きさと数 (本物は太さ約 0.2 mm。見えるように大きく描いた)", "プレートとスクリューの大きさ・本数", "元のモデルに髄腔がないので、皮質の厚さと髄腔は模式的に描いた"],
+    en: {
+      name: "Healing without callus (direct healing after plating)",
+      summary: "When a fracture is reduced without a gap and held rigidly under compression with a plate, the bone joins directly without forming callus. A schematic of the left femoral shaft cut lengthwise and seen from the front.",
+      points: [
+        "With a gap under 0.01 mm and strain under 2%, bone crosses the fracture line directly (contact healing)",
+        "Osteoclasts lead the way and dig tunnels along the bone (cutting cones) at 50–100 μm a day. Osteoblasts fill in behind them",
+        "With a gap of up to about 1 mm, lamellar bone first fills it crosswise in 3–8 weeks and is later rebuilt lengthwise (gap healing)",
+        "On radiographs no callus is seen and the line slowly fades. If callus appears, the fixation may have loosened",
+        "Complete healing takes months to years",
+        "It is often the aim in fractures inside joints and in shaft fractures of the forearm",
+      ],
+      steps: ["Reduce without a gap and fix rigidly with a plate", "Cutting cones cross the fracture line", "New bone joins the ends directly"],
+      beforeLabel: "Fracture",
+      afterLabel: "United",
+      assumptions: [STEP_ASSUMPTION_EN, "The size and number of the cutting cones (real ones are about 0.2 mm wide and are enlarged here)", "The size of the plate and the number of screws", "The source model has no medullary canal, so the canal and the thickness of the cortex are schematic"],
     },
   },
 ];
