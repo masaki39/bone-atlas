@@ -520,6 +520,8 @@ export type ImplantSpec =
   | { kind: "slapAnchors" | "slapSutures"; side: Side } // 上方の関節唇の修復: 二頭筋腱の付け根よりうしろのアンカー 2 本 / 関節唇を回す糸
   | { kind: "labrumAnchors" | "labrumSutures"; side: Side } // バンカート修復: 関節窩の縁のアンカー 3 本 / 関節唇を回す糸
   | { kind: "wristFixatorPins" | "wristFixatorBar"; side: Side } // 手関節をまたぐ創外固定: 橈骨と第2中手骨のピン / つなぐ棒
+  | { kind: "retrogradeFemoralNail" | "retrogradeFemoralLocks"; side: Side } // 大腿骨の逆行性髄内釘 / 横止めスクリュー
+  | { kind: "dorsalBridgePlate" | "dorsalBridgeScrews"; side: Side } // 橈骨の背側から第3中手骨までまたぐプレート / そのスクリュー
   | { kind: "phalanxFixatorPins" | "phalanxFixatorBar"; side: Side } // 示指の基節骨の創外固定: 橈背側から入れた 4 本のピン / つなぐ棒と留め具
   | { kind: "ankleFixatorPins" | "ankleFixatorBars"; side: Side } // 足関節をまたぐ創外固定: 脛骨の 2 本と踵骨を貫く 1 本のピン / ピンをつなぐ棒と留め具
   | { kind: "pilonPlate"; side: Side; face: "anterolateral" | "medial" } // ピロン骨折のプレート (前外側は関節面を支えるスクリューつき)

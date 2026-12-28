@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { fromLocal } from "../src/anatomy";
-import { AKIN_SCREW, limbAxes, SCARF_SCREWS, SHOULDER_FUSION_SCREWS, WRIST_FIXATOR } from "../src/fracture";
+import { AKIN_SCREW, DORSAL_BRIDGE_PLATE, limbAxes, RETROGRADE_NAIL, SCARF_SCREWS, SHOULDER_FUSION_SCREWS, WRIST_FIXATOR } from "../src/fracture";
 import type { Vec3 } from "../src/types";
 import { atlas, geometry, signedDepth } from "./helpers";
 
@@ -26,4 +26,16 @@ it("scarf osteotomy: both screws cross the shaft of the first metatarsal", () =>
 
 it("bridging wrist fixator: the pins pass through the middle of the bones", () => {
   for (const [bone, p] of WRIST_FIXATOR.pins) expect(signedDepth(geometry(`${bone}_L`), p)).toBeGreaterThan(2);
+});
+
+it("retrograde femoral nail: the nail stays inside the femur", () => {
+  for (const p of RETROGRADE_NAIL.path.slice(1)) expect(signedDepth(geometry("femur_L"), p)).toBeGreaterThan(RETROGRADE_NAIL.radius);
+});
+
+it("dorsal bridge plate: every screw crosses its bone from the back", () => {
+  for (const [bone, entry, tip] of DORSAL_BRIDGE_PLATE.screws) {
+    expect(signedDepth(geometry(`${bone}_L`), entry)).toBeLessThan(0);
+    const inside = [0.1, 0.2, 0.3, 0.4].map((t) => signedDepth(geometry(`${bone}_L`), along([tip, entry], t) as [number, number, number]));
+    expect(Math.max(...inside)).toBeGreaterThan(2);
+  }
 });
