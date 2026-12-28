@@ -1,9 +1,9 @@
 import { CATEGORY_NAME, groupByRegion, REGION_NAME, TOPIC_NAME } from "bone-atlas";
-import { casePath } from "@/lib/caseUrl";
+import { casePath, dataPath } from "@/lib/caseUrl";
 import { T } from "@/lib/i18n";
 
-/** すべての症例へのリンク (検索エンジンと、JavaScript を動かさない読み手のためにも、閉じた中身を HTML に入れておく)。 */
-export function CaseIndex() {
+/** すべての症例へのリンク (検索エンジンと、JavaScript を動かさない読み手のためにも、閉じた中身を HTML に入れておく)。to="data" なら、それぞれの JSON へつなぐ。 */
+export function CaseIndex({ to = "page" }: { to?: "page" | "data" }) {
   return (
     <div className="case-index">
       {groupByRegion().map(({ region, groups, count }) => (
@@ -21,7 +21,7 @@ export function CaseIndex() {
                 <ul>
                   {scenarios.map((s) => (
                     <li key={s.id}>
-                      <a href={casePath(s.id)}><T en={s.text.en.name} ja={s.text.ja.name} /></a>
+                      <a href={to === "data" ? dataPath(s.id) : casePath(s.id)}><T en={s.text.en.name} ja={s.text.ja.name} /></a>
                       {s.classification && <b className="mark"><T en="Types" ja="分類" /></b>}
                     </li>
                   ))}

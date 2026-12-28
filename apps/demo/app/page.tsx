@@ -4,7 +4,7 @@ import { SCENARIO_BY_ID, SCENARIOS } from "bone-atlas";
 import { CaseIndex } from "@/components/CaseIndex";
 import { CodeBlock } from "@/components/CodeBlock";
 import { JsonLd } from "@/components/JsonLd";
-import { casePath } from "@/lib/caseUrl";
+import { casePath, DATA_PAGE, dataPath } from "@/lib/caseUrl";
 import { embedCode } from "@/lib/cases";
 import { T } from "@/lib/i18n";
 import { CC_BY, creditText, REPO_URL, SITE, SITE_NAME } from "@/lib/site";
@@ -53,6 +53,16 @@ export default function Home() {
       <CodeBlock code={`Read ${SITE}/llms.txt and make a PowerPoint slide that explains a PSO.`} ja={`${SITE}/llms.txt を読んで、PSO を説明する PowerPoint のスライドを作って。`} />
       <p><T en="By hand, this is all it takes:" ja="自分で書くなら、これだけです。" /></p>
       <CodeBlock code={embedCode("pso")} />
+
+      <h2><T en="Read a case as data (JSON)" ja="症例をデータ (JSON) で読む" /></h2>
+      <p>
+        <T
+          en="Names, teaching points, stages, pictures, measurements and references of each case are also there as JSON, in English and Japanese. For example:"
+          ja="どの症例も、名前・要点・段階・画像・計測値・文献を JSON で読めます (英語と日本語)。例:"
+        />{" "}
+        {SAMPLES.map((id, i) => <span key={id}>{i > 0 && ", "}<a href={dataPath(id)}>{id}.json</a></span>)}
+      </p>
+      <p><Link href={DATA_PAGE}><T en={`What each field means, and the JSON of all ${SCENARIOS.length} cases`} ja={`項目の説明と、全 ${SCENARIOS.length} 件の JSON`} /></Link></p>
       <p className="small"><a href={REPO_URL}>GitHub</a> · <a href="/llms.txt">llms.txt</a></p>
 
       <h2 id="license"><T en="License and credit" ja="ライセンスとクレジット" /></h2>

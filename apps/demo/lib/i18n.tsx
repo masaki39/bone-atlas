@@ -68,6 +68,11 @@ export function LocaleSwitch() {
   );
 }
 
+/** T と同じ。`…` で囲んだ所をコードの書体にする */
+export function Rich({ en, ja }: { en: string; ja: string }) {
+  return <>{useLocale().t(en, ja).split("`").map((x, i) => (i % 2 ? <code key={i}>{x}</code> : x))}</>;
+}
+
 /** A string that follows the current language (for server components). */
 export function T({ en, ja }: { en: string; ja: string }) {
   return <>{useLocale().t(en, ja)}</>;

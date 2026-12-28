@@ -119,6 +119,7 @@ https://bone-atlas.masaki39.net shows every case at its own URL (`/cases/<id>`) 
 
 Programs and AI agents can look cases up as JSON (no key, readable from any origin):
 
+- [`/data`](https://bone-atlas.masaki39.net/data) what each field means, and links to the JSON of every case
 - [`/data/search?q=PLIF`](https://bone-atlas.masaki39.net/data/search?q=PLIF) cases that match, in English or Japanese, abbreviations included (`&limit=` up to 50)
 - [`/data/cases.json`](https://bone-atlas.masaki39.net/data/cases.json) every case: `id`, `region`, `category`, `topic`, names and summaries (about 750 KB)
 - [`/data/cases/<id>.json`](https://bone-atlas.masaki39.net/data/cases/pso.json) one case: teaching points, `measures` (angles and distances of the drawn bones at each stage), `legend` (what each color in the pictures stands for), `estimates` (values without a source), `references` (what was checked against the literature, how far, and the papers with `citation` and `doi`; English in `en`), `stages` with a URL for each state, image, embed code and related cases

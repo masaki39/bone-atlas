@@ -16,7 +16,7 @@ import { ALL_CASE_IDS } from "@/lib/caseSearch";
 import { DEFAULT_ID, embedCode, embedPath, ogImage } from "@/lib/cases";
 import { caseSheet } from "@/lib/media";
 import { creditText, SITE, SITE_NAME } from "@/lib/site";
-import { casePath, formatPhase, readCaseUrl, readLocation, writeCaseUrl } from "@/lib/caseUrl";
+import { casePath, formatPhase, readCaseUrl, readLocation, writeCaseUrl, DATA_PAGE, dataPath } from "@/lib/caseUrl";
 import { useLocale } from "@/lib/i18n";
 
 const ALL_GROUPS = ["pelvis", "femur", "leg", "foot", "shoulder", "forearm", "hand", "lumbar", "thoracic", "cervical"];
@@ -794,6 +794,10 @@ export function Cases() {
         <p className="muted small">
           {t("Or give this page’s URL to an AI agent and ask for it. ", "この URL を AI エージェントに渡して頼むこともできます。")}
           <a href="/llms.txt">llms.txt</a>
+          {" · "}
+          <a href={dataPath(s.id)}>{t("This case as JSON", "この症例の JSON")}</a>
+          {" · "}
+          <a href={DATA_PAGE}>{t("What the fields mean", "項目の説明")}</a>
         </p>
         <p className="muted small">
           {t(
