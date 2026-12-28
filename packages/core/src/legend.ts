@@ -233,6 +233,7 @@ export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   supraspinatus: { a8483f: ["Supraspinatus", "棘上筋"], f2f6fa: ["Calcium deposit", "石灰の沈着"], "*": ["Supraspinatus tendon", "棘上筋腱"] },
   infraspinatus: { a8483f: ["Infraspinatus", "棘下筋"], "*": ["Infraspinatus tendon", "棘下筋腱"] },
   subscapularis: { d8705c: ["Subscapularis tendon", "肩甲下筋腱"], b66e48: ["Subscapularis, partly fat", "脂肪の混じった肩甲下筋"], deb561: ["Subscapularis, mostly fat", "多くが脂肪に変わった肩甲下筋"], "*": ["Subscapularis", "肩甲下筋"] },
+  forearmSection: { e3bd9a: SKIN, f0ece2: ["Fascia", "筋膜"], c8453f: ["Dorsal compartment", "背側区画"], e0913c: ["Lateral compartment (mobile wad)", "外側区画 (mobile wad)"], "94508f": ["Deep volar compartment", "掌側区画の深部"], db8494: ["Superficial volar compartment", "掌側区画の浅部"] },
   cuffSection: { a8483f: ["Supraspinatus", "棘上筋"] },
   tendonSection: { d8705c: ["Supraspinatus tendon", "棘上筋腱"], "9fd3ee": ["Tear", "裂け目"] },
   capsuleGraft: ["Graft of the superior capsule", "上方関節包の移植膜"],

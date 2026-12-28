@@ -5,6 +5,7 @@ import { type LodwickType, lodwickSection } from "../lodwick";
 import { type MeniscalTear, type TearPoint, meniscalTearPieces } from "../meniscalTears";
 import { CAMPANACCI_Z, type CampanacciGrade, campanacciSection } from "../campanacci";
 import { grafSection, type GrafType } from "../graf";
+import { FOREARM_COMPARTMENTS, FOREARM_Y, forearmSection, type ForearmStage } from "../forearmCompartments";
 import { type BilskyGrade, BILSKY_OFFSET, bilskySection, canalSection, CUFF_Z, discSection, type DiscShape, ellmanSection, FORAMEN_X, foramenSection, supraspinatusSection, SUPRASPINATUS_X, type EllmanType, type GoutallierStage, type LeeGrade, type Point2, type SchizasGrade } from "../crossSection";
 import * as THREE from "three";
 import { type CamptodactylyStage, RELEASED, superficialisPath } from "../camptodactyly";
@@ -1620,6 +1621,8 @@ export class Implants {
         return this.addGrafSection(ctx, spec.type);
       case "tendonSection":
         return this.addTendonSection(ctx, spec.tear);
+      case "forearmSection":
+        return this.addForearmSection(ctx, spec.stage);
       case "cuffSection":
         return this.addCuffSection(ctx, spec.stage);
       case "physealBar":
@@ -5756,6 +5759,20 @@ export class Implants {
       { shapes: [s.head, s.trochanter], material: paint(c.head) },
       { shapes: [s.femur], material: paint(c.bone) },
     ], 0.7);
+  }
+
+  /** 左の前腕の筋区画の輪切り。シナリオの section (y = FOREARM_Y) に合わせる */
+  private addForearmSection(ctx: SceneContext, stage: ForearmStage): void {
+    const s = forearmSection(stage);
+    const m = this.materials;
+    const colors = { superficialVolar: m.muscleD, deepVolar: m.muscleC, lateral: m.muscleB, dorsal: m.muscleA };
+    this.addPlanar(ctx, "ulna_L", "forearm-section", new THREE.Vector3(0, FOREARM_Y, 0), [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1)], [
+      { shapes: s.skin, material: m.skin },
+      { shapes: s.fascia, material: m.fascia },
+      ...FOREARM_COMPARTMENTS.map((c) => ({ shapes: [s.muscles[c]], material: colors[c] })),
+      { shapes: s.arteries, material: m.artery },
+      { shapes: s.nerves, material: stage === "swollen" ? m.pressedNerve : m.nerve },
+    ]);
   }
 
   /** 左の棘上筋の輪切り。シナリオの section (x = SUPRASPINATUS_X) に合わせる */
