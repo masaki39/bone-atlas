@@ -1,3 +1,4 @@
+import { preiserScaphoid } from "../fracture";
 import { torusFracture, type WehbeType, wehbeFracture } from "../fracture";
 import { rheumatoidThumb, type RheumatoidThumbType } from "../fracture";
 import { doyleFracture, type DoyleType } from "../fracture";
@@ -6439,6 +6440,48 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Torus fracture",
       assumptions: [CHILD[1], "The height (3 mm), extent and site (about 2.5 cm from the wrist) of the bulge. It is often smaller in reality"],
+    },
+  },
+  {
+    id: "preiser-disease",
+    category: "disease",
+    topic: "lesion",
+    region: "wrist",
+    name_ja: "プライザー病 (舟状骨の特発性壊死、左)",
+    name_en: "Preiser disease (idiopathic osteonecrosis of the scaphoid, left)",
+    summary: "骨折がないのに、舟状骨の血の流れが悪くなって骨が死ぬ (紫)。近位から硬くなり、進むとつぶれる。左の手首を手のひら側から見た図。",
+    points: [
+      "まれな病気。手首の親指側が痛み、握力が落ちる。1910 年に報告されたもとの例にはけががあり、今も定義に議論がある",
+      "Herbert 分類の I 期は X 線が正常で、MRI で分かる。進むと近位の骨が硬く写り、つぶれて割れ、最後は手首の関節症になる",
+      "Kalainov 分類は MRI で分ける。1 型は舟状骨の全体、2 型は一部で、1 型のほうが成績が悪いとされる",
+      "舟状骨骨折の偽関節でも近位が壊死する。骨折の線や受傷の有無で分ける",
+      "決まった治療はない。130 人のまとめでは、II・III 期は手術のほうが痛みがよくなった。血の通った骨の移植や、近位手根列切除が使われる",
+    ],
+    groups: GROUPS,
+    focus: SCAPHOID_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: { soft: none, fractures: [preiserScaphoid("L", "collapsed")] },
+    steps: () => [{ soft: none, fractures: [preiserScaphoid("L", "proximal")] }],
+    stepLabels: ["近位の骨が硬くなる", "全体が壊死し、近位がつぶれる"],
+    beforeLabel: "正常",
+    afterLabel: "つぶれた舟状骨",
+    assumptions: [STEP_ASSUMPTION, "壊死した範囲と、つぶれる量 (約 2 mm)", "色は壊死を示すもので、実際の骨の色ではない"],
+    en: {
+      name: "Preiser disease (idiopathic osteonecrosis of the scaphoid, left)",
+      summary: "The scaphoid loses its blood supply and dies (purple) without a fracture. It hardens from the proximal pole and later collapses. The left wrist is seen from the palm.",
+      points: [
+        "Rare. It causes pain on the thumb side of the wrist and a weak grip. The cases first reported in 1910 had trauma, and the definition is still debated",
+        "In Herbert stage I radiographs are normal and MRI shows the disease. Later the proximal pole becomes dense, collapses and fragments, and the wrist finally becomes arthritic",
+        "The Kalainov classification uses MRI. Type 1 involves the whole scaphoid and type 2 a part of it; type 1 is said to do worse",
+        "The proximal pole can also die in a scaphoid nonunion. A fracture line or an injury tells them apart",
+        "There is no standard treatment. In a review of 130 patients, surgery relieved pain better in stages II and III. Vascularized bone graft and proximal row carpectomy are used",
+      ],
+      steps: ["The proximal pole hardens", "The whole bone is necrotic and the proximal pole collapses"],
+      beforeLabel: "Normal",
+      afterLabel: "Collapsed scaphoid",
+      assumptions: [STEP_ASSUMPTION_EN, "The extent of necrosis and the amount of collapse (about 2 mm)", "The color marks necrosis and is not the real color of the bone"],
     },
   },
 ];

@@ -7615,3 +7615,33 @@ export function ao43Fracture(side: Side, type: AoEndType): FractureSpec {
   if (type === "A3" || type === "C2") return spec(...whole, ...metaphysis);
   return spec(...driven(-4, 4, 7, 6), ...driven(3.8, 11, 4, -5, "#c9d36a"), ...whole, ...metaphysis);
 }
+
+/**
+ * プライザー病 (舟状骨の特発性壊死)。proximal: 近位だけが硬くなった状態、collapsed: 全体が壊死し、近位がつぶれて手根骨の間に隙ができる。
+ * 範囲とつぶれる量は推定
+ */
+export function preiserScaphoid(side: Side, stage: "proximal" | "collapsed"): FractureSpec {
+  const material = "necrotic" as const;
+  if (stage === "proximal") return { bone: `scaphoid_${side}`, osteotomy: true, fragments: [{ planes: [SCAPHOID_WAIST] }, { planes: [], material }] };
+  const cap: CutPlane = { n: SCAPHOID_WAIST.n.map((v) => -v) as Local, k: -4 };
+  return {
+    bone: `scaphoid_${side}`,
+    fragments: [
+      { planes: [SCAPHOID_WAIST], material, pivot: [-4, -56, 12], rotate: [-2.5, -8, 0], shift: SCAPHOID_WAIST.n.map((v) => v * -1.2) as Local },
+      { planes: [cap], material, shift: SCAPHOID_WAIST.n.map((v) => v * 2.2) as Local },
+      { planes: [], material },
+    ],
+  };
+}
+
+/** 骨髄の浮腫 (MRI) を示す色 */
+export const MARROW_EDEMA_TINT = "#8fb7d9";
+/** 大腿骨頭の一過性骨粗鬆症。骨頭から頸部の骨髄のむくみ。内側の軟骨下は保たれることが多い。範囲は推定 */
+export function transientHipEdema(side: Side): FractureSpec {
+  return {
+    bone: `femur_${side}`,
+    frame: `hip_${side}`,
+    osteotomy: true,
+    fragments: [{ planes: [{ n: normalize([-0.9, -0.3, 0]), k: 15 }] }, { planes: [{ n: [-0.8, 0.6, 0], k: -34 }, { n: [-1, 0, 0], k: -36 }], tint: MARROW_EDEMA_TINT }, { planes: [] }],
+  };
+}
