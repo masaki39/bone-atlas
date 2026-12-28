@@ -1,6 +1,7 @@
 import { CBT_SCREW_LANDMARKS } from "./cbtScrew";
 import { PARS_SCREW_LANDMARKS } from "./parsScrew";
 import { FINGERTIP_LANDMARKS } from "./glomusTumor";
+import { PATELLA_HEIGHT_LANDMARKS } from "./patellaHeight";
 import { UPPER_CERVICAL_LANDMARKS } from "./upperCervical";
 import type { BoneInfo, Landmark, LandmarkOverrides, Manifest, StructureInfo, Vec3 } from "./types";
 
@@ -21,7 +22,7 @@ export class Atlas {
     this.inline = inline;
     this.bones = new Map(manifest.bones.map((b) => [b.id, b]));
     const lms = new Map<string, Landmark>(manifest.landmarks.map((l) => [l.id, { ...l }]));
-    for (const l of [...UPPER_CERVICAL_LANDMARKS, ...FINGERTIP_LANDMARKS, ...PARS_SCREW_LANDMARKS, ...CBT_SCREW_LANDMARKS]) if (this.bones.has(l.bone) && !lms.has(l.id)) lms.set(l.id, { ...l });
+    for (const l of [...UPPER_CERVICAL_LANDMARKS, ...PATELLA_HEIGHT_LANDMARKS, ...FINGERTIP_LANDMARKS, ...PARS_SCREW_LANDMARKS, ...CBT_SCREW_LANDMARKS]) if (this.bones.has(l.bone) && !lms.has(l.id)) lms.set(l.id, { ...l });
     for (const [id, o] of Object.entries(overrides)) {
       const base = lms.get(id);
       if (base) {

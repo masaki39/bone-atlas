@@ -1,3 +1,4 @@
+import { DISTALIZATION } from "./patellaHeight";
 import type { GustiloType } from "./compartments";
 import { KNEE_FLEXION_PIVOT } from "./flexors";
 import { patellaShift } from "./kneeContracture";
@@ -960,6 +961,14 @@ export function tubercleTransfer(side: Side, m: { lateral?: number; tilt?: numbe
   const M = turnMatrix(TUBERCLE_TRANSFER[0].n, m.turn);
   const [x, y, z] = [0, 1, 2].map((j) => M.map((row) => row[j]) as Local);
   return [patella, { bone: `tibia_${side}`, osteotomy: true, fragments: [{ planes: TUBERCLE_TRANSFER, pivot: TRANSFER_HINGE, rotate: eulerOf(x, y, z) }, { planes: [] }] }];
+}
+
+/** 膝蓋骨高位に対する脛骨粗面の遠位への移行。切った粗面を面に沿って下げ、行き先の骨は薄く取り除く。lift: 膝蓋骨の高さ (mm)、down: 下げた量 (mm。省くと切らない) */
+export function tubercleDistalization(side: Side, m: { lift: number; down?: number }): FractureSpec[] {
+  const patella = patellaAlta(side, { up: m.lift - (m.down ?? 0) });
+  if (m.down === undefined) return [patella];
+  const [slope, top, bottom] = TUBERCLE_TRANSFER;
+  return [patella, { bone: `tibia_${side}`, osteotomy: true, fragments: [{ planes: [slope, top, bottom], shift: [0, -m.down, (m.down * slope.n[1]) / slope.n[2]] }, { planes: [slope, { n: [0, -1, 0], k: 85 }, { n: [0, 1, 0], k: -85 - DISTALIZATION }], removed: true }, { planes: [] }] }];
 }
 
 /** 脛骨の顆間隆起骨折で外れる骨片: 前十字靱帯の付着部を含む、下がすぼまった浅いかたまり (大きさは推定) */

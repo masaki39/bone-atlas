@@ -106,6 +106,12 @@ export const LINE_LEGEND: Record<OverlayKind, readonly Line[]> = {
   acromiohumeralL: [["ffa940", "Acromion to humeral head (AHD)", "肩峰から骨頭 (AHD)"]],
   coracoclavicularL: [["ffa940", "Coracoid to clavicle (CC distance)", "烏口突起から鎖骨 (烏口鎖骨間距離)"]],
   shoulderCenterL: [["40c4ff", "Shift of the center of rotation", "回転中心の移動"]],
+  patellaHeightL: [
+    ["40c4ff", "Insall–Salvati: length of the patella", "Insall–Salvati 比: 膝蓋骨の長さ"],
+    ["ffa940", "Insall–Salvati: length of the patellar tendon", "Insall–Salvati 比: 膝蓋腱の長さ"],
+    ["73d13d", "Caton–Deschamps: length of the articular surface", "Caton–Deschamps 比: 関節面の長さ"],
+    ["f759ab", "Caton–Deschamps: articular surface to the tibia", "Caton–Deschamps 比: 関節面から脛骨"],
+  ],
   boehlerL: [
     ["ffa940", "Anterior process to the posterior facet", "前方突起から後距骨関節面"],
     ["40c4ff", "Tuberosity to the posterior facet", "踵骨隆起から後距骨関節面"],

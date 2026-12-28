@@ -31,6 +31,7 @@
 | `hip.ts` / `three/hip.ts` | 股関節のカップの向きと、軟骨・骨棘の状態 (`soft.hips`) の補間 / その描画 |
 | `compartments.ts` | 下腿の 4 つの筋区画・筋膜・皮膚・神経・血管の断面と、開放骨折の傷の開いた皮膚 (`openWoundSurfaces`) を作る純関数 |
 | `forearmCompartments.ts` | 前腕の中央の輪切りに描く筋区画・筋膜・皮膚・神経・血管 (`implants` の `forearmSection`。`addPlanar` で描く) |
+| `patellaHeight.ts` | 膝蓋骨の高さの 2 つの比 (Insall–Salvati・Caton–Deschamps。計測の単位は `ratio`) と、測るためのランドマーク、図での高さ |
 | `refine.ts` | 骨の面を細かく割る純関数 (粗い面に変形を当てると、頂点のない所の動きが抜けるため。範囲は `deform.ts` の `morphRefinement`) |
 | `flexors.ts` | 内側上顆から起こる円回内筋と橈側手根屈筋の通り道 (肘の座標系の点。`elbowFlexors`) と、肘の正中神経・前骨間神経・まわりの帯 (`medianForearm`)、橈骨神経の枝と回外筋 (`radialForearm`)、膝の座標系の腸脛靱帯 (`iliotibialBand`。膝を曲げるのは `fracture.ts` の `kneeFlexion`)、大転子の上の腸脛靱帯 (`snappingBand`)、鵞足 (`pesAnserinus`)、上腕三頭筋の腱 (`TRICEPS`) |
 | `amputation.ts` | 足から股関節までの切断の高さ、回転形成術、下腿切断と大腿切断の切る高さ、後方の筋の皮弁と大内転筋の通り道 |

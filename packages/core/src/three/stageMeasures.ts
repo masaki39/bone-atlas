@@ -9,5 +9,5 @@ import { posedLookup } from "./rig";
 export function stageMeasures(atlas: Atlas, s: Scenario): Record<string, number[]> {
   if (!s.measures.length) return {};
   const at = scenarioStages(s).map((x) => posedLookup(atlas, x.pose ?? {}, x.cuts, x.fractures, x.morphs));
-  return Object.fromEntries(s.measures.map((m) => [m.id, at.map((get) => Number(m.compute(get).toFixed(m.unit === "°" ? 1 : 0)) + 0)]));
+  return Object.fromEntries(s.measures.map((m) => [m.id, at.map((get) => Number(m.compute(get).toFixed(m.unit === "ratio" ? 2 : m.unit === "°" ? 1 : 0)) + 0)]));
 }

@@ -1,3 +1,4 @@
+import { catonDeschamps, insallSalvati } from "../patellaHeight";
 import { ddhLines, hPoint } from "../ddhGrades";
 import { acromiohumeralDistance, atlantodentalInterval, densAboveMcRae, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, endplateTilt, femoralAnteversion, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, localKyphosis, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio, meyerdingGrade, slipPercent, SLIP_NOISE } from "../measures";
 import { endplateKey, fromLocal } from "../anatomy";
@@ -362,6 +363,23 @@ export function addBoehlerOverlays(viewer: AtlasViewer, side: Side): () => void 
   return () => {
     for (const id of ["boehler-ant", "boehler-tub"]) viewer.removeOverlay(id);
     viewer.removeLabel("BA");
+  };
+}
+
+/** 膝蓋骨の高さ: Insall–Salvati 比 (膝蓋骨の長さと腱の長さ) と Caton–Deschamps 比 (関節面の長さと脛骨までの距離)。 */
+export function addPatellaHeightOverlays(viewer: AtlasViewer): () => void {
+  const lines: [string, string, string, number][] = [
+    ["patella-length", "patella_pole_sup_L", "patella_pole_inf_L", 0x40c4ff],
+    ["tendon-length", "patella_pole_inf_L", "tibial_tuberosity_L", 0xffa940],
+    ["articular-length", "patella_articular_sup_L", "patella_articular_inf_L", 0x73d13d],
+    ["articular-to-tibia", "patella_articular_inf_L", "tibial_plateau_front_L", 0xf759ab],
+  ];
+  for (const [id, a, b, color] of lines) viewer.addOverlay(id, (g) => [g(a), g(b)], { color });
+  viewer.addLabel("ISI", (g) => add(midpoint(g("patella_pole_inf_L"), g("tibial_tuberosity_L")), [0, 0, 24]), (g) => `${viewer.locale === "ja" ? "Insall–Salvati 比" : "Insall–Salvati"} ${insallSalvati(g).toFixed(2)}`, undefined, (g) => midpoint(g("patella_pole_inf_L"), g("tibial_tuberosity_L")));
+  viewer.addLabel("CDI", (g) => add(g("tibial_plateau_front_L"), [0, 2, -44]), (g) => `${viewer.locale === "ja" ? "Caton–Deschamps 比" : "Caton–Deschamps"} ${catonDeschamps(g).toFixed(2)}`, undefined, (g) => midpoint(g("patella_articular_inf_L"), g("tibial_plateau_front_L")));
+  return () => {
+    for (const [id] of lines) viewer.removeOverlay(id);
+    for (const id of ["ISI", "CDI"]) viewer.removeLabel(id);
   };
 }
 

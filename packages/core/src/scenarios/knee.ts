@@ -28,7 +28,8 @@ import type { MilgramStage } from "../kneePouch";
 import type { GustiloType } from "../compartments";
 import { ao33Fracture, type Ao33Type, openTibialFracture } from "../fracture";
 import { transtibialAmputation } from "../amputation";
-import { fusedKneeFemur, ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, letenneurFracture, type LetenneurType, trimmedPatellarPole, tibialEminenceFracture, meyersFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, closingWedgeTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, lowerPoleFracture, patellarSleeveFracture } from "../fracture";
+import { DISTALIZATION, PATELLA_LIFT } from "../patellaHeight";
+import { tubercleDistalization, fusedKneeFemur, ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, letenneurFracture, type LetenneurType, trimmedPatellarPole, tibialEminenceFracture, meyersFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, closingWedgeTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, lowerPoleFracture, patellarSleeveFracture } from "../fracture";
 import { seeThroughFragments, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -336,6 +337,9 @@ const MPFL_HEADING = -30;
 const TRANSFER_FOCUS = ["patella_band1_L", "lateral_epicondyle_L", "tibial_plateau_medial_L", "lateral_plate6_tip_L", "tibial_plate3_L"];
 const transfer = (m: Parameters<typeof tubercleTransfer>[1]): SceneSpec => ({ soft: none, heading: -12, fractures: tubercleTransfer("L", m), jointLigaments: [{ kind: "patellarTendon", side: "L", moved: true }] });
 const MALTRACKING = { lateral: 9, tilt: 18 };
+/** 膝蓋骨の高さ (左)。側面で、2 つの比の線を引く */
+const patellaHeight = (at: keyof typeof PATELLA_LIFT, down?: number): SceneSpec => ({ soft: none, fractures: tubercleDistalization("L", { lift: PATELLA_LIFT[at], down }), jointLigaments: [{ kind: "patellarTendon", side: "L", moved: true }], overlays: ["patellaHeightL"] });
+const PATELLA_HEIGHT_FOCUS = ["patella_pole_sup_L", "tibial_plate3_L", "lateral_epicondyle_L"];
 const TRANSFER_SCREW: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "transferScrew", side: "L", index }));
 /** 大腿骨滑車 (左)。脛骨を外して、膝蓋骨と大腿骨の溝を下から見る */
 const TROCHLEA_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "patella_center_L"];
@@ -7401,6 +7405,95 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The amount of bone removed and how far the patella is lowered (7 mm)", "The position, width and number of the tunnels and the pattern of the sutures", "Reinforcing wire and repair of the retinacula are not drawn"],
+    },
+  },
+  {
+    id: "patella-height",
+    category: "disease",
+    topic: "deformity",
+    region: "knee",
+    name_ja: "膝蓋骨の高さ (膝蓋骨低位と高位、左)",
+    name_en: "Patellar height (patella baja and alta, left)",
+    summary: "膝蓋骨が低すぎる・高すぎる状態と、側面での測り方。膝蓋腱の長さを膝蓋骨の長さで割る Insall–Salvati 比と、関節面の下端から脛骨までの距離を関節面の長さで割る Caton–Deschamps 比で表す。左膝を外側から見た図。",
+    points: [
+      "Insall–Salvati 比は 0.8〜1.2、Caton–Deschamps 比は 0.6〜1.3 が目安。これより大きいと高位、小さいと低位。高位の境目は、文献によって 1.2〜1.5 と幅がある",
+      "高位では、膝を曲げても膝蓋骨が大腿骨の溝に入るのが遅れ、外側へ外れやすい。膝蓋骨の脱臼を繰り返す人の 24% にみられ、そうでない人では 3% だった",
+      "低位は、膝の手術やけがのあとの癒着と腱の縮みで起こることが多い。膝が曲がりにくく、膝蓋骨と大腿骨の間の圧が上がる",
+      "健康な膝でも比だけでは低位と出ることがあり、2 つの比の判定はあまり一致しない。症状と合わせて判断する",
+      "急に高くなったときは膝蓋腱の断裂、低くなったときは大腿四頭筋腱の断裂を疑う",
+    ],
+    groups: GROUPS,
+    focus: PATELLA_HEIGHT_FOCUS,
+    zoom: 1.35,
+    hidden: MPFL_HIDDEN,
+    view: "left",
+    measures: m("ISI-L", "CDI-L"),
+    classification: true,
+    before: patellaHeight("normal"),
+    steps: () => [patellaHeight("baja")],
+    after: patellaHeight("alta"),
+    stepLabels: ["低位 (patella baja)", "高位 (patella alta)"],
+    beforeLabel: "正常",
+    afterLabel: "高位",
+    assumptions: [STEP_ASSUMPTION, "並べて見せるための図で、順に進むという意味ではない", "膝蓋骨の高さ。もとの骨は低めなので、正常は 14 mm、高位は 32 mm 上げて描き、低位はもとの位置のままにした"],
+    en: {
+      name: "Patellar height (patella baja and alta, left)",
+      summary: "A kneecap that sits too low or too high, and how it is measured from the side. The Insall–Salvati ratio is the length of the patellar tendon over the length of the patella. The Caton–Deschamps index is the distance from the articular surface to the tibia over the length of the articular surface. The left knee is seen from the lateral side.",
+      points: [
+        "The usual range is 0.8-1.2 for the Insall–Salvati ratio and 0.6-1.3 for the Caton–Deschamps index. Higher values mean patella alta and lower ones patella baja. The threshold for alta varies from 1.2 to 1.5 between studies",
+        "A high patella enters the femoral groove late as the knee bends, so it dislocates laterally more easily. It was found in 24% of people with recurrent dislocation and 3% of others",
+        "A low patella usually follows scarring and shortening of the tendon after knee surgery or injury. The knee is stiff and the pressure between the patella and femur rises",
+        "Healthy knees can also measure as low, and the two ratios often disagree, so they are read together with the symptoms",
+        "A sudden rise suggests rupture of the patellar tendon, and a sudden drop rupture of the quadriceps tendon",
+      ],
+      steps: ["Low (patella baja)", "High (patella alta)"],
+      beforeLabel: "Normal",
+      afterLabel: "High",
+      assumptions: [STEP_ASSUMPTION_EN, "The positions are shown side by side; they do not follow one another", "The height of the patella. It sits low in the original model, so it is raised 14 mm for normal and 32 mm for alta, and left in place for baja"],
+    },
+  },
+  {
+    id: "tubercle-distalization",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "脛骨粗面の遠位への移行 (左、膝蓋骨高位)",
+    name_en: "Tibial tubercle distalization (left, patella alta)",
+    summary: "膝蓋骨が高く、脱臼を繰り返す膝で、膝蓋腱の付く脛骨粗面を切り、下へずらして留める。膝蓋骨が下がり、早くから大腿骨の溝に入る。左膝を外側から見た図。",
+    points: [
+      "下げる量は、手術前の側面像で Caton–Deschamps 比が 1 前後になるように決める。下げすぎると膝蓋骨低位になる",
+      "Insall–Salvati 比は、腱の付く所ごと下げるので変わらない。手術のあとは Caton–Deschamps 比で評価する",
+      "5 つの報告をまとめると、再脱臼は 1.75% (0〜4.9%)。外れそうな不安は、それより多く残る",
+      "合併症は、感染 1.2%、粗面の癒合不全 0.6%、脛骨の骨折 0.6% など",
+      "内側膝蓋大腿靱帯の再建や、粗面の内側への移動と組み合わせることがある",
+    ],
+    groups: GROUPS,
+    focus: PATELLA_HEIGHT_FOCUS,
+    zoom: 1.35,
+    hidden: MPFL_HIDDEN,
+    view: "left",
+    measures: m("ISI-L", "CDI-L"),
+    before: patellaHeight("alta"),
+    steps: () => [patellaHeight("alta", 0), patellaHeight("alta", DISTALIZATION)],
+    after: { ...patellaHeight("alta", DISTALIZATION), ghost: ["tibia_L"], implants: ([1, 2] as const).map((index) => ({ kind: "transferScrew" as const, side: "L" as const, index, drop: 10 })) },
+    stepLabels: ["粗面を膝蓋腱が付いたまま切り、行き先の骨を取り除く", "粗面を下へずらす。膝蓋骨も下がる", "2 本のスクリューで、うしろの皮質まで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "移行後",
+    assumptions: [STEP_ASSUMPTION, "膝蓋骨の高さ (もとの骨から 32 mm 上げた) と、下げる量 (14 mm)", "骨切りの長さ・傾きと、スクリューの位置と太さ"],
+    en: {
+      name: "Tibial tubercle distalization (left, patella alta)",
+      summary: "In a knee with a high patella that keeps dislocating, the tibial tubercle is cut with the patellar tendon attached, moved down and fixed. The patella is lowered and enters the femoral groove earlier. The left knee is seen from the lateral side.",
+      points: [
+        "The amount is planned on a lateral radiograph to bring the Caton–Deschamps index to about 1. Too much leaves a low patella",
+        "The Insall–Salvati ratio does not change, because the attachment of the tendon moves as well. The Caton–Deschamps index is used after surgery",
+        "Across five series the patella dislocated again in 1.75% (0-4.9%). Apprehension persists more often than that",
+        "Complications include infection (1.2%), nonunion of the tubercle (0.6%) and tibial fracture (0.6%)",
+        "It may be combined with reconstruction of the medial patellofemoral ligament or medial transfer of the tubercle",
+      ],
+      steps: ["Cut the tubercle with the tendon attached and clear bone below it", "Slide the tubercle down; the patella follows", "Fix it with two screws reaching the back of the tibia"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After transfer",
+      assumptions: [STEP_ASSUMPTION_EN, "The height of the patella (raised 32 mm from the original model) and the distance moved (14 mm)", "The length and slope of the cut, and the position and size of the screws"],
     },
   },
 ];
