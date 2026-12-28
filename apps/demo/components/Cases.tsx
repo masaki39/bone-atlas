@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { caseLegend, CATEGORY_NAME, TOPIC_NAME, classificationLinks, displayScenario, formatMeasure, frameMargin, measureLabel, measureName, REGION_NAME, relatedScenarios, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
+import { caseLegend, CATEGORY_NAME, TOPIC_NAME, classificationLinks, clearsSight, displayScenario, formatMeasure, frameMargin, measureLabel, measureName, REGION_NAME, relatedScenarios, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { CaseList } from "@/components/CaseList";
@@ -261,6 +261,7 @@ export function Cases() {
     viewer.applyScene(s.before);
     setSnap({ before: read(viewer, s), after });
     viewer.setSection(s.section ?? null);
+    viewer.setClearSight(clearsSight(s));
     viewer.setView(u.view ?? s.view);
     fit();
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
