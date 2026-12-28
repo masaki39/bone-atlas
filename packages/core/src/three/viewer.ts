@@ -270,6 +270,7 @@ export class AtlasViewer {
   private renderRequested = false;
   /** 最後に枠に収めた範囲 (`fitBox`) */
   private framed: THREE.Sphere | null = null;
+  private clearSight = false;
   /** 真上・真下から見るときに、手前をふさぐので描いていない立体 */
   private readonly outOfSight = new Set<THREE.Object3D>();
   /** 骨・線・ラベルの位置も計算し直す (false なら視点が動いただけ) */
@@ -1582,6 +1583,15 @@ export class AtlasViewer {
     this.requestRender();
   }
 
+  /**
+   * 真上・真下から見るときに、枠に収めた範囲より手前の立体を描かないようにする。
+   * はじめから上か下を向いている症例は、隠すものを症例の側で選んであるので使わない (`clearsSight`)
+   */
+  setClearSight(on: boolean): void {
+    this.clearSight = on;
+    this.requestRender();
+  }
+
   /** 表示中の骨 (または指定した骨) が収まるようにカメラを合わせる。 */
   frame(ids?: string[], margin = 1.15): void {
     this.fit(ids, margin);
@@ -1900,7 +1910,7 @@ export class AtlasViewer {
   private clearLineOfSight(): void {
     const { framed } = this;
     const dir = this.camera.position.clone().sub(this.controls.target).normalize().y;
-    const side = framed && Math.abs(dir) > STEEP ? Math.sign(dir) : 0;
+    const side = framed && this.clearSight && Math.abs(dir) > STEEP ? Math.sign(dir) : 0;
     if (!side && !this.outOfSight.size && this.camera.near === NEAR) return;
     for (const m of this.outOfSight) m.layers.set(0);
     this.outOfSight.clear();
@@ -1924,7 +1934,7 @@ export class AtlasViewer {
       o.layers.set(1);
       this.outOfSight.add(o);
     });
-    if (tall) this.setNear(Math.max(NEAR, this.camera.position.distanceTo(framed.center) - framed.radius * 1.2));
+    if (tall) this.setNear(Math.max(NEAR, this.camera.position.distanceTo(framed.center) - framed.radius * 1.7));
   }
 
   private setNear(near: number): void {

@@ -32,6 +32,7 @@ export async function openPage(browser, dist, { lang = "en", size: [W, H] = [560
       for (const b of v.loadedBones) v.setBoneVisible(b, s.groups.includes(v.atlas.bone(b).group) && !s.hidden?.includes(b));
       v.applyScene(s.before);
       v.setSection(s.section ?? null);
+      v.setClearSight?.(B.clearsSight(s));
       v.setView(view ?? s.view);
       v.frameScenes(B.scenarioStages(s), s.focus ?? v.loadedBones.filter((b) => v.isBoneVisible(b) && !b.startsWith("femur")), B.frameMargin?.(s) ?? (s.focus ? 1.25 : 1.05) /* 変更前の版と比べるとき、frameMargin のない版でも描けるように */);
       v.applyScene(typeof phase === "number" ? B.scenarioStages(s)[phase] : s[phase]);

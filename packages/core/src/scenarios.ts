@@ -70,6 +70,8 @@ export function displayScenario(s: Scenario): Scenario {
 
 /** The margin to pass to `viewer.frameScenes` for a scenario. */
 export const frameMargin = (s: Pick<Scenario, "focus" | "zoom">): number => (s.focus ? 1.25 : 1.05) / (s.zoom ?? 1);
+/** 真上・真下から見たときに、手前の立体を描かないようにする症例か (`AtlasViewer.setClearSight`)。はじめから上か下を向いている症例は、隠すものを選んであるので使わない */
+export const clearsSight = (s: Pick<Scenario, "view">): boolean => s.view !== "superior" && s.view !== "inferior";
 
 /** Every state of a scenario in order: before, the steps (if any), after. `text.steps[i]` names the move from stage i to i + 1. */
 export const scenarioStages = (s: Pick<Scenario, "before" | "steps" | "after">): SceneSpec[] => [s.before, ...(s.steps ?? []), s.after];
