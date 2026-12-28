@@ -1795,9 +1795,9 @@ export class Implants {
         return this.addResurfacingHead(ctx, spec.side);
       case "boneLesion": {
         const { bone, lumps, specks } = BONE_LESIONS[spec.lesion];
-        this.addLumps(ctx, bone, spec.side, lumps, `bone-lesion-${spec.lesion}`, spec.lesion === "aneurysmal" ? this.materials.bloodCyst : this.materials.tumor);
+        this.addLumps(ctx, bone, spec.side, lumps, `bone-lesion-${spec.lesion}`, spec.filled ? this.materials[spec.filled] : spec.lesion === "aneurysmal" ? this.materials.bloodCyst : this.materials.tumor);
         const f = limbAxes(ctx.atlas, `${bone}_${spec.side}`);
-        if (!f) return;
+        if (!f || spec.filled) return;
         const g = new THREE.Group();
         g.name = `bone-lesion-extra-${spec.side}`;
         for (const q of specks ?? []) {
