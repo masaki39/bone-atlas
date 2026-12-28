@@ -83,6 +83,8 @@ export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
   [["sagittal imbalance", "腰曲がり", "flat back"], ["成人脊柱変形", "矢状面アライメント"]],
   [["claw hand", "clawhand", "鉤爪手", "かぎ爪手", "ulnar claw"], ["鷲手"]],
   [["anti-claw", "lasso"], ["ラッソ法"]],
+  [["eosinophilic granuloma", "langerhans", "ランゲルハンス", "好酸球性肉芽腫"], ["扁平椎"]],
+  [["隅角解離", "椎体隅角解離", "anterior schmorl"], ["椎体辺縁分離"]],
   [["patella baja", "patella infera", "膝蓋骨低位"], ["膝蓋骨の高さ", "伸展拘縮"]],
   [["patella alta", "膝蓋骨高位", "insall-salvati", "caton-deschamps", "caton"], ["膝蓋骨の高さ", "脛骨粗面の遠位"]],
   [["arthrofibrosis", "関節線維症"], ["伸展拘縮"]],
