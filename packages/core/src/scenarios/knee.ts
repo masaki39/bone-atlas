@@ -1,3 +1,4 @@
+import { apexApophysitis } from "../fracture";
 import { expandedTibia, longBoneZones, type LongBoneZone } from "../boneLesions";
 import { toddlerFracture, tibialDefectFill } from "../fracture";
 import { microfracture, type MicrofractureStage } from "../icrs";
@@ -7143,6 +7144,46 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Distal femur",
       afterLabel: "All three zones",
       assumptions: ["The zones are shown side by side; they do not follow one another", "The levels that divide the zones. The bone is adult, so the epiphysis is taken as the part below the level of the former growth plate", "Only typical sites are listed. Every tumor can arise elsewhere"],
+    },
+  },
+  {
+    id: "sinding-larsen-johansson",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "シンディング・ラーセン・ヨハンソン病 (左、膝蓋骨の下の端)",
+    name_en: "Sinding-Larsen-Johansson disease (left, inferior pole of the patella)",
+    summary: "成長期に、膝蓋腱に繰り返し引かれて、膝蓋骨の下の端の骨 (黄) が細かく分かれて痛む。オスグッド病が腱の下の端で起こるのに対し、こちらは上の端で起こる。",
+    points: [
+      "走る・跳ぶ運動をする 10〜14 歳ごろに多い",
+      "膝蓋骨の下の端を押すと痛い。跳ぶ、しゃがむ、階段で強くなる",
+      "X 線で下の端の骨が分かれたり、いびつになったりする。超音波と MRI では、腱の付け根のむくみも見える",
+      "急に痛みが出て膝を伸ばせないときは、膝蓋骨のスリーブ骨折を考える",
+      "運動を減らし、大腿四頭筋の伸びをよくして待つ。成長が進むと、ほとんどは自然に治る",
+    ],
+    groups: GROUPS,
+    focus: JUMPER_FOCUS,
+    hidden: RIGHT_LEG,
+    view: "left",
+    measures: [],
+    before: { ...jumper(false) },
+    after: { ...jumper(false), fractures: [apexApophysitis("L")] },
+    beforeLabel: "正常",
+    afterLabel: "下の端の骨が分かれる",
+    assumptions: ["大人の骨の形で描いている", "分かれた骨の数・大きさ・隙間 (1〜2 mm)。見えるように少し大きくした"],
+    en: {
+      name: "Sinding-Larsen-Johansson disease (left, inferior pole of the patella)",
+      summary: "During growth, repeated pull of the patellar tendon breaks up the bone at the lower tip of the patella (yellow) and it hurts. Osgood–Schlatter disease occurs at the lower end of the tendon; this one occurs at the upper end.",
+      points: [
+        "Most common around the ages of 10–14 in children who run and jump",
+        "The lower tip of the patella is tender. Jumping, squatting and stairs make it worse",
+        "Radiographs show a fragmented or irregular lower tip. Ultrasound and MRI also show swelling where the tendon attaches",
+        "If pain starts suddenly and the knee cannot be straightened, think of a patellar sleeve fracture",
+        "Less sport, stretching of the quadriceps, and time. Most cases settle by themselves as growth goes on",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Fragmented lower tip",
+      assumptions: ["Drawn with adult bones", "The number, size and gaps (1–2 mm) of the fragments, slightly enlarged so that they can be seen"],
     },
   },
 ];
