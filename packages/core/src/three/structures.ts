@@ -8,7 +8,8 @@ import type { StructureId } from "../scene";
 import { firstRibCut } from "../thoracicOutlet";
 import type { Side, Vec3 } from "../types";
 import { alongMuscle, insertionShift, INSERTIONS, type MovedMuscle } from "../trapeziusPalsy";
-import { flailCut, type FlailSpec, PLATE, ribPlates, splitRibs, SUNKEN } from "../flail";
+import { STERNUM_SHIFT, sternumCut, sternumPlates, type SternumSpec } from "../sternum";
+import { type RibPlate, flailCut, type FlailSpec, PLATE, ribPlates, splitRibs, SUNKEN } from "../flail";
 import { isScm, retracted, scmFollow, type TorticollisSpec } from "../torticollis";
 import { clavicleAxis, type ClaviclePoint, pressedBehindClavicle } from "../mediastinum";
 import { ALAR, CONDYLE_CHIP, mirrorAtDens } from "../upperCervical";
@@ -165,43 +166,51 @@ export function flailSegment(geom: THREE.BufferGeometry): Map<string, THREE.Buff
   return new Map(Object.entries(parts).map(([k, { p, n }]) => [k, new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(p, 3)).setAttribute("normal", new THREE.Float32BufferAttribute(n, 3))]));
 }
 
+/** 胸骨体を、折れた所で上 (keep) と下 (removed) に分ける */
+export function sternumParts(geom: THREE.BufferGeometry): Map<string, THREE.BufferGeometry> {
+  return cutSolid(geom.getAttribute("position").array, geom.getAttribute("normal").array, geom.index!.array, sternumCut(), { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] });
+}
+
 /** 肋骨のプレートとスクリュー */
 function ribPlateGroup(geom: THREE.BufferGeometry): THREE.Group {
-  const g = new THREE.Group();
-  g.name = "rib-plates";
-  const mat = MATERIALS.rod();
   const pos = restOf(geom);
-  splitRibs(pos, geom.index!.array).ribs.forEach((tris, i) => {
-    for (const { path, screws } of ribPlates(i, pos, tris)) {
-      const at = (x: (typeof path)[number], w: number, h: number) => x.p.map((v, k) => v + x.wide[k] * w + x.out[k] * h);
-      const [w, lo, hi] = [PLATE.width / 2, 0.3, 0.3 + PLATE.thick];
-      const verts = path.flatMap((x) => [at(x, -w, lo), at(x, w, lo), at(x, w, hi), at(x, -w, hi)]);
-      const idx: number[] = [0, 1, 2, 0, 2, 3];
-      const last = (path.length - 1) * 4;
-      idx.push(last, last + 2, last + 1, last, last + 3, last + 2);
-      for (let j = 0; j + 1 < path.length; j++) for (let k = 0; k < 4; k++) {
-        const [a, b, c, d] = [j * 4 + k, j * 4 + ((k + 1) % 4), (j + 1) * 4 + k, (j + 1) * 4 + ((k + 1) % 4)];
-        idx.push(a, c, b, b, c, d);
-      }
-      const plate = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(verts.flat(), 3)).setIndex(idx);
-      faceOutward(plate);
-      const flat = plate.toNonIndexed();
-      flat.computeVertexNormals();
-      plate.dispose();
-      g.add(new THREE.Mesh(flat, mat));
-      for (const s of screws) {
-        const x = path[s];
-        const screw = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 2.2, 1.6, 16), mat);
-        screw.position.set(...(at(x, 0, hi + 0.7) as Vec3));
-        screw.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...x.out));
-        g.add(screw);
-      }
+  return plateGroup("rib-plates", splitRibs(pos, geom.index!.array).ribs.flatMap((tris, i) => ribPlates(i, pos, tris)));
+}
+
+/** 面に沿う点の列から、プレートとスクリューの頭を作る */
+function plateGroup(name: string, plates: RibPlate[]): THREE.Group {
+  const g = new THREE.Group();
+  g.name = name;
+  const mat = MATERIALS.rod();
+  for (const { path, screws } of plates) {
+    const at = (x: (typeof path)[number], w: number, h: number) => x.p.map((v, k) => v + x.wide[k] * w + x.out[k] * h);
+    const [w, lo, hi] = [PLATE.width / 2, 0.3, 0.3 + PLATE.thick];
+    const verts = path.flatMap((x) => [at(x, -w, lo), at(x, w, lo), at(x, w, hi), at(x, -w, hi)]);
+    const idx: number[] = [0, 1, 2, 0, 2, 3];
+    const last = (path.length - 1) * 4;
+    idx.push(last, last + 2, last + 1, last, last + 3, last + 2);
+    for (let j = 0; j + 1 < path.length; j++) for (let k = 0; k < 4; k++) {
+      const [a, b, c, d] = [j * 4 + k, j * 4 + ((k + 1) % 4), (j + 1) * 4 + k, (j + 1) * 4 + ((k + 1) % 4)];
+      idx.push(a, c, b, b, c, d);
     }
-  });
+    const plate = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(verts.flat(), 3)).setIndex(idx);
+    faceOutward(plate);
+    const flat = plate.toNonIndexed();
+    flat.computeVertexNormals();
+    plate.dispose();
+    g.add(new THREE.Mesh(flat, mat));
+    for (const s of screws) {
+      const x = path[s];
+      const screw = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 2.2, 1.6, 16), mat);
+      screw.position.set(...(at(x, 0, hi + 0.7) as Vec3));
+      screw.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...x.out));
+      g.add(screw);
+    }
+  }
   return g;
 }
 
-type Opened = { craniectomy?: boolean; occiputShift?: Vec3; condyles?: { fractured?: Side; type?: 1 | 2 | 3 }; ribResection?: Side; paralysed?: StructureId[]; transferred?: MovedMuscle[]; torticollis?: TorticollisSpec; flail?: FlailSpec; showResected?: boolean };
+type Opened = { craniectomy?: boolean; occiputShift?: Vec3; condyles?: { fractured?: Side; type?: 1 | 2 | 3 }; ribResection?: Side; paralysed?: StructureId[]; transferred?: MovedMuscle[]; torticollis?: TorticollisSpec; flail?: FlailSpec; sternum?: SternumSpec; showResected?: boolean };
 
 interface Item {
   id: StructureId;
@@ -251,6 +260,7 @@ export class Structures {
   private readonly alar = new Map<string, THREE.Mesh>();
 
   private plates: THREE.Group | null = null;
+  private sternumPlates: THREE.Group | null = null;
 
   constructor(
     private readonly atlas: Atlas,
@@ -322,12 +332,23 @@ export class Structures {
     const plated = flail?.stage === "plated" && !!thorax?.mesh.visible;
     if (plated && !this.plates) this.group.add((this.plates = ribPlateGroup(thorax!.whole!)));
     if (this.plates) this.plates.visible = plated;
+    const { sternum } = this.opened;
+    this.openItem("sternum", sternum ? "broken" : "", false, sternumParts, FLAIL_COLOR);
+    this.slideSternum(sternum?.stage === "displaced" ? 1 : 0);
+    const held = sternum?.stage === "plated" && !!this.items.get("sternum")?.mesh.visible;
+    if (held && !this.sternumPlates) this.group.add((this.sternumPlates = plateGroup("sternal-plates", sternumPlates())));
+    if (this.sternumPlates) this.sternumPlates.visible = held;
     this.openItem("first_ribs", rib ? `resection_${rib}` : "", true, (g) => ribResection(g, rib!));
   }
 
   /** 後頭骨を環椎からずらす (mm) */
   shiftOcciput(by: Vec3): void {
     this.items.get("occiput")?.mesh.position.set(...by);
+  }
+
+  /** 胸骨の下の骨片を後ろへずらす。k: 0 = 元の位置 */
+  slideSternum(k: number): void {
+    this.items.get("sternum")?.cuts?.get("broken")?.part.position.set(...(STERNUM_SHIFT.map((x) => x * k) as Vec3));
   }
 
   /** 動揺胸郭の骨片を内側へ動かす。k: 0 = 元の位置、1 = 息を吸ったとき */
@@ -556,11 +577,11 @@ export class Structures {
       (m.material as THREE.Material).dispose();
     }
     this.alar.clear();
-    this.plates?.traverse((o) => {
+    for (const plates of [this.plates, this.sternumPlates]) plates?.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
       o.geometry.dispose();
       o.material.dispose();
     });
-    this.plates = null;
+    this.plates = this.sternumPlates = null;
   }
 }

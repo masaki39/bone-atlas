@@ -1,6 +1,7 @@
 import { nashMoeVertebra, type NashMoeGrade } from "../nashMoe";
 import { wiltseScene } from "../wiltse";
 import type { FlailSpec } from "../flail";
+import type { SternumSpec } from "../sternum";
 import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
 import { limbusVertebra, castellviVertebra, type CastellviType, modicChange, aoSpineInjury, type AoSpineType, ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
@@ -227,6 +228,9 @@ const HEADING = 35;
 const FLAIL_GROUPS = ["thoracic"];
 const FLAIL_FOCUS = ["T1", "T12"];
 const chest = (stage?: FlailSpec["stage"]): SceneSpec => ({ heading: -HEADING, soft: { cord: false, structures: ["ribs", "first_ribs", "sternum"], ...(stage && { flail: { stage } }) } });
+
+/** 胸骨体の骨折。左の前から見る */
+const sternal = (stage?: SternumSpec["stage"]): SceneSpec => ({ heading: -42, soft: { cord: false, structures: ["ribs", "first_ribs", "sternum"], ...(stage && { sternum: { stage } }) } });
 
 /** Nash–Moe 法。L1 だけを見せ、椎弓根が見えるように骨を透かす */
 const nashMoe = (grade: NashMoeGrade): SceneSpec => ({ soft: { discs: false, cord: false }, ghost: ["L1"], fractures: [nashMoeVertebra(grade)] });
@@ -2114,6 +2118,91 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Limbus vertebra",
       assumptions: ["The size of the fragment (about 7 mm in both directions) and the width of the gap", "The disc material in the gap is drawn in the color used for cartilage"],
+    },
+  },
+  {
+    id: "sternal-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "thoracic",
+    name_ja: "胸骨骨折 (胸骨体)",
+    name_en: "Sternal fracture (body of the sternum)",
+    summary: "胸の前を強く打って、胸の真ん中の骨 (胸骨) が横に折れたもの。下の骨片 (橙) が後ろへずれて重なった例。左の前から見た図。",
+    points: [
+      "交通事故が最も多い原因で、ハンドルやシートベルトで胸を打って起こる。転落が続く",
+      "胸骨体に多いとする報告が多いが、胸骨柄のほうが多かった報告 (59%) もある",
+      "胸骨だけの骨折は 26% ほどで、多くは肋骨骨折・肺挫傷・気胸・背骨の骨折を伴う。ほかのけがの重さが経過を決める",
+      "診断は CT が最も確か。側面の X 線像より見つけやすい",
+      "心臓の打撲を疑い、心電図とトロポニンを調べる。どちらも正常で、ほかにけがもなければ帰宅できる",
+      "胸骨だけの骨折は、痛みを抑えて経過をみれば多くがよく治る",
+    ],
+    groups: FLAIL_GROUPS,
+    focus: ["sternum_body_top", "sternum_body_low"],
+    zoom: 0.62,
+    view: "left",
+    measures: [],
+    before: sternal(),
+    after: sternal("displaced"),
+    beforeLabel: "正常",
+    afterLabel: "胸骨骨折",
+    assumptions: ["折れる高さと、ずれの量 (後ろへ 11 mm、重なり 6 mm)。ずれる向きは例によって違う", "肋軟骨のちぎれ、心臓・肺・血管は描いていない"],
+    en: {
+      name: "Sternal fracture (body of the sternum)",
+      summary: "A hard blow to the front of the chest breaks the breastbone across. In this example the lower fragment (orange) is pushed back and overlaps. Seen from the front left.",
+      points: [
+        "Traffic accidents are the leading cause, when the chest hits the steering wheel or is held by the seat belt. Falls come next",
+        "Most reports find the body to be the usual site, but in one series the manubrium was more common (59%)",
+        "Only about 26% are isolated. Most come with rib fractures, lung contusion, pneumothorax or spinal fractures, and those injuries decide the outcome",
+        "CT is the most reliable test and shows more fractures than a lateral radiograph",
+        "Blunt cardiac injury is checked for with an ECG and troponin. If both are normal and there is no other injury, the patient can go home",
+        "Isolated fractures usually heal well with pain control alone",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Sternal fracture",
+      assumptions: ["The level of the break and the displacement (11 mm back, 6 mm of overlap). The direction differs from case to case", "Tears of the costal cartilage, the heart, lungs and vessels are not drawn"],
+    },
+  },
+  {
+    id: "sternal-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "thoracic",
+    name_ja: "胸骨骨折のプレート固定",
+    name_en: "Plating of a sternal fracture",
+    summary: "後ろへずれた骨片を引き上げて戻し、胸骨の前の面に縦に当てた 2 枚のプレートで留める。左の前から見た図。",
+    points: [
+      "手術をするのは一部だけ。大きなずれ (半分以上)、不安定な骨折、動揺胸郭で呼吸が保てないとき、強い痛みが続くとき、癒合しないときに考える。決まった指針はまだない",
+      "胸の真ん中を縦に切り、骨膜を保ちながら骨折を整復する",
+      "すぐうしろに心臓と大血管がある。スクリューは骨の厚みを測って長さを選び、うしろへ突き抜けないようにする",
+      "報告は少人数だが、多くで癒合している。痛み止めの量が減ったとする報告もある",
+      "胸の中のけがで開胸するときに、一緒に固定することもある",
+    ],
+    groups: FLAIL_GROUPS,
+    focus: ["sternum_body_top", "sternum_body_low"],
+    zoom: 0.62,
+    view: "left",
+    measures: [],
+    before: sternal("displaced"),
+    steps: () => [sternal("reduced")],
+    after: sternal("plated"),
+    stepLabels: ["下の骨片を前へ引き上げて戻す", "縦の 2 枚のプレートで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "プレートの枚数・長さ (約 6.5 cm)・位置と、スクリューの数", "折れる高さと、ずれの量"],
+    en: {
+      name: "Plating of a sternal fracture",
+      summary: "The fragment that was pushed back is lifted into place and held with two plates along the front of the sternum. Seen from the front left.",
+      points: [
+        "Only a minority need surgery. It is considered for marked displacement (half the thickness or more), unstable fractures, flail chest with respiratory failure, persistent severe pain and nonunion. There are no agreed guidelines yet",
+        "A midline incision is used, and the fracture is reduced while the periosteum is preserved",
+        "The heart and great vessels lie just behind. The thickness of the bone is measured so that no screw passes through the back",
+        "The series are small, but most report union. Some found that less pain medication was needed",
+        "It may be done at the same time as an open operation for injuries inside the chest",
+      ],
+      steps: ["Lift the lower fragment forward into place", "Fix it with two longitudinal plates"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The number, length (about 6.5 cm) and position of the plates, and the number of screws", "The level of the break and the displacement"],
     },
   },
 ];
