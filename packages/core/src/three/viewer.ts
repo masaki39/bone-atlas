@@ -38,7 +38,7 @@ import {
   addLateralWallOverlays,
   addTipApexOverlays,
   addCenterEdgeOverlays, addAlphaOverlay, addIlioischialOverlay, addKleinOverlay, addMeyerdingOverlay, addCroweOverlay, addDdhOverlay, addRadiocapitellarOverlay, addHumeralLineOverlay,
-  addBoehlerOverlays,
+  addBoehlerOverlays, addPatellaHeightOverlays,
   addAcromiohumeralOverlay, addCoracoclavicularOverlay,
   addHalluxOverlays,
   addShoulderCenterOverlay,
@@ -1082,6 +1082,8 @@ export class AtlasViewer {
         return addShoulderCenterOverlay(this, "L");
       case "halluxL":
         return addHalluxOverlays(this, "L");
+      case "patellaHeightL":
+        return addPatellaHeightOverlays(this);
       case "boehlerL":
         return addBoehlerOverlays(this, "L");
       case "humeralNeckL":

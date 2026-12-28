@@ -1898,7 +1898,8 @@ export class Implants {
         // 粗面の前後の位置は左右の骨で違うので、入口だけ合わせる
         const front = toLocal(f, ctx.local(`tibial_tuberosity_${spec.side}`))[2] - 34;
         const [[l, u, a], tip] = TRANSFER_SCREWS[spec.index];
-        this.addLagScrewAlong(ctx, `tibia_${spec.side}`, v3(fromLocal(f, [l, u, a + front])), v3(fromLocal(f, tip)), 4.5, `transfer-screw${spec.index}-${spec.side}`, true);
+        const drop = spec.drop ?? 0;
+        this.addLagScrewAlong(ctx, `tibia_${spec.side}`, v3(fromLocal(f, [l, u - drop, a + front - drop * 0.12])), v3(fromLocal(f, [tip[0], tip[1] - drop, tip[2]])), 4.5, `transfer-screw${spec.index}-${spec.side}`, true);
         return;
       }
       case "sinusTarsiImplant": {

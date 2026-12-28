@@ -1,3 +1,4 @@
+import { catonDeschamps, insallSalvati, PATELLA_HEIGHT_REQUIRES } from "./patellaHeight";
 import type { Locale } from "./i18n";
 import { below, endplateKey, toLocal, VERTEBRAE, type Axes } from "./anatomy";
 import type { PointLookup, Side, Vec3 } from "./types";
@@ -299,7 +300,8 @@ export function roussoulyType(get: PointLookup): string {
 
 // ------------------------------------------------------------ 一覧
 
-export type MeasureUnit = "°" | "mm" | "%";
+/** ratio: 単位のない比 (小数 2 桁で出す) */
+export type MeasureUnit = "°" | "mm" | "%" | "ratio";
 
 // ------------------------------------------------------------ 上位頸椎 (upperCervical.ts の派生ランドマーク)
 
@@ -596,6 +598,14 @@ export const MEASURES: MeasureDef[] = [
     requires: ["calcaneal_ant_process", "calcaneal_facet", "calcaneal_tuberosity", "knee_center", "ankle_center"].map((x) => `${x}_${side}`),
     compute: (g) => boehlerAngle(g, side), normal: "25–40°", source: "Intra-articular Calcaneus Fractures: Current Concepts Review. Foot Ankle Orthop 2020",
   })),
+  {
+    id: "ISI-L", abbr: "Insall–Salvati", abbr_ja: "Insall–Salvati 比", name_ja: "Insall–Salvati 比 (左。膝蓋腱の長さ / 膝蓋骨の長さ)", name_en: "Insall–Salvati ratio (left; patellar tendon length over patellar length)", unit: "ratio",
+    requires: PATELLA_HEIGHT_REQUIRES, compute: insallSalvati, normal: "0.8–1.2", source: "Patellar height changes after treatment of tibia plateau fractures. PMC10043896",
+  },
+  {
+    id: "CDI-L", abbr: "Caton–Deschamps", abbr_ja: "Caton–Deschamps 比", name_ja: "Caton–Deschamps 比 (左。関節面の下端から脛骨の前上縁 / 関節面の長さ)", name_en: "Caton–Deschamps index (left; lower articular edge to the tibial plateau over the length of the articular surface)", unit: "ratio",
+    requires: PATELLA_HEIGHT_REQUIRES, compute: catonDeschamps, normal: "0.6–1.3", source: "Patellar height changes after treatment of tibia plateau fractures. PMC10043896",
+  },
   ...(["L", "R"] as const).flatMap((side): MeasureDef[] => {
     const requires = ["knee_center", "ankle_center", "metatarsal1_base", "metatarsal1_head", "metatarsal2_base", "metatarsal2_head", "hallux_base", "hallux_neck"].map((x) => `${x}_${side}`);
     const source = "Hallux Valgus. Foot Ankle Orthop 2021";
@@ -689,5 +699,6 @@ export const measureName = (m: MeasureDef, locale: "en" | "ja" = "en"): string =
 /** 計測値を単位つきの文字列にする。 */
 export function formatMeasure(m: MeasureDef, v: number): string {
   if (!Number.isFinite(v)) return "–";
+  if (m.unit === "ratio") return v.toFixed(2);
   return m.unit === "°" ? `${v.toFixed(1)}°` : m.unit === "mm" ? `${v.toFixed(0)} mm` : `${v.toFixed(0)}%`;
 }
