@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { fromLocal } from "../src/anatomy";
-import { AKIN_SCREW, DORSAL_BRIDGE_PLATE, FIBULAR_NAIL, limbAxes, RETROGRADE_NAIL, SCARF_SCREWS, SHOULDER_FUSION_SCREWS, WRIST_FIXATOR } from "../src/fracture";
+import { AKIN_SCREW, DISTAL_RADIUS_WIRES, DORSAL_BRIDGE_PLATE, FIBULAR_NAIL, limbAxes, PATELLA_PLATES, RETROGRADE_NAIL, SCARF_SCREWS, SHOULDER_FUSION_SCREWS, TIBIAL_FIXATOR, WRIST_FIXATOR } from "../src/fracture";
 import type { Vec3 } from "../src/types";
 import { SHORT_HUMERAL_NAIL_LOCKS } from "../src/humeralNail";
 import { atlas, geometry, signedDepth } from "./helpers";
@@ -50,4 +50,30 @@ it("fibular nail: the nail and its locking screws stay in the fibula", () => {
 it("short humeral nail: the head screws stop short of the joint surface", () => {
   const f = limbAxes(atlas, "humerus_L")!;
   for (const s of SHORT_HUMERAL_NAIL_LOCKS.proximal) expect(signedDepth(geometry("humerus_L"), fromLocal(f, s[1]))).toBeGreaterThan(3);
+});
+
+it("tibial fixator: every pin crosses the canal and reaches the far cortex without going far past it", () => {
+  const g = geometry("tibia_L");
+  const { pins, dir, depth } = TIBIAL_FIXATOR;
+  pins.forEach(([, p], i) => {
+    const at = (d: number) => p.map((v, k) => v + dir[k] * d) as Vec3;
+    expect(signedDepth(g, p)).toBeGreaterThan(6);
+    expect(signedDepth(g, at(-depth[i] + 4))).toBeGreaterThan(0);
+    expect(signedDepth(g, at(-depth[i]))).toBeGreaterThan(-3);
+  });
+});
+
+it("distal radius wires: they hold both the fragment and the shaft", () => {
+  const g = geometry("radius_L");
+  for (const w of DISTAL_RADIUS_WIRES) {
+    for (const t of [0.4, 0.6, 0.8, 0.95]) expect(signedDepth(g, along(w, t))).toBeGreaterThan(0);
+    expect(signedDepth(g, w[1])).toBeGreaterThan(-2);
+    expect(w[1][1]).toBeGreaterThan(38);
+  }
+});
+
+it("patella plates: the screws stay out of the joint", () => {
+  const f = limbAxes(atlas, "patella_L")!;
+  const g = geometry("patella_L");
+  for (const { l, points, screws } of PATELLA_PLATES) for (const [i, d] of screws) expect(signedDepth(g, fromLocal(f, [l, points[i - 1][0], points[i - 1][1] - d]))).toBeGreaterThan(0.8);
 });

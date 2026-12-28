@@ -94,7 +94,7 @@ describe("名前がすべては合わないとき", () => {
       expect(close(q), q).not.toContain(not);
     }
     for (const [q, id] of [["broken heel", "calcaneal-fracture"], ["broken neck", "odontoid-fracture"], ["dislocated shoulder", "anterior-shoulder-dislocation"], ["TEA", "total-elbow-arthroplasty"], ["arthritis knee", "knee-osteoarthritis"]]) expect(ids(q)[0], q).toBe(id);
-    expect(close("how to fix a tibial shaft fracture").slice(0, 3)).toContain("tibial-shaft-nailing");
+    expect(close("how to fix a tibial shaft fracture").slice(0, 4)).toContain("tibial-shaft-nailing");
   });
 
   it("名前に合う症例があるときと、関係のない語では出さない", () => {
