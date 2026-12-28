@@ -15,7 +15,7 @@ import { useComments } from "@/lib/useComments";
 import { ALL_CASE_IDS } from "@/lib/caseSearch";
 import { DEFAULT_ID, embedCode, embedPath, ogImage } from "@/lib/cases";
 import { caseSheet } from "@/lib/media";
-import { SITE } from "@/lib/site";
+import { creditText, SITE, SITE_NAME } from "@/lib/site";
 import { casePath, formatPhase, readCaseUrl, readLocation, writeCaseUrl } from "@/lib/caseUrl";
 import { useLocale } from "@/lib/i18n";
 
@@ -30,8 +30,6 @@ const MAX_FRAME_MS = 50;
 const HOLD_MS = 600;
 /** 動画の最後に「後」の状態を見せておく時間 */
 const END_MS = 1200;
-/** 画像に添えるクレジット文 (CC BY 4.0 の表示) */
-const creditText = (name: string, url: string) => `“${name}”, bone-atlas (${url}), CC BY 4.0. 3D models: BodyParts3D, © The Database Center for Life Science, CC BY 4.0`;
 const CREDIT = "bone-atlas.masaki39.net (CC BY 4.0) · 3D models: BodyParts3D, © The Database Center for Life Science (CC BY 4.0)";
 /** この幅以下は縦に並べる (globals.css の @media と同じ値) */
 const NARROW = "(max-width: 760px)";
@@ -277,7 +275,7 @@ export function Cases() {
 
   // 一覧から切り替えたときも、タブの題名を症例に合わせる
   useEffect(() => {
-    document.title = `${tx.name} | bone-atlas`;
+    document.title = `${tx.name} | ${SITE_NAME}`;
   }, [tx.name]);
 
   const live = useLiveValue(useMemo(() => (viewer ? () => read(viewer, s) : null), [viewer, s, read]), 100);

@@ -2,15 +2,15 @@ import { SCENARIOS } from "bone-atlas";
 import { caseLines, REGION_LISTS, regionListPath, regionTitle } from "@/lib/caseLists";
 import { casePath, DATA_INDEX, DATA_SEARCH, dataPath } from "@/lib/caseUrl";
 import { embedCode, embedPath } from "@/lib/cases";
-import { REPO_URL, SITE } from "@/lib/site";
+import { REPO_URL, SITE, SITE_NAME } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 /** AI エージェント向けの説明 (https://llmstxt.org)。このサイトの URL を渡されたエージェントが、これだけで症例を載せられるように書く。 */
 export function GET() {
-  const body = `# bone-atlas
+  const body = `# ${SITE_NAME}
 
-> 3D bone models and ${SCENARIOS.length} animated before/after scenarios of orthopaedic disease, trauma and surgery, for teaching and slides. English and Japanese. Free to use.
+> 3D bone models and ${SCENARIOS.length} animated before/after scenarios of orthopaedic disease, trauma and surgery, for teaching and slides. English and Japanese. Text, pictures and videos: CC BY 4.0. Code: MIT.
 
 Put a case on any web page. No install and no build:
 
@@ -37,7 +37,7 @@ ${embedCode("pso")}
 - Full guide: ${REPO_URL}#readme. JavaScript API: ${REPO_URL}/blob/main/packages/core/README.md
 
 License: case text, pictures and videos are CC BY 4.0 (commercial use allowed); code is MIT. Keep both credits visible:
-- bone-atlas (${SITE}), CC BY 4.0
+- ${SITE_NAME} (${SITE}), CC BY 4.0
 - 3D models: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0
 
 Developed by AI and may contain errors. Schematic for teaching: not for diagnosis or surgical planning. Values without a source are listed as estimates on each case page.

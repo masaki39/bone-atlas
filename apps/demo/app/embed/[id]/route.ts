@@ -1,7 +1,7 @@
 import { SCENARIO_BY_ID } from "bone-atlas";
 import { CDN } from "@/lib/cases";
 import { casePath } from "@/lib/caseUrl";
-import { SITE } from "@/lib/site";
+import { SITE, SITE_NAME } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -18,7 +18,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${esc(s.text.en.name)} | bone-atlas</title>
+<title>${esc(s.text.en.name)} | ${SITE_NAME}</title>
 <link rel="canonical" href="${SITE}${casePath(id)}">
 <style>html,body{margin:0;height:100%;background:#0f1216}bone-atlas{height:100vh;height:100dvh}</style>
 </head>

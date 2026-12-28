@@ -5,7 +5,7 @@ import { Cases } from "@/components/Cases";
 import { JsonLd } from "@/components/JsonLd";
 import { casePath, dataPath } from "@/lib/caseUrl";
 import { caseTitle, embedCode, ogImage } from "@/lib/cases";
-import { SITE } from "@/lib/site";
+import { SITE, SITE_NAME } from "@/lib/site";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: casePath(id), types: { "application/json": dataPath(id) } },
-    openGraph: { title, description, url: casePath(id), siteName: "bone-atlas", type: "article", images: [{ ...ogImage(id), alt: s.text.en.name }] },
+    openGraph: { title, description, url: casePath(id), siteName: SITE_NAME, type: "article", images: [{ ...ogImage(id), alt: s.text.en.name }] },
   };
 }
 
@@ -32,7 +32,7 @@ export default async function CasePage({ params }: Props) {
   const { id } = await params;
   const { en, ja } = SCENARIO_BY_ID[id].text;
   const url = SITE + casePath(id);
-  const crumbs = [["bone-atlas", SITE], ["Cases", `${SITE}/cases`], [en.name, url]];
+  const crumbs = [[SITE_NAME, SITE], ["Cases", `${SITE}/cases`], [en.name, url]];
   return (
     <>
       <JsonLd data={{ "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) }} />
@@ -48,7 +48,7 @@ export default async function CasePage({ params }: Props) {
           learningResourceType: "3D animation",
           isAccessibleForFree: true,
           license: "https://creativecommons.org/licenses/by/4.0/",
-          isPartOf: { "@type": "WebSite", name: "bone-atlas", url: SITE },
+          isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE },
         }}
       />
       <Suspense
