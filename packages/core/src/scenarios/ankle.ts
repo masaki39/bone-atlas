@@ -8,7 +8,7 @@ import { eichenholtzFoot, eichenholtzTint, type EichenholtzStage } from "../eich
 import { takakuraAnkle, type TakakuraStage, brodskyFoot, type BrodskyType, johnsonStromFoot, type JohnsonStromStage, berndtHartyLesion, ruediAllgowerFracture, myersonInjury, type MyersonType, lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
 import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
-import { laugeHansenFracture, type LaugeHansenType, sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, bimalleolarEquivalent, calcanealFracture, essexLoprestiFracture, sangeorzanFracture, type EssexLoprestiType, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { laugeHansenFracture, type LaugeHansenType, sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, childFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, bimalleolarEquivalent, calcanealFracture, essexLoprestiFracture, sangeorzanFracture, type EssexLoprestiType, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { seeThroughFragments, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -178,6 +178,8 @@ const TAR_PARTS: ImplantSpec[] = (["tibia", "talus", "insert"] as const).map((pa
 
 /** 扁平足 (右)。土踏まずの側から見る */
 const FLAT_FOCUS = ["medial_malleolus_R", "calcaneal_tuberosity_R", "metatarsal1_head_R", "tibialis_posterior3_R"];
+/** 小児の扁平足 (左)。column は踵骨の前方の骨切りの段階 */
+const childFlat = (collapse: number, column?: "open" | "graft"): SceneSpec => ({ soft: none, heading: 24, showResected: false, fractures: childFlatfoot("L", { collapse, column }) });
 const flatfoot: SceneSpec = {
   soft: none,
   heading: -24,
@@ -6042,6 +6044,67 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before amputation",
       afterLabel: "Syme",
       assumptions: ["The levels are shown side by side; they are not steps of one operation", "The level of the cuts through the metatarsals and above the ankle", "Flaps, muscles, tendons and the deformity that may follow are not drawn"],
+    },
+  },
+  {
+    id: "pediatric-flatfoot",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    name_ja: "小児の可撓性扁平足 (左)",
+    name_en: "Flexible flatfoot in a child (left)",
+    summary: "体重をかけると土踏まずがつぶれ、かかとが外へ傾き、前足部が外を向く。つま先立ちにすると土踏まずが戻るのが「可撓性」の印。足を上から見る。",
+    points: ["幼い子どもではよくある形で、多くは痛みがなく、成長とともに目立たなくなる。痛みがなければ治療は要らない", "距骨の頭が内側へ倒れて舟状骨からはみ出し、内側に出っ張って見える", "足の外側の列 (踵骨と立方骨) が、内側の列より短く見える。延長骨切りはここを延ばす", "つま先立ちでも土踏まずが戻らない硬い扁平足では、足根骨癒合や垂直距骨を疑う", "アキレス腱が硬いと症状が出やすく、残りやすい。まずストレッチや足底板で様子を見る"],
+    groups: ["foot"],
+    focus: ADDUCTUS_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    zoom: 1.08,
+    measures: [],
+    before: childFlat(0),
+    after: childFlat(1),
+    beforeLabel: "正常",
+    afterLabel: "扁平足",
+    assumptions: ["変形の角度と、外側の列が短い量 (約 7 mm)。大人の足の骨で描いた", "脛骨と腓骨は隠している"],
+    en: {
+      name: "Flexible flatfoot in a child (left)",
+      summary: "Under load the arch flattens, the heel tilts outward and the forefoot points outward. The arch returns on tiptoe, which is what \"flexible\" means. The foot is seen from above.",
+      points: ["Common in young children. Most have no pain and the shape becomes less marked with growth. Without pain no treatment is needed", "The head of the talus tips medially, is no longer covered by the navicular and bulges on the inner side", "The lateral column (calcaneus and cuboid) appears shorter than the medial column. A lengthening osteotomy addresses this", "If the arch does not return on tiptoe, the flatfoot is rigid; tarsal coalition or vertical talus is suspected", "A tight Achilles tendon makes symptoms more likely and more persistent. Stretching and insoles are tried first"],
+      beforeLabel: "Normal",
+      afterLabel: "Flatfoot",
+      assumptions: ["The angles of the deformity and the shortening of the lateral column (about 7 mm). Drawn with the bones of an adult foot", "The tibia and fibula are hidden"],
+    },
+  },
+  {
+    id: "calcaneal-lengthening",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "踵骨の延長骨切り (Evans 法、左)",
+    name_en: "Calcaneal lengthening osteotomy (Evans, left)",
+    summary: "踵骨の前のほうを切り、外側へくさび形に開いて骨をはめ、足の外側の列を延ばす。前足部の外向きが直り、距骨の頭が舟状骨に収まって、土踏まずが戻る。足を上から見る。",
+    points: ["足底板やストレッチで痛みが取れない、可撓性の扁平足で考える", "踵立方関節から約 1.5 cm 後ろで、前と中の関節面の間を通して切る", "はめる骨は腸骨や同種骨。鋼線 1〜2 本で留めることが多い", "アキレス腱が硬ければ延長し、内側の緩んだ支えを縫い縮めることもある", "踵立方関節の亜脱臼や外側の痛み、骨がつかないことがある。157 足の報告では、骨がつかないものが 4.5%、遅れたものが 1.3%", "踵立方関節の圧が上がり、関節症につながるという心配もある"],
+    groups: ["foot"],
+    focus: ADDUCTUS_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    zoom: 1.08,
+    measures: [],
+    before: childFlat(1),
+    after: childFlat(0, "graft"),
+    steps: () => [childFlat(0, "open")],
+    stepLabels: ["踵骨の前方を切って外側へ開き、前足部の向きを戻す", "開いた所に骨をはめる"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨を切る位置、開く角度 (14°、外側で約 7 mm)、移植骨の形", "手術のあとに、足がもとの形まで戻ること", "鋼線、アキレス腱の延長、内側の縫い縮めは描いていない"],
+    en: {
+      name: "Calcaneal lengthening osteotomy (Evans, left)",
+      summary: "The front of the calcaneus is cut and opened as a wedge on the lateral side, and bone is inserted to lengthen the lateral column. The forefoot turns back, the head of the talus is covered again and the arch returns. The foot is seen from above.",
+      points: ["Considered for a flexible flatfoot that stays painful despite insoles and stretching", "The cut is made about 1.5 cm behind the calcaneocuboid joint and passes between the anterior and middle facets", "The graft comes from the iliac crest or a donor. It is often held with one or two wires", "A tight Achilles tendon is lengthened, and the loose support on the medial side may be tightened", "Subluxation of the calcaneocuboid joint, lateral pain and nonunion can occur. In 157 feet, nonunion was seen in 4.5% and delayed union in 1.3%", "Higher pressure in the calcaneocuboid joint raises concern about later arthritis"],
+      steps: ["Cut the front of the calcaneus and open the lateral side, which turns the forefoot back", "Insert the bone graft"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The site of the cut, the angle of opening (14°, about 7 mm laterally) and the shape of the graft", "That the foot returns to its original shape after surgery", "Wires, Achilles tendon lengthening and tightening of the medial side are not drawn"],
     },
   },
 ];
