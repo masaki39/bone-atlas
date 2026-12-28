@@ -1,3 +1,4 @@
+import { transientHipEdema } from "../fracture";
 import type { GrafType } from "../graf";
 import { ddhHip, type DdhGrade } from "../ddhGrades";
 import { salterThompsonFemur } from "../fracture";
@@ -4563,6 +4564,46 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Ewing sarcoma",
       assumptions: ["The size and site of the tumor and of the mass outside the bone", "The number (three) and spacing of the periosteal layers. Real layers are thinner and closer together"],
+    },
+  },
+  {
+    id: "transient-hip-osteoporosis",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    name_ja: "大腿骨頭の一過性骨粗鬆症 (左)",
+    name_en: "Transient osteoporosis of the hip (left)",
+    summary: "骨頭の中心を通る前額断。骨頭から頸部に骨髄のむくみ (青) が広がり、急に股関節が痛む。多くは数か月で自然に治る。",
+    points: [
+      "中年の男性と、妊娠の後半の女性に多い。きっかけのない股関節の痛みで、体重をかけると強い",
+      "X 線は、初めは正常で、数週間後に骨頭が薄く写る。MRI では骨頭から頸部まで広いむくみが見える",
+      "骨頭の内側はむくみが及ばないことが多い",
+      "骨頭壊死との区別が大事。壊死では軟骨の下に帯状の境目があり、つぶれることがある。一過性骨粗鬆症にはない",
+      "体重を減らして待つと、およそ 6〜12 か月で治る。骨が弱い間は、頸部の骨折や軟骨下の骨折に気を付ける",
+    ],
+    groups: GROUPS,
+    focus: NECROSIS_FOCUS,
+    section: { landmark: "femoral_head_center_L", plane: "coronal", offset: 4, fill: true },
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: { soft: none, fractures: [transientHipEdema("L")] },
+    beforeLabel: "正常",
+    afterLabel: "骨髄のむくみ",
+    assumptions: ["むくみの範囲。実際の境目ははっきりしない", "青は MRI でのむくみを示す色で、X 線や見た目の色ではない"],
+    en: {
+      name: "Transient osteoporosis of the hip (left)",
+      summary: "Coronal section through the center of the head. Marrow edema (blue) spreads from the head into the neck and the hip suddenly hurts. It usually settles by itself within months.",
+      points: [
+        "Most common in middle-aged men and in women late in pregnancy. Hip pain starts without a cause and is worse on weight bearing",
+        "Radiographs are normal at first; after some weeks the head looks washed out. MRI shows edema through the head and neck",
+        "The medial part of the head is often spared",
+        "It must be told apart from osteonecrosis, which has a band-like border under the cartilage and may collapse. Transient osteoporosis has no such border",
+        "With protected weight bearing it resolves in about 6 to 12 months. While the bone is weak, watch for fractures of the neck or under the cartilage",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Marrow edema",
+      assumptions: ["The extent of the edema. The real border is indistinct", "Blue marks edema on MRI, not the color on radiographs or to the eye"],
     },
   },
 ];
