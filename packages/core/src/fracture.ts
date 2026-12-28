@@ -5751,7 +5751,7 @@ export function closingWedgeTibia(side: Side, { varus = 0, wedge, closed = 0 }: 
   const distal: FragmentSpec = { planes: [], pivot: CLOSING_HINGE, rotate: [0, 0, closed] };
   const below: CutPlane = { n: [s, c, 0], k: s * CLOSING_HINGE[0] + c * CLOSING_HINGE[1] };
   return [
-    { bone: `tibia_${side}`, bend, osteotomy: true, fragments: [{ planes: [{ n: [0, 1, 0], k: CLOSING_HINGE[1] }] }, { planes: [below], removed: true }, distal] },
+    { bone: `tibia_${side}`, bend, osteotomy: "shape" /* 支点の皮質は切らないので、線を引かない */, fragments: [{ planes: [{ n: [0, 1, 0], k: CLOSING_HINGE[1] }] }, { planes: [below], removed: true }, distal] },
     { bone: `fibula_${side}`, bend, osteotomy: true, fragments: [distal] },
   ];
 }

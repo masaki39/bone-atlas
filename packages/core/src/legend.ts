@@ -306,7 +306,7 @@ export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   mcpVolarPlate: VOLAR,
   thumbRadialFlap: ["Rebuilt radial ligament", "作り直した橈側の靱帯"],
   extraThumb: ["Extra thumb", "余った母指"],
-  boneLesion: { eadfc4: ["Specks of calcification", "石灰化の粒"], b23a3f: ["Blood-filled chambers", "血のたまった部屋"], e6d3a3: ["Layers of new periosteal bone", "骨膜の新しい骨の層"], b8925a: ["Layers of new periosteal bone", "骨膜の新しい骨の層"] },
+  boneLesion: { c9a67c: ["Cavity left after scraping", "掻き出したあとの空洞"], d9c27a: ["Bone graft", "移植骨"], eadfc4: ["Specks of calcification", "石灰化の粒"], b23a3f: ["Blood-filled chambers", "血のたまった部屋"], e6d3a3: ["Layers of new periosteal bone", "骨膜の新しい骨の層"], b8925a: ["Layers of new periosteal bone", "骨膜の新しい骨の層"] },
   haloVest: { cfdbe6: ["Vest", "ベスト"] },
   floatingThumb: { f0c6ac: SKIN },
   palmarCord: ["Cord in the palmar fascia", "手掌腱膜の索"],
