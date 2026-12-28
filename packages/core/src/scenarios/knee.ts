@@ -160,6 +160,7 @@ const HOFFA_HIDDEN = ["hip_R", "femur_R", "tibia_R", "fibula_R", "patella_R", "f
 /** Letenneur 分類 (左の外側顆)。骨折線が縦に見えるように、膝を外側の真横から見る */
 const letenneur = (type?: LetenneurType): SceneSpec => ({ soft: none, heading: 4, ...(type && { fractures: [letenneurFracture("L", type)] }) });
 const hoffa = (amount: number): SceneSpec => ({ soft: none, heading: 25, fractures: [hoffaFracture("L", amount)] });
+const RETROGRADE_FOCUS = ["femoral_nail_end_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const DISTAL_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const distalBroken: SceneSpec = { fractures: distalFemurFracture("L", { extension: 20, shortening: 12, posterior: 6 }), soft: none };
 
@@ -6848,6 +6849,46 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Meniscus lost",
       afterLabel: "Transplanted",
       assumptions: [STEP_ASSUMPTION_EN, "The width of the remaining rim", "The width and depth of the plugs and tunnels and the number and position of the sutures", "The graft has the shape of the original meniscus. In practice one of matching size is chosen", "The operation is done through small incisions with an arthroscope"],
+    },
+  },
+  {
+    id: "retrograde-femoral-nailing",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "大腿骨遠位部骨折の逆行性髄内釘 (左)",
+    name_en: "Retrograde nailing of a distal femur fracture (left)",
+    summary: "膝を曲げ、顆間窩から骨の中へ釘を入れて骨折部をまたぐ。遠位は外側から、近位は前から横止めのスクリューを入れて、回旋と短縮を防ぐ。",
+    points: [
+      "膝の関節の中から入れるので、釘の端を軟骨の面より沈めて膝蓋骨に当たらないようにする",
+      "同じ部位を比べた 193 人の報告では、癒合しなかったのは髄内釘で 4%、ロッキングプレートで 8.6%。機能の点数はプレートのほうが良かった",
+      "遠位の骨片が短くてスクリューが効かない骨折や、関節面が複雑に割れた骨折には向かない",
+    ],
+    groups: GROUPS,
+    focus: RETROGRADE_FOCUS,
+    zoom: 1.15,
+    hidden: RIGHT_KNEE,
+    view: "anterior",
+    measures: [],
+    before: distalBroken,
+    after: { fractures: distalFemurFracture("L"), soft: none, ghost: ["femur_L", "patella_L"], implants: [{ kind: "retrogradeFemoralNail", side: "L" }, { kind: "retrogradeFemoralLocks", side: "L" }] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }, { ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["牽引して長さを戻し、後ろへの傾きを直す", "顆間窩から釘を入れ、骨折部を越えて骨幹まで進める (骨を透かしてある)", "遠位と近位に横止めのスクリューを入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "釘の入り口・通り道・長さ・太さ (直径 11 mm) と、横止めスクリューの本数・位置は、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Retrograde nailing of a distal femur fracture (left)",
+      summary: "With the knee bent, a nail is passed into the femur through the intercondylar notch and across the fracture. Locking screws, from the lateral side distally and from the front proximally, stop rotation and shortening.",
+      points: [
+        "The nail enters through the knee joint, so its end is sunk below the cartilage to keep it clear of the patella",
+        "In a comparison of 193 patients, 4% did not heal after nailing and 8.6% after locked plating. Function scores were better after plating",
+        "It does not suit fractures with a distal fragment too short for the screws, or with a complex split of the joint surface",
+      ],
+      steps: ["Restore the length with traction and correct the backward tilt", "Pass the nail through the intercondylar notch, across the fracture and into the shaft (the bone is made transparent)", "Insert the distal and proximal locking screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The entry point, course, length and diameter (11 mm) of the nail and the number and position of the locking screws are chosen to fit this model"],
     },
   },
 ];
