@@ -262,6 +262,8 @@ export const LEGEND_COLORS: Record<string, string> = {
   "transient-hip-osteoporosis": "cutline:ff4d4f bone:8fb7d9",
   "fracture-healing": "healingSection:f5d76e healingSection:f7f1e2 healingSection:a83232 healingSection:8fc4e8 healingSection:e0a04c",
   "direct-bone-healing": "healingSection:f5d76e healingSection:a83232 healingSection:f7f1e2 healingSection:9b4d96",
+  "morel-lavallee-lesion": "morelSection:a8615a morelSection:f5d76e morelSection:f7f1e2 morelSection:e8b591 morelSection:d8202a morelSection:7d2328 morelSection:8c6bb0",
+  "morel-lavallee-drainage": "morelSection:a8615a morelSection:f5d76e morelSection:7d2328 morelSection:8c6bb0 morelSection:f7f1e2 morelSection:e8b591 morelSection:d8202a morelSection:5fb8c9",
   "high-tibial-osteotomy": "cutline:ff4d4f",
   "closing-wedge-tibial-osteotomy": "bone:ff4d4f",
   "distal-femoral-osteotomy": "cutline:ff4d4f",

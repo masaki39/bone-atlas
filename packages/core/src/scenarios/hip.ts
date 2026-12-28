@@ -1,3 +1,4 @@
+import type { MorelStage } from "../morelLavallee";
 import { type HealingStage, healingBone } from "../fractureHealing";
 import { transientHipEdema } from "../fracture";
 import type { GrafType } from "../graf";
@@ -295,6 +296,9 @@ const CHILD_FOCUS = ["greater_trochanter_L", "femoral_head_apex_L", "lateral_epi
 const CHILD_PLATE: SceneSpec["implants"] = [{ kind: "growthPlate", side: "L", at: "femur" }];
 const childBroken: SceneSpec = { soft: none, fractures: [pediatricFemoralShaftFracture("L", { flexion: 12, abduction: 5, external: 10, shortening: 15, posterior: 10 })], implants: CHILD_PLATE };
 const CHILD_BONES = ["大人の骨の形で描いている。成長軟骨は平らな板とした (実際は波打つ)", "Drawn with adult bones. The growth plate is shown flat; in reality it undulates"];
+
+/** モレル・ラバレー病変 (左の股関節の外側の前額断) */
+const morel = (stage: MorelStage): SceneSpec => ({ soft: none, implants: [{ kind: "morelSection", stage }] });
 
 /** 骨折の治り方の模式図 (大腿骨の骨幹の縦断) */
 const healing = (stage: HealingStage, broken = false): SceneSpec => ({ soft: none, ...(broken && { fractures: [healingBone()], showResected: false }), implants: [{ kind: "healingSection", stage }] });
@@ -4702,6 +4706,100 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Fracture",
       afterLabel: "United",
       assumptions: [STEP_ASSUMPTION_EN, "The size and number of the cutting cones (real ones are about 0.2 mm wide and are enlarged here)", "The size of the plate and the number of screws", "The source model has no medullary canal, so the canal and the thickness of the cortex are schematic"],
+    },
+  },
+  {
+    id: "morel-lavallee-lesion",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "モレル・ラバレー病変 (左の大転子の外側)",
+    name_en: "Morel-Lavallée lesion (lateral to the left greater trochanter)",
+    summary: "皮膚は破れていないのに、強くこすられて皮下の脂肪が筋膜からはがれ、そのすき間に血液とリンパ液がたまる。左の股関節の外側を縦に切り、前から見た模式図。",
+    points: [
+      "大転子のまわりが最も多く (36%)、大腿 (24%)、骨盤 (19%)、膝 (16%) と続く",
+      "筋膜を貫いて皮膚へ向かう血管とリンパ管がちぎれ、血液・リンパ液・壊れた脂肪がたまる",
+      "まわりに偽被膜ができると液が吸収されず、何か月、何年もたってから見つかることもある",
+      "ぶよぶよした腫れ、皮下出血、皮膚の感覚の鈍さが手がかり。はじめは打撲と間違えやすい",
+      "骨盤や寛骨臼の骨折に合併しやすく、その手術の感染が増える",
+      "超音波と MRI で、広がりと被膜の有無を調べる",
+    ],
+    groups: ["pelvis", "femur"],
+    hidden: ["hip_R", "femur_R", "patella_L", "patella_R", "sacrum"],
+    zoom: 1.12,
+    focus: ["greater_trochanter_L", "ASIS_L", "femoral_nail_bend_L"],
+    section: { landmark: "greater_trochanter_L", plane: "coronal", offset: 13.46, fill: true },
+    view: "anterior",
+    measures: [],
+    before: morel("normal"),
+    steps: () => [morel("sheared")],
+    after: morel("fluid"),
+    stepLabels: ["皮下が筋膜からはがれ、血管がちぎれる", "血液とリンパ液がたまり、偽被膜ができる"],
+    beforeLabel: "正常",
+    afterLabel: "液がたまる",
+    assumptions: [STEP_ASSUMPTION, "皮膚・脂肪・筋膜の厚さ、血管の位置と数", "はがれた範囲 (縦約 15 cm) と、液の厚さ", "股関節の筋は 1 つの帯にまとめて描いた"],
+    en: {
+      name: "Morel-Lavallée lesion (lateral to the left greater trochanter)",
+      summary: "The skin is unbroken, but a strong shearing force strips the fat from the fascia, and blood and lymph collect in the space. A schematic of the outer side of the left hip cut lengthwise and seen from the front.",
+      points: [
+        "The area around the greater trochanter is the most common site (36%), followed by the thigh (24%), pelvis (19%) and knee (16%)",
+        "The vessels and lymphatics that pass through the fascia to the skin are torn, and blood, lymph and damaged fat collect",
+        "A pseudocapsule prevents the fluid from being absorbed, so some lesions are found months or years later",
+        "A soft fluctuating swelling, bruising and reduced skin sensation are the clues. At first it is easily taken for a bruise",
+        "It often accompanies fractures of the pelvis and acetabulum and raises the infection rate after their surgery",
+        "Ultrasound and MRI show how far it extends and whether there is a capsule",
+      ],
+      steps: ["The fat is stripped from the fascia and the vessels tear", "Blood and lymph collect and a pseudocapsule forms"],
+      beforeLabel: "Normal",
+      afterLabel: "Fluid collection",
+      assumptions: [STEP_ASSUMPTION_EN, "The thickness of the skin, fat and fascia, and the position and number of the vessels", "The extent of the stripping (about 15 cm) and the depth of the fluid", "The hip muscles are drawn as a single band"],
+    },
+  },
+  {
+    id: "morel-lavallee-drainage",
+    category: "surgery",
+    topic: "decompression",
+    region: "hip",
+    name_ja: "モレル・ラバレー病変の洗浄とドレナージ (左)",
+    name_en: "Debridement and drainage of a Morel-Lavallée lesion (left)",
+    summary: "はがれた所の上と下の端に小さな切開を置き、液と壊れた脂肪を洗い出して、管 (ドレーン) を残す。外から圧迫して、すき間をつぶす。左の股関節の外側を縦に切り、前から見た模式図。",
+    points: [
+      "小さく新しいものは、圧迫と安静だけで治ることがある。骨盤まわりの圧迫では平均 6 週ほどかかる",
+      "針で吸うだけでは再びたまることが多い。偽被膜ができていれば、被膜も取り除く",
+      "液の細菌を調べる。感染すると、皮膚が壊死して植皮が要ることもある",
+      "すき間を残さないように、皮下を筋膜へ縫い付ける方法や、硬化剤を入れる方法もある",
+      "管は、出てくる液が十分に減ってから抜く",
+      "100 cm³ を超える大きなものを皮膚からの処置だけで治療すると、再発が多かった (15%)",
+    ],
+    groups: ["pelvis", "femur"],
+    hidden: ["hip_R", "femur_R", "patella_L", "patella_R", "sacrum"],
+    zoom: 1.12,
+    focus: ["greater_trochanter_L", "ASIS_L", "femoral_nail_bend_L"],
+    section: { landmark: "greater_trochanter_L", plane: "coronal", offset: 13.46, fill: true },
+    view: "anterior",
+    measures: [],
+    before: morel("fluid"),
+    steps: () => [morel("drained")],
+    after: morel("healed"),
+    stepLabels: ["上下の小さな切開から洗い、管を残す", "圧迫してすき間がつぶれ、皮下が筋膜に付く"],
+    beforeLabel: "手術前",
+    afterLabel: "癒着後",
+    assumptions: [STEP_ASSUMPTION, "切開の位置と幅、管の太さと通り道", "皮膚・脂肪・筋膜の厚さと、はがれた範囲", "圧迫の包帯は描いていない"],
+    en: {
+      name: "Debridement and drainage of a Morel-Lavallée lesion (left)",
+      summary: "Small incisions at the top and bottom of the stripped area are used to wash out the fluid and damaged fat, and a drain is left in. Compression from outside closes the space. A schematic of the outer side of the left hip cut lengthwise and seen from the front.",
+      points: [
+        "Small, fresh lesions may heal with compression and rest alone. Around the pelvis, compression took about 6 weeks on average",
+        "Fluid often returns after needle aspiration alone. If a pseudocapsule has formed, it is removed as well",
+        "The fluid is cultured. With infection, the skin may die and need a graft",
+        "To leave no space, the fat can be stitched down to the fascia, or a sclerosing agent can be used",
+        "The drain is removed once its output has fallen enough",
+        "Lesions over 100 cm³ treated only through the skin recurred more often (15%)",
+      ],
+      steps: ["Wash out through two small incisions and leave a drain", "Compression closes the space and the fat sticks to the fascia"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Healed down",
+      assumptions: [STEP_ASSUMPTION_EN, "The position and width of the incisions, and the size and path of the drain", "The thickness of the skin, fat and fascia, and the extent of the stripping", "The compression bandage is not drawn"],
     },
   },
 ];
