@@ -260,6 +260,8 @@ export const LEGEND_COLORS: Record<string, string> = {
   "hip-resurfacing": "hip-cartilage:8fc1e0 hip-femur-spurs:e39a45 hip-rim-spurs:e39a45",
   "ewing-sarcoma": "boneLesion:9b4d96 boneLesion:e6d3a3 boneLesion:b8925a",
   "transient-hip-osteoporosis": "cutline:ff4d4f bone:8fb7d9",
+  "fracture-healing": "healingSection:f5d76e healingSection:f7f1e2 healingSection:a83232 healingSection:8fc4e8 healingSection:e0a04c",
+  "direct-bone-healing": "healingSection:f5d76e healingSection:a83232 healingSection:f7f1e2 healingSection:9b4d96",
   "high-tibial-osteotomy": "cutline:ff4d4f",
   "closing-wedge-tibial-osteotomy": "bone:ff4d4f",
   "distal-femoral-osteotomy": "cutline:ff4d4f",
