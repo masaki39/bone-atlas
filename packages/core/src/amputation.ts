@@ -81,3 +81,18 @@ export function legAmputation(side: Side, level: LegAmputationLevel): FractureSp
   if (level === "transfemoral") return [...transfemoralAmputation(side), ...foot];
   return [...["tibia", "fibula", ...(level === "hip" ? ["patella", "femur"] : [])].map((b) => gone(b, side)), ...foot];
 }
+
+/** 回転形成術で、大腿骨と脛骨を切る高さ (脛骨の座標系) と、脛骨の切り口を大腿骨の切り口に合わせるずれ。回したあとの足首が反対の膝の高さに来るように決めた (推定) */
+const ROTATION = { femur: 230.6, tibia: -140, pivot: [5, -140, 11] as Local, shift: [22.8, 370.6, -4.9] as Local };
+/** 回転形成術。cut: 膝のまわりを骨ごと取り除く範囲、turned: 残した下腿と足を 180° 回して大腿骨につなぐ */
+export function rotationplasty(side: Side, stage: "cut" | "turned"): FractureSpec[] {
+  const frame = `tibia_${side}`;
+  const rest: FragmentSpec = { planes: [], ...(stage === "turned" && { pivot: ROTATION.pivot, rotate: [0, 180, 0] as Local, shift: ROTATION.shift }) };
+  const above: FragmentSpec = { planes: [{ n: [0, 1, 0], k: ROTATION.tibia }], removed: true };
+  return [
+    { bone: `femur_${side}`, frame, osteotomy: true, fragments: [{ planes: [{ n: [0, -1, 0], k: -ROTATION.femur }], removed: true }, { planes: [] }] },
+    gone("patella", side),
+    ...["tibia", "fibula"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, osteotomy: true, fragments: [above, rest] })),
+    ...footMoved(side, rest).map((x) => ({ ...x, frame })),
+  ];
+}

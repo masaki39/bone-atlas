@@ -401,6 +401,7 @@ export const LEGEND_CASES: Record<string, Record<string, Name>> = {
   "lenke-classification": { "7fb069": ["Proximal thoracic curve", "上位胸椎のカーブ"], e9b949: ["Main thoracic curve", "主胸椎のカーブ"], "5b9bd5": ["Thoracolumbar or lumbar curve", "胸腰椎・腰椎のカーブ"] },
   "denis-classification": { "8fc1e3": ["Zone I", "ゾーン I"], e9b949: ["Zone II", "ゾーン II"], d98e73: ["Zone III", "ゾーン III"] },
   "risser-classification": { e9b949: ["Ossified part of the apophysis", "骨化した骨端"], "9cc9e6": ["Part that is still cartilage", "まだ軟骨の部分"] },
+  "pelvic-resection-classification": { "5fa8d3": ["Type I: ilium", "I 型: 腸骨"], e9b949: ["Type II: around the acetabulum", "II 型: 寛骨臼のまわり"], "7fb77e": ["Type III: pubis and ischium", "III 型: 恥骨・坐骨"], c98bb9: ["Type IV: one side of the sacrum", "IV 型: 仙骨の片側"] },
   "tile-classification": { "8fc1e3": ["Fragment that leaves the ring stable", "骨盤の輪が安定した骨片"], e9b949: ["Side unstable in rotation", "回旋に不安定な側"], d9776c: ["Side also unstable vertically", "上下にも不安定な側"] },
   "letournel-classification": { d9534f: ["Posterior wall", "後壁"], "5b9bd5": ["Posterior column", "後柱"], b07cc6: ["Anterior wall", "前壁"], e8a33d: ["Anterior column", "前柱"], "7bbf6a": ["Lower half of a transverse fracture", "横骨折の下半分"] },
   "young-burgess-classification": { e9b949: ["Crescent fragment of the ilium", "腸骨の三日月形の骨片"] },

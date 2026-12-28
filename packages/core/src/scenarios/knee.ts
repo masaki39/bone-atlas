@@ -1,4 +1,4 @@
-import { legAmputation, type LegAmputationLevel } from "../amputation";
+import { legAmputation, rotationplasty, type LegAmputationLevel } from "../amputation";
 import { apexApophysitis } from "../fracture";
 import { expandedTibia, longBoneZones, type LongBoneZone } from "../boneLesions";
 import { toddlerFracture, tibialDefectFill } from "../fracture";
@@ -7273,6 +7273,48 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before amputation",
       afterLabel: "Hip disarticulation",
       assumptions: ["The levels are shown side by side; they are not steps of one operation", "The levels at which the tibia and femur are cut (the same as in the pages of each operation)", "Muscles, flaps and the prosthesis are not drawn"],
+    },
+  },
+  {
+    id: "rotationplasty",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "回転形成術 (左、大腿骨遠位の骨肉腫)",
+    name_en: "Rotationplasty (left, osteosarcoma of the distal femur)",
+    summary: "膝のまわりを腫瘍ごと取り除き、残した下腿と足を 180° 回して大腿骨につなぐ。足首が膝の代わりになり、下腿義足に近い形の義足で歩ける。",
+    points: [
+      "幼い子どもで、人工関節では成長に合わせられないときや、感染で人工関節が使えないときの選択肢",
+      "つま先が後ろを向くので、足首を反らす・伸ばす動きが、膝を曲げる・伸ばす動きになる",
+      "坐骨神経が腫瘍に侵されていないことと、足首がよく動くことが条件",
+      "つなぐ高さは、足首が反対の膝を越えない位置に合わせる。幼い子では残りの成長も計算に入れる",
+      "見た目が大きく変わるので、本人と家族が写真や動画、経験者の話で納得してから決める",
+    ],
+    groups: [...GROUPS, "foot"],
+    focus: LEG_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { ...femoralTumor },
+    after: { soft: none, fractures: rotationplasty("L", "turned"), showResected: false },
+    steps: () => [{ soft: none, fractures: rotationplasty("L", "cut") }],
+    stepLabels: ["膝のまわりを腫瘍ごと切除する", "下腿と足を 180° 回し、引き上げてつなぐ"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨を切る高さ。大人の骨なので、手術の直後に足首が反対の膝の高さに来るように決めた", "足首は立った姿勢のまま描いた。義足では、足首を伸ばした形でソケットに入れる", "血管は、残して輪のようにたるませるか、切ってつなぎ直す。血管・神経・筋と、骨を留めるプレートは描いていない"],
+    en: {
+      name: "Rotationplasty (left, osteosarcoma of the distal femur)",
+      summary: "The knee region is removed with the tumor, and the remaining leg and foot are turned 180° and joined to the femur. The ankle takes over as a knee, and a prosthesis similar to that for a below-knee amputation can be worn.",
+      points: [
+        "An option for young children when an endoprosthesis cannot keep up with growth, or when infection rules one out",
+        "The toes point backward, so moving the ankle up and down bends and straightens the new knee",
+        "It requires that the tumor spares the sciatic nerve and that the ankle moves well",
+        "The bones are joined at a level where the ankle does not pass the opposite knee. In young children the remaining growth is included",
+        "The appearance changes greatly. The patient and family decide after seeing pictures and videos and talking with people who have had it",
+      ],
+      steps: ["Remove the knee region with the tumor", "Turn the leg and foot 180°, raise them and join the bones"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The levels of the cuts. The bones are adult, so the ankle is placed at the height of the opposite knee right after surgery", "The ankle is drawn as in standing. In the prosthesis the foot sits in the socket with the ankle pointed down", "The vessels are either kept and looped or divided and rejoined. Vessels, nerves, muscles and the plate that fixes the bones are not drawn"],
     },
   },
 ];
