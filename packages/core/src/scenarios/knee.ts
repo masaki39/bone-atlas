@@ -28,7 +28,7 @@ import type { MilgramStage } from "../kneePouch";
 import type { GustiloType } from "../compartments";
 import { ao33Fracture, type Ao33Type, openTibialFracture } from "../fracture";
 import { transtibialAmputation } from "../amputation";
-import { fusedKneeFemur, ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, letenneurFracture, type LetenneurType, trimmedPatellarPole, tibialEminenceFracture, meyersFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, closingWedgeTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { fusedKneeFemur, ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, letenneurFracture, type LetenneurType, trimmedPatellarPole, tibialEminenceFracture, meyersFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, closingWedgeTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, lowerPoleFracture, patellarSleeveFracture } from "../fracture";
 import { seeThroughFragments, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -369,6 +369,8 @@ const EXTENSOR: SceneSpec = { soft: none, heading: -40 };
 const EXTENSOR_FOCUS = ["quadriceps5_L", "patellar_tendon6_L", "lateral_epicondyle_L"];
 const extensorTorn: SceneSpec = { ...EXTENSOR, fractures: [patellaAlta("L", { up: 28, forward: 6, tilt: 6 })], jointLigaments: [{ kind: "patellarTendon", side: "L", torn: true }] };
 const sleeveTorn: SceneSpec = { ...EXTENSOR, fractures: [patellarSleeveFracture("L", { up: 13, forward: 2, tilt: 5 })], jointLigaments: [{ kind: "patellarTendon", side: "L" }] };
+/** 膝蓋骨の下の端の粉砕骨折 (左) */
+const lowerPole: SceneSpec = { ...EXTENSOR, fractures: [lowerPoleFracture("L", { up: 12 })], jointLigaments: [{ kind: "patellarTendon", side: "L" }] };
 const QUAD_FOCUS = [...EXTENSOR_FOCUS, "quadriceps2_L"];
 const quadTorn: SceneSpec = { ...EXTENSOR, fractures: [patellaAlta("L", { up: -4, forward: 1 })], jointLigaments: [{ kind: "quadricepsTendon", side: "L", torn: true }] };
 
@@ -7315,6 +7317,90 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The levels of the cuts. The bones are adult, so the ankle is placed at the height of the opposite knee right after surgery", "The ankle is drawn as in standing. In the prosthesis the foot sits in the socket with the ankle pointed down", "The vessels are either kept and looped or divided and rejoined. Vessels, nerves, muscles and the plate that fixes the bones are not drawn"],
+    },
+  },
+  {
+    id: "patella-lower-pole-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "膝蓋骨の下端の粉砕骨折 (左)",
+    name_en: "Comminuted fracture of the lower pole of the patella (left)",
+    summary: "膝蓋腱が付く下の端が細かく割れ、本体が大腿四頭筋に引かれて上がる。関節面の外の骨折で、膝を伸ばす力が伝わらなくなる。",
+    points: [
+      "膝を曲げて打つか、大腿四頭筋が強く縮んだときに起こる",
+      "膝を伸ばしたまま脚を上げられず、下端に凹みを触れる",
+      "骨片は膝蓋腱に付いたまま残る。小さくて、ねじや鋼線が効きにくい",
+      "骨片を残して糸やプレートで留める方法と、取り除いて腱を骨に縫い付ける部分切除がある",
+    ],
+    groups: GROUPS,
+    focus: EXTENSOR_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { ...lowerPole, fractures: [lowerPoleFracture("L")] },
+    after: lowerPole,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の高さ、骨片の数と形、本体が上がる量 (12 mm)", "膝蓋支帯の断裂は描いていない"],
+    en: {
+      name: "Comminuted fracture of the lower pole of the patella (left)",
+      summary: "The lower pole, where the patellar tendon attaches, breaks into small pieces and the quadriceps pulls the body upward. The fracture lies outside the joint surface, and the knee can no longer be extended with force.",
+      points: [
+        "Caused by a blow to the bent knee or a strong contraction of the quadriceps",
+        "The patient cannot raise the leg with the knee straight, and a gap is felt at the lower pole",
+        "The fragments stay on the patellar tendon. They are small and hold screws and wires poorly",
+        "The fragments are kept and fixed with sutures or a plate, or removed with the tendon sewn to the bone (partial patellectomy)",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The height of the fracture line, the number and shape of the fragments and the rise of the body (12 mm)", "The torn retinacula are not drawn"],
+    },
+  },
+  {
+    id: "partial-patellectomy",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "膝蓋骨部分切除術 (左、下端の粉砕骨折)",
+    name_en: "Partial patellectomy (left, comminuted lower pole)",
+    summary: "留められない下端の小さな骨片を取り除き、残った膝蓋骨を下げて、膝蓋腱を骨の孔に通した糸で縫い付ける。",
+    points: [
+      "残る膝蓋骨が大きく、関節面が保たれているときに行う。すべて取る全切除は、ほかに方法がないときに限る",
+      "腱は切り口の後ろ寄り (関節面の近く) に付け、膝蓋骨が傾かないようにする",
+      "アンカーで骨片ごと縫い付ける方法と比べて、痛みと働きに差がなかったとする 60 人の報告がある",
+      "取った骨の分だけ膝蓋骨が下がりやすい (膝蓋骨低位)",
+      "治療後の大腿四頭筋の力は、反対側の約 85% とする報告がある",
+    ],
+    groups: GROUPS,
+    focus: EXTENSOR_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: lowerPole,
+    after: { ...lowerPole, ghost: ["patella_L"], showResected: false, fractures: [lowerPoleFracture("L", { excised: "lowered" })], implants: [{ kind: "patellarTunnels", side: "L" }, { kind: "patellarSuture", side: "L" }] },
+    steps: (before, after) => [
+      { ...before, fractures: [lowerPoleFracture("L", { up: 12, excised: "removed" })] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["下端の骨片を取り除く", "膝蓋骨を下げ、縦の孔を 2 本通す", "腱に糸をかがり、孔に通して膝蓋骨の上端で結ぶ"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "取り除く範囲と、膝蓋骨を下げる量 (7 mm)", "孔の位置・太さ・本数と、糸の掛け方", "補強のワイヤーと、膝蓋支帯の縫合は描いていない"],
+    en: {
+      name: "Partial patellectomy (left, comminuted lower pole)",
+      summary: "Small fragments of the lower pole that cannot be fixed are removed. The rest of the patella is brought down and the patellar tendon is sewn to it with sutures through bone tunnels.",
+      points: [
+        "Done when most of the patella and its joint surface can be kept. Total patellectomy is reserved for cases with no other option",
+        "The tendon is attached toward the back of the cut surface, near the joint, so that the patella does not tilt",
+        "In a report of 60 patients, pain and function did not differ from suturing the fragments with anchors",
+        "The patella tends to sit lower by the length of bone removed (patella baja)",
+        "Quadriceps strength after treatment was about 85% of the other side in one report",
+      ],
+      steps: ["Remove the fragments of the lower pole", "Bring the patella down and drill two vertical tunnels", "Weave sutures into the tendon, pass them through the tunnels and tie them over the upper pole"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The amount of bone removed and how far the patella is lowered (7 mm)", "The position, width and number of the tunnels and the pattern of the sutures", "Reinforcing wire and repair of the retinacula are not drawn"],
     },
   },
 ];

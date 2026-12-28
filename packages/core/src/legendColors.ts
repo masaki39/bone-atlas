@@ -413,6 +413,8 @@ export const LEGEND_COLORS: Record<string, string> = {
   "aneurysmal-bone-cyst-curettage": "boneLesion:b23a3f boneLesion:c9a67c boneLesion:d9824a",
   "lower-limb-amputation-levels": "bone:ff4d4f",
   "rotationplasty": "femoralTumor:9b4d96 bone:ff4d4f",
+  "patella-lower-pole-fracture": "patellarTendon:a8483f patellarTendon:d8705c bone:e9b949 bone:7fb069 bone:5b9bd5",
+  "partial-patellectomy": "bone:e9b949 bone:7fb069 bone:5b9bd5 patellarTendon:a8483f patellarTendon:d8705c bone:ff4d4f patellarSuture:e9e4d3",
   "ankle-fracture": "bone:e9b949",
   "weber-classification": "aitfl:d8705c bone:e9b949",
   "haraguchi-classification": "bone:e9b949 bone:dd8a5a",
