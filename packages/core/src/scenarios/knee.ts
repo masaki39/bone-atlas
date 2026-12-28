@@ -1,4 +1,4 @@
-import { expandedTibia } from "../boneLesions";
+import { expandedTibia, longBoneZones, type LongBoneZone } from "../boneLesions";
 import { toddlerFracture, tibialDefectFill } from "../fracture";
 import { microfracture, type MicrofractureStage } from "../icrs";
 import type { EnnekingStage } from "../ennekingStage";
@@ -179,6 +179,8 @@ const felix = (type?: FelixType): SceneSpec => ({ ...PERIKNEE, ghost: ["tibia_L"
 const FELIX_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L", "tibial_plate3_L", "distal_plate10_L"];
 
 /** 大腿骨遠位の骨腫瘍と、広範切除・腫瘍用人工関節 */
+/** 骨腫瘍のできやすい場所: 色を付ける部分 */
+const zones = (...shown: LongBoneZone[]): SceneSpec => ({ soft: none, fractures: [longBoneZones("L", shown)] });
 const TUMOR_FOCUS = ["femoral_canal3_L", ...PERIKNEE_FOCUS];
 const osteochondroma = (cut?: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "femoralOsteochondroma", side: "L", ...(cut && { torn: true }) }] });
 /** 小児の脛骨顆間隆起骨折 (左)。大腿骨を透かして前から見る */
@@ -7097,6 +7099,50 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Aneurysmal bone cyst",
       assumptions: ["The site and size of the lesion, the number of chambers and the bulge of the bone (11 mm)", "The thin shell of expanded bone is shown by the transparent bone"],
+    },
+  },
+  {
+    id: "bone-tumor-sites",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "骨腫瘍のできやすい場所 (骨端・骨幹端・骨幹)",
+    name_en: "Common sites of bone tumors (epiphysis, metaphysis, diaphysis)",
+    summary: "長い骨の腫瘍は、種類ごとにできやすい場所がある。年齢と合わせると、X 線だけでかなり絞り込める。左の大腿骨の遠位を例に、場所ごとに色を付けた図。",
+    points: [
+      "骨端 (青): 軟骨芽細胞腫 (成長期)、骨巨細胞腫 (成長が終わったあと。骨幹端から骨端へ広がる)",
+      "骨幹端 (黄): 骨肉腫、骨軟骨腫、単純性骨嚢腫、動脈瘤様骨嚢腫。膝のまわりは骨肉腫がいちばん多い場所",
+      "骨幹 (緑): ユーイング肉腫、線維性骨異形成、類骨骨腫、骨髄腫",
+      "40 歳を過ぎて骨を溶かす影があれば、まず転移と骨髄腫を考える",
+      "場所と年齢に、境目のはっきりさ (Lodwick 分類)、骨膜の反応、中の石灰化を合わせて読む。最後は組織で決める",
+    ],
+    classification: true,
+    groups: GROUPS,
+    focus: TUMOR_FOCUS,
+    hidden: RIGHT_KNEE,
+    view: "anterior",
+    measures: [],
+    before: zones(),
+    after: zones("epiphysis", "metaphysis", "diaphysis"),
+    steps: () => [zones("epiphysis"), zones("metaphysis"), zones("diaphysis")],
+    stepLabels: ["骨端: 軟骨芽細胞腫・骨巨細胞腫", "骨幹端: 骨肉腫・骨軟骨腫・骨嚢腫", "骨幹: ユーイング肉腫・線維性骨異形成", "3 つの部分"],
+    beforeLabel: "大腿骨の遠位",
+    afterLabel: "3 つの部分",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨端・骨幹端・骨幹の境目の高さ。大人の骨なので、骨端は成長軟骨のあった高さより下とした", "できやすい場所の代表だけを挙げた。どの腫瘍も、ほかの場所にできることがある"],
+    en: {
+      name: "Common sites of bone tumors (epiphysis, metaphysis, diaphysis)",
+      summary: "Tumors of long bones each favor a part of the bone. Together with age, the site narrows the diagnosis a great deal on radiographs alone. The left distal femur is colored by zone as an example.",
+      points: [
+        "Epiphysis (blue): chondroblastoma during growth, and giant cell tumor after growth has ended, spreading from the metaphysis into the epiphysis",
+        "Metaphysis (yellow): osteosarcoma, osteochondroma, simple bone cyst and aneurysmal bone cyst. The knee region is the most common site of osteosarcoma",
+        "Diaphysis (green): Ewing sarcoma, fibrous dysplasia, osteoid osteoma and myeloma",
+        "After the age of 40, think first of metastasis and myeloma when a lesion destroys bone",
+        "Read site and age together with the margin (Lodwick classification), periosteal reaction and calcification inside. The final diagnosis comes from tissue",
+      ],
+      steps: ["Epiphysis: chondroblastoma, giant cell tumor", "Metaphysis: osteosarcoma, osteochondroma, bone cysts", "Diaphysis: Ewing sarcoma, fibrous dysplasia", "All three zones"],
+      beforeLabel: "Distal femur",
+      afterLabel: "All three zones",
+      assumptions: ["The zones are shown side by side; they do not follow one another", "The levels that divide the zones. The bone is adult, so the epiphysis is taken as the part below the level of the former growth plate", "Only typical sites are listed. Every tumor can arise elsewhere"],
     },
   },
 ];
