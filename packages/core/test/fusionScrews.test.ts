@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { fromLocal } from "../src/anatomy";
-import { AKIN_SCREW, DISTAL_RADIUS_WIRES, DORSAL_BRIDGE_PLATE, FIBULAR_NAIL, limbAxes, PATELLA_PLATES, RETROGRADE_NAIL, SCARF_SCREWS, SHOULDER_FUSION_SCREWS, TIBIAL_FIXATOR, WRIST_FIXATOR } from "../src/fracture";
+import { AKIN_SCREW, CLOSING_WEDGE_PLATE, DISTAL_RADIUS_WIRES, DORSAL_BRIDGE_PLATE, FIBULAR_NAIL, limbAxes, PATELLA_PLATES, RETROGRADE_NAIL, SCARF_SCREWS, SHOULDER_FUSION_SCREWS, TIBIAL_FIXATOR, WRIST_FIXATOR } from "../src/fracture";
 import type { Vec3 } from "../src/types";
 import { SHORT_HUMERAL_NAIL_LOCKS } from "../src/humeralNail";
 import { atlas, geometry, signedDepth } from "./helpers";
@@ -76,4 +76,11 @@ it("patella plates: the screws stay out of the joint", () => {
   const f = limbAxes(atlas, "patella_L")!;
   const g = geometry("patella_L");
   for (const { l, points, screws } of PATELLA_PLATES) for (const [i, d] of screws) expect(signedDepth(g, fromLocal(f, [l, points[i - 1][0], points[i - 1][1] - d]))).toBeGreaterThan(0.8);
+});
+
+it("closing-wedge plate: it sits on the lateral surface and its screws end in bone", () => {
+  const f = limbAxes(atlas, "tibia_L")!;
+  const g = geometry("tibia_L");
+  for (const p of CLOSING_WEDGE_PLATE.points) expect(Math.abs(signedDepth(g, fromLocal(f, p)))).toBeLessThan(1.5);
+  for (const [, tip] of CLOSING_WEDGE_PLATE.screws) expect(signedDepth(g, fromLocal(f, tip))).toBeGreaterThan(0);
 });

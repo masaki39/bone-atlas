@@ -436,6 +436,7 @@ const MORE_LINKS: Record<string, string[]> = {
   "rickets-guided-growth": ["rickets-bow-legs"],
   "segond-fixation-acl-reconstruction": ["segond-fracture"],
   "pcl-avulsion-screw-fixation": ["pcl-avulsion-fracture"],
+  "macrodactyly-ray-resection": ["macrodactyly"],
   "acetabular-rim-trimming": ["pincer-morphology"],
   "pronator-release": ["anterior-interosseous-palsy"],
   "superficialis-sling": ["swan-neck-deformity"],

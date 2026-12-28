@@ -26,6 +26,19 @@ export function giantFinger(side: Side, stage: MacrodactylyStage): FractureSpec[
   return [{ bone: `finger3_${side}`, osteotomy: true, ...shape(GROWTH[stage]), fragments: [{ planes: [] }] }, { bone: `finger2_${side}`, osteotomy: true, fragments: [{ planes: [], pivot: [6, -138, 11], rotate: [0, 0, PUSHED[stage]] }] }];
 }
 
+/** 中指の列の切除で中手骨を切る高さ。底は残す (推定) */
+const RAY_CUT = -88;
+
+/** 進行型の中指の列を、中手骨の底で切って取り除く (皮膚・神経・脂肪は扱わない) */
+export function giantRayRemoved(side: Side): FractureSpec[] {
+  const [middle, index] = giantFinger(side, "progressive");
+  return [
+    { ...middle, fragments: [{ planes: [], removed: true }] },
+    { bone: `metacarpal3_${side}`, osteotomy: true, fragments: [{ planes: [{ n: [0, 1, 0], k: RAY_CUT }] }, { planes: [], removed: true }] },
+    index,
+  ];
+}
+
 const LOCAL: Axes = { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] };
 
 /** 中指と環指の皮膚。中指だけを骨と同じ割合で大きくする (手のひらの側はもとのまま、だんだん効かせる) */

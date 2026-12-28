@@ -7,7 +7,7 @@ import { fernandezFracture, type FernandezType } from "../fracture";
 import { ringTipAvulsion } from "../fracture";
 import type { PalmerType } from "../palmer";
 import { bentFinger, type CamptodactylyStage } from "../camptodactyly";
-import { giantFinger, type MacrodactylyStage } from "../macrodactyly";
+import { giantFinger, type MacrodactylyStage, giantRayRemoved } from "../macrodactyly";
 import { type CleftStage, cleftHand } from "../cleftHand";
 import type { GlomusStage } from "../glomusTumor";
 import { amputatedRing, type ConstrictionStage } from "../constrictionRing";
@@ -2527,6 +2527,50 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Progressive",
       assumptions: ["The two forms are shown one after the other; a static finger does not turn into a progressive one", "The size (1.6 times the length, 1.8 times the width) and curve (20°) of the progressive form, and the lean of the index finger", "The thickness of the skin. Enlarged nerves and fat are not drawn separately", "Adult bones are used"],
+    },
+  },
+  {
+    id: "macrodactyly-ray-resection",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "巨指症の指列切除 (左の中指、示指の移行)",
+    name_en: "Ray resection for macrodactyly (left middle finger, index transposition)",
+    summary: "大きくなりすぎた中指を、中手骨の底から取り除く。示指 (橙) を中指の中手骨の底へ移してすき間を閉じる。手の甲の側から見た図。",
+    points: [
+      "速く大きくなる進行型で、脂肪を減らす手術や成長を止める手術では追いつかないときに考える",
+      "指は 4 本になるが、残った指で握りやすくなることが目的",
+      "指を残す方法は、同じ指に何度も手術が要ることが多い",
+      "まれな病気で、報告は症例報告や小さな集まりが多い。切除を勧める基準は決まっていない",
+      "母指には行わない。行うときは、母指を作る手術と組み合わせる",
+    ],
+    groups: GROUPS,
+    focus: GIANT_FOCUS,
+    zoom: 1.2,
+    hidden: CARPAL_ARMS,
+    view: "posterior",
+    measures: [],
+    before: { ...giant("progressive"), jointLigaments: undefined, tint: CLEFT_TINT },
+    after: { ...cleft("closed"), pitch: -15, tint: CLEFT_TINT },
+    steps: () => [{ soft: none, pitch: -15, tint: CLEFT_TINT, fractures: giantRayRemoved("L") }, { ...cleft("moved"), pitch: -15, tint: CLEFT_TINT, fractures: cleftHand("L", "closed") }],
+    stepLabels: ["中指を、中手骨の底から取り除く (赤)", "示指を中指の中手骨の底へ移す", "鋼線で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, STEP_ASSUMPTION, "巨指症の大きさと曲がりは、病気の図と同じ推定", "中手骨を切る高さ、移した示指の向き、鋼線の本数と向き", "皮膚・脂肪・神経と、作り直す靱帯は描いていない。示指を移さず、環指を寄せる方法もある"],
+    en: {
+      name: "Ray resection for macrodactyly (left middle finger, index transposition)",
+      summary: "An oversized middle finger is removed through the base of its metacarpal. The index finger (orange) is moved onto the base of the middle metacarpal to close the gap. Shown from the back of the hand.",
+      points: [
+        "Considered for the progressive form, when debulking or stopping growth cannot keep up",
+        "The hand then has four digits. The aim is a better grip with those that remain",
+        "Keeping the finger often means repeated operations on it",
+        "The disease is rare and most reports are single cases or small series. There are no agreed criteria for resection",
+        "It is not done for the thumb unless combined with thumb reconstruction",
+      ],
+      steps: ["Remove the middle finger through the base of its metacarpal (red)", "Move the index finger onto the base of the middle metacarpal", "Hold it with wires"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, STEP_ASSUMPTION_EN, "The size and curve of the enlarged finger are the same estimates as in the disease scenario", "The level of the metacarpal cut, the direction of the moved index finger and the number and direction of the wires", "Skin, fat, nerves and the rebuilt ligament are not drawn. Another option is to bring the ring finger across without moving the index finger"],
     },
   },
   {

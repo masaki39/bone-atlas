@@ -5719,6 +5719,29 @@ export function proximalTibia(side: Side, { varus = 0, opening }: { varus?: numb
   ];
 }
 
+/** 外側楔状閉鎖式の高位脛骨骨切り。内側の皮質の近くを支点に、水平の線と、外側ほど下がる線の間の楔を取る。支点と楔の角度は推定 */
+const CLOSING_HINGE: Local = [-22, -24, 2];
+/** 外側のプレート (`limbAxes` の "tibia_*" の座標。骨の面の点と、スクリューの先)。はじめの 2 点が骨切りの上。推定 */
+export const CLOSING_WEDGE_PLATE = {
+  points: [[33.6, -11, 12], [30, -19, 12], [25.2, -36, 12], [23, -48, 12], [22.4, -60, 12], [21.9, -71, 12]] as Local[],
+  screws: [[1, [-20, -11, 8]], [2, [-18, -19, 8]], [4, [-12.5, -48, 10]], [5, [-9, -60, 10]], [6, [-6.5, -71, 10]]] as [number, Local][],
+};
+
+/**
+ * 内反膝と、外側楔状閉鎖式の高位脛骨骨切り術。腓骨は近位の関節をゆるめて、脛骨の遠位といっしょに動かす。
+ * wedge: 取る楔の角度、closed: そのうち閉じた角度 (度)。
+ */
+export function closingWedgeTibia(side: Side, { varus = 0, wedge, closed = 0 }: { varus?: number; wedge: number; closed?: number }): FractureSpec[] {
+  const bend = { from: -6, to: -60, angle: -varus };
+  const [s, c] = [Math.sin((wedge * Math.PI) / 180), Math.cos((wedge * Math.PI) / 180)];
+  const distal: FragmentSpec = { planes: [], pivot: CLOSING_HINGE, rotate: [0, 0, closed] };
+  const below: CutPlane = { n: [s, c, 0], k: s * CLOSING_HINGE[0] + c * CLOSING_HINGE[1] };
+  return [
+    { bone: `tibia_${side}`, bend, osteotomy: true, fragments: [{ planes: [{ n: [0, 1, 0], k: CLOSING_HINGE[1] }] }, { planes: [below], removed: true }, distal] },
+    { bone: `fibula_${side}`, bend, osteotomy: true, fragments: [distal] },
+  ];
+}
+
 /** 大腿骨遠位の骨切りの線: 外側の骨幹端の広がりのすぐ上から、内側の皮質の約 7 mm 手前 (内転筋結節の高さの近く) へ。そこが支点 (推定) */
 const DFO_HINGE: Local = [-26, -364, -18];
 const DFO_PLANE: CutPlane = { n: [-0.387, 0.922, 0], k: -325.5 };

@@ -519,6 +519,8 @@ export type ImplantSpec =
   | { kind: "coreDecompression"; side: Side } // 大腿骨頭の圧迫除去: 大転子の下の外側から壊死部へあけた 3 本の孔
   | { kind: "slapAnchors" | "slapSutures"; side: Side } // 上方の関節唇の修復: 二頭筋腱の付け根よりうしろのアンカー 2 本 / 関節唇を回す糸
   | { kind: "labrumAnchors" | "labrumSutures"; side: Side } // バンカート修復: 関節窩の縁のアンカー 3 本 / 関節唇を回す糸
+  | { kind: "tmtGraft"; side: Side } // 第2・3足根中足関節に詰めた骨の粒 (一次固定術)
+  | { kind: "closingWedgePlate"; side: Side } // 外側楔状閉鎖式の高位脛骨骨切りの外側のプレート
   | { kind: "tibialFixatorPins" | "tibialFixatorBar"; side: Side } // 脛骨の骨幹の創外固定: ピン / つなぐ棒
   | { kind: "distalRadiusWires"; side: Side } // 橈骨遠位端骨折の鋼線 3 本
   | { kind: "patellaPlates"; side: Side } // 膝蓋骨の前の 2 枚の小さなプレート

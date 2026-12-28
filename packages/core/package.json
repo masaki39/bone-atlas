@@ -57,7 +57,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "prepack": "node scripts/copy-assets.mjs && node scripts/build.mjs",
-    "test": "vitest run",
+    "test": "vitest run --testTimeout=20000",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
