@@ -36,3 +36,12 @@ export const BONE_LESIONS: Record<BoneLesion, { bone: "tibia" | "humerus" | "fem
 export const ONION = { center: [0.5, -190, 0] as Vec3, shaft: 13.2, layers: [[16.4, 56, 300], [18.8, 49, 235], [21.2, 42, 170]] as [radius: number, half: number, arc: number][] };
 /** 動脈瘤様骨嚢腫で内側へ膨らんだ脛骨 */
 export const expandedTibia = (side: Side): FractureSpec => ({ bone: `tibia_${side}`, bump: { center: [-19, -42, 9], dir: [-1, 0, 0.2], half: 0, radius: 30, rise: 11, swell: true, fine: true, amount: 1 }, fragments: [{ planes: [] }] });
+
+/** 長い骨の 3 つの部分 (大腿骨遠位)。境目の高さは推定。shown の部分に色を付ける */
+export const LONG_BONE_ZONES = { epiphysis: "#5fa8d3", metaphysis: "#e9b949", diaphysis: "#7fb77e" } as const;
+export type LongBoneZone = keyof typeof LONG_BONE_ZONES;
+export function longBoneZones(side: Side, shown: readonly LongBoneZone[]): FractureSpec {
+  const above = (k: number) => [{ n: [0, 1, 0] as Vec3, k }];
+  const part = (zone: LongBoneZone, planes: ReturnType<typeof above>) => ({ planes, ...(shown.includes(zone) && { tint: LONG_BONE_ZONES[zone] }) });
+  return { bone: `femur_${side}`, fragments: [part("diaphysis", above(-335)), part("metaphysis", above(-383)), part("epiphysis", [])] };
+}

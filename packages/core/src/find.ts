@@ -610,6 +610,7 @@ const CLASSIFIES: Record<string, string[]> = {
   "campanacci-classification": ["giant-cell-tumor"],
   "enneking-margin-classification": ["distal-femoral-osteosarcoma", "distal-femoral-tumor-resection", "giant-cell-tumor-curettage"],
   "enneking-stage-classification": ["distal-femoral-osteosarcoma"],
+  "bone-tumor-sites": ["chondroblastoma", "giant-cell-tumor", "distal-femoral-osteosarcoma", "aneurysmal-bone-cyst", "simple-bone-cyst", "ewing-sarcoma"],
   "lodwick-classification": ["distal-femoral-osteosarcoma", "giant-cell-tumor"],
   "disc-herniation-types": ["lumbar-disc-herniation", "foraminal-disc-herniation", "extraforaminal-disc-herniation"],
   "schizas-classification": ["lumbar-canal-stenosis", "lumbar-canal-stenosis-axial"],

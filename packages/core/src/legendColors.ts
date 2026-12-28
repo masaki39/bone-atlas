@@ -406,6 +406,7 @@ export const LEGEND_COLORS: Record<string, string> = {
   "meniscal-transplantation": "menisci:7fb6d6 meniscalTunnels:4a3f38 meniscalPlugs:d9824a menisci:7fc47a meniscalGraftSutures:e9e4d3",
   "toddler-fracture": "bone:c8321f",
   "aneurysmal-bone-cyst": "boneLesion:b23a3f",
+  "bone-tumor-sites": "bone:5fa8d3 bone:e9b949 bone:7fb77e",
   "ankle-fracture": "bone:e9b949",
   "weber-classification": "aitfl:d8705c bone:e9b949",
   "haraguchi-classification": "bone:e9b949 bone:dd8a5a",
