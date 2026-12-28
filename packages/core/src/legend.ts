@@ -208,6 +208,8 @@ export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   // 足関節・足
   achilles: { a8483f: ["Calf muscles", "ふくらはぎの筋"], eadfc4: ["Calcification in the tendon", "腱の中の石灰化"], "*": ["Achilles tendon", "アキレス腱"] },
   heelBursa: ["Inflamed bursa", "炎症を起こした滑液包"],
+  palmarisLongus: ["Palmaris longus tendon with a strip of palmar fascia", "長掌筋腱と手掌腱膜の帯"],
+  deltoid: ["Deltoid ligament", "三角靱帯"],
   aitfl: ["Anterior inferior tibiofibular ligament", "前下脛腓靱帯"],
   lateralAnkle: ["Lateral ankle ligaments", "足関節の外側の靱帯"],
   ankleProsthesis: PE,

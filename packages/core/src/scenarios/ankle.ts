@@ -8,7 +8,7 @@ import { eichenholtzFoot, eichenholtzTint, type EichenholtzStage } from "../eich
 import { takakuraAnkle, type TakakuraStage, brodskyFoot, type BrodskyType, johnsonStromFoot, type JohnsonStromStage, berndtHartyLesion, ruediAllgowerFracture, myersonInjury, type MyersonType, lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
 import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
-import { laugeHansenFracture, type LaugeHansenType, sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, essexLoprestiFracture, sangeorzanFracture, type EssexLoprestiType, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { laugeHansenFracture, type LaugeHansenType, sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, bimalleolarEquivalent, calcanealFracture, essexLoprestiFracture, sangeorzanFracture, type EssexLoprestiType, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { seeThroughFragments, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -18,6 +18,10 @@ const GROUPS = ["leg", "foot"];
 const FOCUS = ["fibular_plate1_L", "lateral_malleolus_L", "medial_malleolus_L"];
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const broken: SceneSpec = { fractures: ankleFracture("L", { external: 10, valgus: 5, lateral: 6, posterior: 2, shortening: 2 }), soft: none };
+/** 三角靱帯が切れた、外果だけの骨折 (左)。内側の前から見る */
+const deltoidAnkle = (torn: boolean, m?: Parameters<typeof bimalleolarEquivalent>[1]): SceneSpec => ({ soft: none, heading: 6, fractures: bimalleolarEquivalent("L", m), jointLigaments: [{ kind: "deltoid", side: "L", ...(torn && { torn }) }] });
+const DELTOID_OUT = { external: 8, valgus: 5, lateral: 5, posterior: 1.5, shortening: 2 };
+const DELTOID_FOCUS = ["fibular_plate2_L", "lateral_malleolus_L", "medial_malleolus_L", "deltoid_upper8_L"];
 /** Weber 分類 (左)。前下脛腓靱帯で、脛腓靱帯結合の高さを示す */
 const weber = (type: WeberType | null, torn = false): SceneSpec => ({ soft: none, heading: 20, ...(type && { fractures: weberFracture("L", type) }), jointLigaments: [{ kind: "aitfl", side: "L", torn }] });
 /** 後果骨折の Haraguchi 分類 (左) */
@@ -1429,16 +1433,16 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     view: "superior",
     measures: m("HVA-L", "IMA-L"),
     before: bunion,
-    after: { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: -4, slide: 5.5, eminence: true }), implants: [{ kind: "chevronScrew", side: "L" }], ghost: ["metatarsal1_L"] },
+    after: { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: -4, slide: 5.5, eminence: true, trim: true }), implants: [{ kind: "chevronScrew", side: "L" }], ghost: ["metatarsal1_L"] },
     steps: (_, after) => [
       { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: 9, slide: 0, eminence: true }) },
       { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: 9, slide: 5.5, eminence: true }) },
       { ...after, implants: [], ghost: [] },
     ],
-    stepLabels: ["内側の出っ張りを切除し、骨頭の手前で V 字に切る", "骨頭を外側へずらす", "母趾をまっすぐに戻す", "背側から入れたスクリューで留める"],
+    stepLabels: ["内側の出っ張りを切除し、骨頭の手前で V 字に切る", "骨頭を外側へずらす", "骨幹の内側に残った角を落とし、母趾をまっすぐに戻す", "背側から入れたスクリューで留める"],
     beforeLabel: "手術前",
     afterLabel: "手術後",
-    assumptions: [STEP_ASSUMPTION, "骨切りの位置と V 字の開き (70°)、ずらす量 (5.5 mm)、切除する範囲、母趾の向き", "スクリューの向き・長さ・太さは、このモデルの骨に合わせて決めた値", "ずらしたあとに残る、骨幹の内側の角の切除は描いていない"],
+    assumptions: [STEP_ASSUMPTION, "骨切りの位置と V 字の開き (70°)、ずらす量 (5.5 mm)、切除する範囲、母趾の向き", "スクリューの向き・長さ・太さは、このモデルの骨に合わせて決めた値", "ずらしたあとに残る、骨幹の内側の角を落とす範囲"],
     en: {
       name: "Distal chevron osteotomy for hallux valgus (left)",
       summary: "The first metatarsal is cut in a V just behind its head, and the head is shifted laterally and held with a screw. The medial prominence of the head is also removed. The foot is seen from above; the V shape is seen from the side.",
@@ -1448,10 +1452,10 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
         "Recurrence is not rare. In a trial followed for 14 years, it was common after both chevron and scarf osteotomies, with no difference",
         "Avascular necrosis of the head is rare but serious: one foot (1.9%) in one series",
       ],
-      steps: ["Remove the medial prominence and make a V-shaped cut behind the head", "Shift the head laterally", "Straighten the toe", "Fix with a screw from the dorsal side"],
+      steps: ["Remove the medial prominence and make a V-shaped cut behind the head", "Shift the head laterally", "Trim the ledge left on the inner side of the shaft and straighten the toe", "Fix with a screw from the dorsal side"],
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
-      assumptions: [STEP_ASSUMPTION_EN, "The level of the cut, the angle of the V (70°), the amount of shift (5.5 mm), the amount of bone removed and the direction of the toe", "The direction, length and diameter of the screw are chosen to fit this model", "Trimming the medial corner of the shaft left after the shift is not drawn"],
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the cut, the angle of the V (70°), the amount of shift (5.5 mm), the amount of bone removed and the direction of the toe", "The direction, length and diameter of the screw are chosen to fit this model", "How much of the medial corner of the shaft left after the shift is trimmed"],
     },
   },
   {
@@ -5693,6 +5697,91 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "After the metatarsal osteotomy",
       afterLabel: "Closed",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the cut and the angle of closure (9°)", "The bend in the phalanx itself is not drawn. The drawing starts with the whole toe leaning 3° outward", "The direction, length and diameter of the screw"],
+    },
+  },
+  {
+    id: "deltoid-ligament-injury",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "三角靱帯断裂を伴う外果骨折 (左)",
+    name_en: "Lateral malleolar fracture with a deltoid ligament tear (left)",
+    summary: "内果は折れていないが、内側の三角靱帯が切れているため、外果の骨折と合わせて足関節が不安定になる。距骨が外側へずれ、内果との間が広がる。両果骨折に準じて扱う (両果骨折相当)。",
+    points: [
+      "内果の骨折がなくても、内側の痛み・皮下出血・すき間の広がりがあれば三角靱帯の断裂を疑う",
+      "内果と距骨の間が、力をかけない正面像で 4 mm を超え、上のすき間より 1 mm 以上広いと、広がっているとみる。負荷をかけた X 線では 5 mm 以上を断裂の目安とする文献が多い",
+      "足関節の骨折のうち、関節鏡で 40%、MRI で 58% に三角靱帯の断裂が見つかったという報告がある",
+      "屍体の実験では、浅い層だけを切ってもすき間は変わらず、深い層も切ると距骨が外側へずれて傾いた",
+      "外果をもとの長さと向きに戻して固定する。靱帯を縫うかは意見が分かれる",
+    ],
+    groups: GROUPS,
+    focus: DELTOID_FOCUS,
+    zoom: 1.35,
+    hidden: OTHER_FOOT,
+    view: "anterior",
+    measures: [],
+    before: deltoidAnkle(false),
+    after: deltoidAnkle(true, DELTOID_OUT),
+    beforeLabel: "正常",
+    afterLabel: "外果骨折と三角靱帯の断裂",
+    assumptions: ["三角靱帯は、浅い層と深い層を 1 枚の帯にまとめて描いた。付着部の位置、幅、切れる場所", "骨折線の位置と、距骨と外果がずれる量", "脛腓靱帯結合の損傷は描いていない"],
+    en: {
+      name: "Lateral malleolar fracture with a deltoid ligament tear (left)",
+      summary: "The medial malleolus is intact, but the deltoid ligament on the inner side is torn, so together with the lateral malleolar fracture the ankle is unstable. The talus shifts laterally and the space beside the medial malleolus widens. It is treated like a bimalleolar fracture (bimalleolar equivalent).",
+      points: [
+        "Even without a medial malleolar fracture, pain, bruising or widening on the inner side suggests a deltoid tear",
+        "The medial clear space is considered wide when it is more than 4 mm on an unstressed mortise view and at least 1 mm wider than the space above the talus. On stress radiographs, 5 mm or more is widely used as a sign of rupture",
+        "Deltoid tears have been reported in 40% of ankle fractures on arthroscopy and 58% on MRI",
+        "In a cadaver study, cutting the superficial layer alone did not change the space. Cutting the deep layer as well let the talus shift and tilt",
+        "The lateral malleolus is restored to its length and rotation and fixed. Whether to repair the ligament is debated",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Lateral malleolar fracture and deltoid tear",
+      assumptions: ["The superficial and deep layers of the deltoid ligament are drawn as one band. Its attachments, width and the site of the tear", "The position of the fracture line and how far the talus and lateral malleolus shift", "Injury of the syndesmosis is not drawn"],
+    },
+  },
+  {
+    id: "deltoid-ligament-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "三角靱帯の修復 (外果骨折の固定と合わせて、左)",
+    name_en: "Deltoid ligament repair with fixation of the lateral malleolus (left)",
+    summary: "外果をラグスクリューとプレートで固定したあと、内側を切開し、内果に打ったアンカーの糸で三角靱帯を縫い付ける。",
+    points: [
+      "外果を固定したあとも内側のすき間が広い、または負荷をかけると距骨が外側へずれるときに考える",
+      "内果に 1〜2 本のアンカーを打って縫う方法が報告されている",
+      "3 つの比較研究 (192 人) をまとめた報告では、修復するとすき間が狭く保たれて痛みが少なかったが、働きの点数と合併症は変わらなかった",
+      "8 つの研究 (388 人) をまとめた報告では、最後にみたすき間が平均 0.54 mm 狭く、点数の差はわずか (1.26 点) だった",
+      "脛腓靱帯結合が不安定なら、その固定を合わせて行う",
+    ],
+    groups: GROUPS,
+    focus: DELTOID_FOCUS,
+    zoom: 1.35,
+    hidden: OTHER_FOOT,
+    view: "anterior",
+    measures: [],
+    before: { ...deltoidAnkle(true, DELTOID_OUT), heading: -9 },
+    after: { ...deltoidAnkle(false), heading: -9, ghost: ["tibia_L", "fibula_L"], implants: [...LATERAL, { kind: "deltoidAnchor", side: "L" }, { kind: "deltoidSuture", side: "L" }] },
+    steps: (_, after) => [{ ...deltoidAnkle(true), heading: -9 }, { ...deltoidAnkle(true), heading: -9, ghost: ["tibia_L", "fibula_L"], implants: LATERAL }, { ...deltoidAnkle(true), heading: -9, ghost: ["tibia_L", "fibula_L"], implants: after.implants!.slice(0, 3) }],
+    stepLabels: ["外果の長さと回旋を戻す。距骨ももとの位置に収まる", "外果をラグスクリューとプレートで固定する", "内側を開き、内果の先にアンカーを打つ", "糸を靱帯にかけ、内果に引き寄せて縫い付ける"],
+    beforeLabel: "手術前",
+    afterLabel: "修復後",
+    assumptions: [STEP_ASSUMPTION, "三角靱帯は、浅い層と深い層を 1 枚の帯にまとめて描いた。付着部の位置、幅、切れる場所", "アンカーの数 (1 本)、位置、長さと、糸のかけ方", "プレートとスクリューの位置・長さ・太さは、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Deltoid ligament repair with fixation of the lateral malleolus (left)",
+      summary: "After the lateral malleolus is fixed with a lag screw and a plate, the inner side is opened and the deltoid ligament is sewn back with the sutures of an anchor in the medial malleolus.",
+      points: [
+        "Considered when the medial clear space stays wide after the lateral malleolus is fixed, or the talus shifts laterally under stress",
+        "Repair with one or two anchors in the medial malleolus has been described",
+        "In a pooled analysis of 3 comparative studies (192 patients), repair kept the space narrower and left less pain, but function scores and complications did not differ",
+        "In a pooled analysis of 8 studies (388 patients), the space at the last visit was 0.54 mm narrower on average, and the difference in scores was small (1.26 points)",
+        "If the syndesmosis is unstable, it is fixed as well",
+      ],
+      steps: ["Restore the length and rotation of the lateral malleolus. The talus returns to its place", "Fix the lateral malleolus with a lag screw and a plate", "Open the inner side and insert an anchor in the tip of the medial malleolus", "Pass the sutures through the ligament, draw it to the malleolus and tie"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The superficial and deep layers of the deltoid ligament are drawn as one band. Its attachments, width and the site of the tear", "The number (one), position and length of the anchor and the path of the suture", "The position, length and thickness of the plate and screws are chosen to fit this model"],
     },
   },
 ];

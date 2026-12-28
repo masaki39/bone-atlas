@@ -791,6 +791,8 @@ export class Implants {
       case "scapholunateAnchor":
       case "scapholunateSuture":
       case "thumbUcl":
+      case "deltoidAnchor":
+      case "deltoidSuture":
       case "thumbUclAnchor":
       case "thumbUclSuture":
       case "distalBiceps":
@@ -926,6 +928,8 @@ export class Implants {
       case "aclRevision":
       case "pectoralisTransfer":
       case "aitfl":
+      case "palmarisLongus":
+      case "deltoid":
       case "wristExtensors":
       case "elbowFlexors":
       case "medianForearm":
@@ -1428,6 +1432,9 @@ export class Implants {
         return this.addAnchorRepair(ctx, spec.side, "sl_anchor", "sl_ligament", ["scaphoid", 0], spec.kind === "scapholunateSuture", 2.4);
       case "thumbUcl":
         return this.addSheetLigament(ctx, "thumb_ucl", ["metacarpal1", "finger1"], spec.side, spec.torn ? [0.6, 0.84] : null, [0.2, 1.3]);
+      case "deltoidAnchor":
+      case "deltoidSuture":
+        return this.addAnchorRepair(ctx, spec.side, "deltoid_anchor", "deltoid", ["tibia", 0], spec.kind === "deltoidSuture", 2.9);
       case "thumbUclAnchor":
       case "thumbUclSuture":
         return this.addAnchorRepair(ctx, spec.side, "thumb_ucl_anchor", "thumb_ucl", ["finger1", 1], spec.kind === "thumbUclSuture");
@@ -1955,6 +1962,10 @@ export class Implants {
         // 胸骨と第1肋骨は骨の一覧にない構造物なので、同じ高さの椎骨に付けて一緒に動かす
         for (const b of STERNOCLAVICULAR_BANDS) this.addBand(ctx, `sternoclavicular-${b.name}`, ["clavicle", "T2"], spec.side, spec.torn ? [0.3, 0.72] : null, [b.front, b.back].map((l) => l.map((p) => v3(sideOf(spec.side, p)))) as [THREE.Vector3[], THREE.Vector3[]], [0.7, 0.7]);
         return;
+      case "palmarisLongus":
+        return this.addPalmarisLongus(ctx, spec.side, spec.moved ? "moved" : spec.released ? "released" : "native");
+      case "deltoid":
+        return this.addSheetLigament(ctx, "deltoid", ["tibia", "talus"], spec.side, spec.torn ? [0.12, 0.42] : null);
       case "aitfl":
         return this.addSheetLigament(ctx, "aitfl", ["tibia", "fibula"], spec.side, spec.torn ? [0.4, 0.62] : null);
       case "ringFlexor":
@@ -6802,6 +6813,30 @@ export class Implants {
     const mesh = new THREE.Mesh(bellyTube(q, new THREE.Vector3(1, 0, 0), [1, 1]), this.materials.tendon);
     mesh.name = `tibialis-posterior-${side}`;
     this.attach(ctx, `tibia_${side}`, [side === "R" ? -80 : 80, -680, 0], mesh);
+  }
+
+  /** 長掌筋腱と、続きの手掌腱膜の帯。もとの場所 / 手のひらから起こした状態 / 皮下を通して母指の MP 関節の橈側へ移した状態 (通り道・幅は推定) */
+  private addPalmarisLongus(ctx: SceneContext, side: Side, state: "native" | "released" | "moved"): void {
+    // 1 つ目の数は左の骨の atlas 座標。右は鏡に映す。w: 幅の半分
+    const mirror = side === "R" ? -1 : 1;
+    const near: [string, Vec3, number][] = [["capitate", [247, 100, 38], 1.7], ["capitate", [250, 75, 45], 1.7], ["capitate", [253, 50, 53], 1.7], ["capitate", [256, 28, 60], 1.8]];
+    const way: [string, Vec3, number][] = [...near, ...(state === "native"
+      ? [["capitate", [257, 8, 62.5], 2], ["capitate", [257, -10, 63], 2.6], ["capitate", [255.5, -26, 63], 3.2], ["capitate", [253, -44, 63], 3.8]]
+      : state === "released"
+        ? [["capitate", [258, 13, 65], 2], ["capitate", [261, 1, 73], 2.4], ["capitate", [265, -7, 83], 2.8], ["capitate", [270, -11, 94], 3.2]]
+        : [["capitate", [262, 11, 62], 2], ["capitate", [272, -5, 64], 2.3], ["metacarpal1", [287, -20, 68], 2.5], ["metacarpal1", [303, -33, 77], 2.6], ["finger1", [313, -47, 80], 2.6]]) as [string, Vec3, number][]];
+    const at: Vec3 = [256 * mirror, -19.7, 53];
+    const base = ctx.segmentFor(`capitate_${side}`, at);
+    base.updateWorldMatrix(true, false);
+    const q = way.map(([bone, [x, y, z], w]): BellyPoint => {
+      const p: Vec3 = [x * mirror, y, z];
+      const seg = ctx.segmentFor(`${bone}_${side}`, p);
+      seg.updateWorldMatrix(true, false);
+      return { p: base.worldToLocal(seg.localToWorld(v3(p))), w, h: 0.8 };
+    });
+    const mesh = new THREE.Mesh(bellyTube(q, new THREE.Vector3(1, 0, 0), [1, 1]), this.materials.slingTendon);
+    mesh.name = `palmaris-longus-${side}`;
+    this.attach(ctx, `capitate_${side}`, at, mesh);
   }
 
   /** 外脛骨: 舟状骨に向いた面が平らな半球の骨と、間の軟骨 (形と大きさは推定) */

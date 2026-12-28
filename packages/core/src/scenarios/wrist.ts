@@ -20,7 +20,7 @@ import { bayneForearm, type BayneType, type ClubHandStage, radialClubHand } from
 import { CLAWED, STRAIGHT, WRIST_BENT } from "../volkmann";
 import { DROPPED, handPosture, type Posture, RAISED } from "../radialPalsy";
 import { slacWrist, type SlacStage, mayfieldInstability, type MayfieldStage, frykmanFracture, type FrykmanType, herbertFracture, type HerbertType, ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
-import { lichtmanWrist, capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { thumbOpposition, lichtmanWrist, capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, seeThroughFragments, tintFragment, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -244,6 +244,12 @@ const carpalTunnel = (swollen: boolean, torn = false): SceneSpec => ({
     { kind: "flexorRetinaculum", side: "L", ...(torn && { torn }) },
   ],
 });
+/** 重い手根管症候群で母指が起こせない手 (左)。長掌筋腱を母指へ移す */
+const camitz = (stage: "palsy" | "open" | "raised" | "moved"): SceneSpec => {
+  const base = carpalTunnel(true, stage !== "palsy");
+  return { ...base, heading: 22, fractures: thumbOpposition("L", stage === "moved" ? { abduction: 20, pronation: 15 } : { abduction: -14 }), jointLigaments: [...base.jointLigaments!, { kind: "palmarisLongus", side: "L", ...(stage === "raised" && { released: true }), ...(stage === "moved" && { moved: true }) }] };
+};
+const CAMITZ_FOCUS = ["median_nerve1_L", "retinaculum4_1_L", "thumb_radial_L", "median_web233_L"];
 const CARPAL_HIDDEN = [...RIGHT_ARM, "humerus_L", ...[1, 2, 3, 4, 5].map((i) => `finger${i}_L`)];
 const CARPAL_SECTION_FOCUS = ["retinaculum3_1_L", "retinaculum2_1_L", "retinaculum3_9_L", "carpal_tunnel_L"];
 const CARPAL_FOCUS = ["retinaculum1_1_L", "retinaculum4_9_L", "median_nerve2_L", "median_web233_L"];
@@ -6181,5 +6187,49 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "In a report of nine patients treated with a mini T-plate, six had excellent or good results, two fair and one poor",
         "Stable fixation allows early movement. The plate can be tender and may need removal",
       ], steps: ["Pull the thumb out to length and fit the two joint fragments together", "Pass screws just beneath the joint surface to draw the two fragments together", "Join the restored joint surface to the shaft with a T-plate"], beforeLabel: "Before surgery", afterLabel: "After fixation", assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement", "The shape of the plate and the number, position and diameter (1.5 mm) of the screws"] },
+  },
+  {
+    id: "camitz-opponensplasty",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "母指対立の再建 (Camitz 法、左)",
+    name_en: "Camitz opponensplasty (left)",
+    summary: "重い手根管症候群で母指球がやせ、母指を手のひらの前へ起こせなくなった手の手術。手根管を開き、長掌筋腱を手掌腱膜の帯ごと起こして、母指の付け根の関節の橈側へ移す。左の手を手のひらの側から見た図。",
+    points: [
+      "手根管開放だけでは母指球の筋の回復が見込みにくい、進んだ手根管症候群で考える。正中神経の低い位置の麻痺にも使う",
+      "手根管を開くのと同じ傷で腱をとれ、腱移植が要らない。長掌筋がない人では行えない",
+      "腱は短母指外転筋の付着部と基節骨の底に縫い付ける。手首をまっすぐにし、母指をいちばん起こした位置で張りを決める",
+      "屍体 6 本の比較では、母指を起こす力は十分だが (第1指間 55°)、指腹を向ける回旋は 20° で、ほかの移行術の 26〜29° より小さかった",
+      "手術のあとは 3〜4 週間、母指を固定する",
+    ],
+    groups: GROUPS,
+    focus: CAMITZ_FOCUS,
+    zoom: 1.15,
+    hidden: [...RIGHT_ARM, "humerus_L"],
+    view: "anterior",
+    measures: [],
+    before: camitz("palsy"),
+    after: camitz("moved"),
+    steps: () => [camitz("open"), camitz("raised")],
+    stepLabels: ["屈筋支帯を切り、手根管を開く", "長掌筋腱を、手掌腱膜の帯ごと起こす", "皮下を通して母指の付け根の橈側へ移し、母指を起こした位置で縫い付ける"],
+    beforeLabel: "手術前",
+    afterLabel: "移行後",
+    assumptions: [STEP_ASSUMPTION, "長掌筋腱と手掌腱膜の帯の位置・幅・長さと、移したあとの皮下の通り道", "母指が手のひらの面へ寝る角度 (14°) と、手術で起きる角度 (20°)・回旋 (15°)", "母指球の筋のやせと、縫い付ける糸は描いていない"],
+    en: {
+      name: "Camitz opponensplasty (left)",
+      summary: "Surgery for a hand that can no longer lift the thumb in front of the palm because advanced carpal tunnel syndrome has wasted the thenar muscles. The tunnel is opened, and the palmaris longus tendon with a strip of palmar fascia is raised and moved to the radial side of the joint at the base of the thumb. The left hand is seen from the palm side.",
+      points: [
+        "Considered in advanced carpal tunnel syndrome, when the thenar muscles are unlikely to recover after release alone. It is also used for low median nerve palsy",
+        "The tendon is taken through the same incision as the release, and no graft is needed. It cannot be done in people without a palmaris longus",
+        "The tendon is sewn to the insertion of abductor pollicis brevis and the base of the proximal phalanx. The tension is set with the wrist straight and the thumb fully raised",
+        "In a comparison on 6 cadaver arms it raised the thumb well (first web 55°), but turned the pulp only 20°, against 26° to 29° with other transfers",
+        "The thumb is immobilized for 3 to 4 weeks after surgery",
+      ],
+      steps: ["Divide the flexor retinaculum and open the carpal tunnel", "Raise the palmaris longus tendon with a strip of palmar fascia", "Pass it under the skin to the radial side of the base of the thumb and sew it with the thumb raised"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Transferred",
+      assumptions: [STEP_ASSUMPTION_EN, "The position, width and length of the palmaris longus tendon and the strip of fascia, and its new path under the skin", "How far the thumb lies toward the palm (14°), and how far it is raised (20°) and turned (15°) by surgery", "Wasting of the thenar muscles and the sutures are not drawn"],
+    },
   },
 ];
