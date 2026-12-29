@@ -3,8 +3,6 @@
 import { memo, useEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from "react";
 import { CATEGORY_NAME, groupByRegion, REGION_NAME, SCENARIO_BY_ID, SCENARIOS, scenarioText, searchScenarios, TOPIC_NAME, type Scenario } from "bone-atlas";
 import { ALL_CASE_IDS, CATEGORIES, orderOf, type Category, type Region } from "@/lib/caseSearch";
-import { CaseFiles } from "@/components/CaseFiles";
-import { Icon } from "@/components/Icon";
 import { writeCaseUrl } from "@/lib/caseUrl";
 import { useLocale } from "@/lib/i18n";
 
@@ -30,8 +28,6 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
   const [onlyTypes, setOnlyTypes] = useState(false);
   const [open, setOpen] = useState(false);
   const [onlyOpen, setOnlyOpen] = useState(false);
-  /** 「保存」を開いている症例 */
-  const [saving, setSaving] = useState<string | null>(null);
   const selectedRegion = SCENARIO_BY_ID[selected]?.region;
   const [regions, setRegions] = useState<ReadonlySet<Region>>(() => new Set(selectedRegion ? [selectedRegion] : []));
   const scroller = useRef<HTMLDivElement>(null);
@@ -80,17 +76,6 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
     if (r.top < b.top + heading || r.bottom > b.bottom) box.scrollTop += r.top - b.top - (b.height - r.height) / 2;
   }, [selected, groups, open, locale]);
 
-  // 開いた「保存」が一覧の下に隠れるときは、見える所まで送る (行の見出しは隠さない)
-  useEffect(() => {
-    const box = scroller.current;
-    const files = saving && box?.querySelector<HTMLElement>(".case-files");
-    if (!box || !files) return;
-    const b = box.getBoundingClientRect();
-    const hidden = files.getBoundingClientRect().bottom - b.bottom;
-    const room = files.parentElement!.getBoundingClientRect().top - b.top - 36;
-    if (hidden > 0) box.scrollTop += Math.min(hidden + 8, room);
-  }, [saving]);
-
   // URL の ?list と ?q は一度だけ使い、消しておく (もう一度押したときにも効くように)
   useEffect(() => {
     if (!asked && askedQuery === null) return;
@@ -135,17 +120,6 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
               {comments.has(sc.id) && <b className="badge" title={t("Open comments", "未対応コメント")}>{comments.get(sc.id)}</b>}
             </span>
           </a>
-          <button
-            className="row-save"
-            aria-expanded={saving === sc.id}
-            aria-controls={`files-${sc.id}`}
-            aria-label={t(`Save: ${scenarioText(sc, locale).name}`, `保存: ${scenarioText(sc, locale).name}`)}
-            title={t("Save slides, pictures or a video", "スライド・画像・動画を保存")}
-            onClick={() => setSaving(saving === sc.id ? null : sc.id)}
-          >
-            <Icon name="save" />
-          </button>
-          {saving === sc.id && <CaseFiles s={sc} id={`files-${sc.id}`} />}
         </li>
       ))}
     </ul>
@@ -184,7 +158,6 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
           <div className="muted small" role="status">
             {t(`${count} of ${SCENARIOS.length}`, `${SCENARIOS.length} 件中 ${count} 件`)}
           </div>
-          <p className="muted small save-hint"><Icon name="save" /> {t("Save slides, pictures or a video", "スライド・画像・動画を保存")}</p>
         </div>
         <div className="case-scroll" ref={scroller}>
           {groups.map(({ region, groups: topics, count: n }) => {
