@@ -4,7 +4,7 @@ import { SCENARIO_BY_ID, SCENARIOS } from "bone-atlas";
 import { CaseIndex } from "@/components/CaseIndex";
 import { CodeBlock } from "@/components/CodeBlock";
 import { JsonLd } from "@/components/JsonLd";
-import { casePath, DATA_PAGE, dataPath, CASE_LIST } from "@/lib/caseUrl";
+import { casePath, DATA_PAGE, dataPath } from "@/lib/caseUrl";
 import { embedCode } from "@/lib/cases";
 import { T } from "@/lib/i18n";
 import { CC_BY, creditText, REPO_URL, SITE, SITE_NAME } from "@/lib/site";
@@ -20,15 +20,15 @@ export default function Home() {
       <h1><T en="Orthopaedic disease and surgery in 3D" ja={"整形外科の疾患と手術を 3D\u00a0で"} /></h1>
       <p>
         <T
-          en={`${SCENARIOS.length} diseases, injuries and operations that move from before to after, for teaching and slides.`}
-          ja={`疾患・外傷・手術 ${SCENARIOS.length} 件が、前の状態から後の状態へ動きます。教育とスライド用です。`}
+          en={`${SCENARIOS.length} diseases, injuries and operations that move from before to after, for teaching and slides. Each case has a Save button for PowerPoint, pictures and video.`}
+          ja={`疾患・外傷・手術 ${SCENARIOS.length} 件が、前の状態から後の状態へ動きます。教育とスライド用です。PowerPoint・画像・動画は、各症例の「保存」から取れます。`}
         />
       </p>
       <p>
         <T en="Text, pictures and videos are CC BY 4.0, the code is MIT: use them in slides, handouts and papers with a credit line." ja="文章・画像・動画は CC BY 4.0、コードは MIT です。クレジットを添えれば、スライド・配布資料・論文に使えます。" />{" "}
         <a href="#license"><T en="How to credit" ja="クレジットの書き方" /></a>
       </p>
-      <p><Link className="button primary" href="/cases"><T en="See the cases" ja="症例を見る" /></Link>{" "}<Link className="button" href={CASE_LIST}><T en="Download for slides" ja="スライド素材をダウンロード" /></Link></p>
+      <p><Link className="button primary" href="/cases"><T en="See the cases" ja="症例を見る" /></Link></p>
       <ul className="samples">
         {SAMPLES.map((id) => {
           const { en, ja } = SCENARIOS.find((s) => s.id === id)!.text;
