@@ -83,20 +83,6 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .fields { margin: 12px 0 0; font-size: 13px; }
 .fields > div { display: grid; grid-template-columns: 140px 1fr; gap: 4px 16px; padding: 7px 0; border-top: 1px solid var(--border); }
 .fields dd { margin: 0; }
-.materials-filter { display: grid; gap: 8px; margin: 16px 0; }
-.materials { list-style: none; padding: 0; margin: 0; }
-.materials > li { display: grid; grid-template-columns: 200px 1fr; gap: 4px 18px; padding: 16px 0; border-top: 1px solid var(--border); }
-.materials img { display: block; width: 100%; height: auto; border-radius: 6px; }
-.materials h2 small { font-weight: 400; font-size: 12px; }
-.materials-filter button:disabled { opacity: .5; cursor: default; }
-.materials h2 { font-size: 15px; margin: 0 0 8px; }
-.materials .files { display: flex; flex-wrap: wrap; gap: 6px; }
-.materials .files a { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; color: var(--text); text-decoration: none; }
-.materials .files a:hover { border-color: var(--accent); }
-.materials .files a.primary { background: var(--accent); border-color: var(--accent); color: #000; }
-.materials details { margin-top: 8px; font-size: 13px; }
-.materials summary { cursor: pointer; color: var(--muted); }
-.materials ol { margin: 6px 0 0; padding-left: 20px; }
 .samples { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 13px; line-height: 1.4; }
 .samples img { display: block; width: 100%; height: auto; border-radius: 6px; margin-bottom: 6px; }
 .case-index { font-size: 13px; }
@@ -117,7 +103,7 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .case-list-toggle { display: none; }
 .case-list-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .case-filter { padding: 12px; border-bottom: 1px solid var(--border); display: grid; gap: 8px; }
-.case-filter input, .materials-filter input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font: inherit; }
+.case-filter input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font: inherit; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .chips button { font-size: 12px; padding: 1px 8px; }
 .chips small, .case-list h2 small { font-size: 11px; font-weight: 400; opacity: .7; }
@@ -133,6 +119,17 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .case-list li a:hover { background: #232933; }
 .case-list li a:focus-visible { outline-offset: -2px; }
 .case-list li a[aria-current] { background: var(--accent); color: #000; }
+.case-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.row-save { align-self: start; display: grid; place-items: center; width: 28px; height: 27px; padding: 0; background: none; border-color: transparent; color: var(--muted); }
+.row-save:is(:hover, [aria-expanded="true"]) { color: var(--accent); border-color: var(--accent); }
+.save-hint { display: flex; align-items: center; gap: 5px; margin: 0; }
+.case-files { grid-column: 1 / -1; display: grid; gap: 6px; margin: 4px 0 10px; padding: 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; }
+.case-list .case-files .save-link { display: flex; justify-content: flex-start; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; }
+.case-files summary { cursor: pointer; color: var(--muted); padding: 2px 0; }
+.case-files ol { margin: 4px 0 0; padding-left: 20px; }
+.case-files ol li { display: list-item; margin: 6px 0; line-height: 1.45; }
+.case-files ol span { display: block; }
+.case-list .case-files ol a { display: inline; padding: 0; color: var(--accent); text-decoration: underline; }
 .case-empty { padding: 20px 6px; }
 .case-empty p { margin: 0 0 10px; overflow-wrap: anywhere; }
 
@@ -258,8 +255,6 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
   .panel button { padding: 6px 12px; }
   .lm-list li { padding: 9px 6px; }
   .samples { grid-template-columns: 1fr; }
-  .materials > li { grid-template-columns: 1fr; gap: 10px; }
-  .materials .files a { padding: 7px 12px; }
   .fields > div { grid-template-columns: 1fr; }
   .case-index .columns { columns: 1; }
   .case-list h2 > * { padding: 10px 6px; }
@@ -271,9 +266,12 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
   .case-list-body { display: none; }
   .case-list.open .case-list-body { display: flex; flex: none; height: 60vh; height: 60svh; }
   .case-filter { padding: 12px 0; }
-  .case-filter input, .materials-filter input { font-size: 16px; } /* iOS は 16px 未満だと入力時に拡大する */
+  .case-filter input { font-size: 16px; } /* iOS は 16px 未満だと入力時に拡大する */
   .case-scroll { padding: 0; }
   .case-list li a { padding: 9px 6px; }
+  .row-save { width: 40px; height: 38px; }
+  .case-list .case-files .save-link { padding: 9px 10px; }
+  .case-list .case-files ol a { display: inline-block; padding: 6px 0; }
   .chips button { padding: 4px 10px; }
   .cases .case-view { height: 50vh; height: 50svh; min-height: 260px; }
   /* 縦になぞるとページが送られ、横になぞると回る。OrbitControls が付ける touch-action: none に勝たせる */

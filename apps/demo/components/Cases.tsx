@@ -566,7 +566,7 @@ export function Cases() {
 
   return (
     <div className="cases">
-      <CaseList selected={s.id} hrefFor={hrefFor} onSelect={goTo} orderRef={order} searchRef={search} open={comments.openByTarget} />
+      <CaseList selected={s.id} hrefFor={hrefFor} onSelect={goTo} orderRef={order} searchRef={search} open={comments.openByTarget} asked={params.has("list")} query={params.get("q")} />
       <div className="case-stage">
         <div className="case-view" ref={stage}>
           <AtlasCanvas groups={firstGroups} onReady={onReady} poster={ogImage(s.id).url} still={caseSheet("", s.id)[locale]} />

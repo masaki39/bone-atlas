@@ -127,7 +127,7 @@ Programs and AI agents can look cases up as JSON (no key, readable from any orig
 Pictures and videos have fixed URLs too, ready for PowerPoint or a web page (the credit is already in the file):
 
 - `/media/<id>/<phase>.png` one stage, 1920x1080; `<phase>-clear.png` with a transparent background. `<phase>` is `before`, `after` or the number in `stages` ([example](https://bone-atlas.masaki39.net/media/pso/after.png))
-- `/media/<id>/slides.pptx` a PowerPoint file with editable text: summary, one slide per stage, key points, references in the notes. People can download everything from [the slides page](https://bone-atlas.masaki39.net/slides)
+- `/media/<id>/slides.pptx` a PowerPoint file with editable text: summary, one slide per stage, key points, references in the notes. People can download everything with the save button of each row in [the list of cases](https://bone-atlas.masaki39.net/cases)
 - `/media/<id>/all.png` every stage side by side in one 1920x1080 picture, with the names ([example](https://bone-atlas.masaki39.net/media/schatzker-classification/all.png))
 - `/media/<id>/animation.mp4` from before to after, 1280x720 H.264, stopping at every stage
 - Add `.ja` before the extension for Japanese labels. The case's JSON lists all of them
