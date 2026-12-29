@@ -3,7 +3,6 @@ import Link from "next/link";
 import { GeneralComments } from "@/components/GeneralComments";
 import { LocaleProvider, LocaleSwitch, T } from "@/lib/i18n";
 import { ogImage } from "@/lib/cases";
-import { CASE_LIST } from "@/lib/caseUrl";
 import { SITE, SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
@@ -21,7 +20,6 @@ export const viewport: Viewport = { themeColor: "#0f1216" };
 
 const NAV = [
   { href: "/cases", en: "Cases", ja: "症例" },
-  { href: CASE_LIST, en: "For slides", ja: "スライド素材" },
   { href: "/editor", en: "Fix landmarks", ja: "ランドマークの修正" },
 ];
 
