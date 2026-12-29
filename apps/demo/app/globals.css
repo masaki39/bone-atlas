@@ -119,17 +119,6 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .case-list li a:hover { background: #232933; }
 .case-list li a:focus-visible { outline-offset: -2px; }
 .case-list li a[aria-current] { background: var(--accent); color: #000; }
-.case-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-.row-save { align-self: start; display: grid; place-items: center; width: 28px; height: 27px; padding: 0; background: none; border-color: transparent; color: var(--muted); }
-.row-save:is(:hover, [aria-expanded="true"]) { color: var(--accent); border-color: var(--accent); }
-.save-hint { display: flex; align-items: center; gap: 5px; margin: 0; }
-.case-files { grid-column: 1 / -1; display: grid; gap: 6px; margin: 4px 0 10px; padding: 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; }
-.case-list .case-files .save-link { display: flex; justify-content: flex-start; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; }
-.case-files summary { cursor: pointer; color: var(--muted); padding: 2px 0; }
-.case-files ol { margin: 4px 0 0; padding-left: 20px; }
-.case-files ol li { display: list-item; margin: 6px 0; line-height: 1.45; }
-.case-files ol span { display: block; }
-.case-list .case-files ol a { display: inline; padding: 0; color: var(--accent); text-decoration: underline; }
 .case-empty { padding: 20px 6px; }
 .case-empty p { margin: 0 0 10px; overflow-wrap: anywhere; }
 
@@ -269,9 +258,6 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
   .case-filter input { font-size: 16px; } /* iOS は 16px 未満だと入力時に拡大する */
   .case-scroll { padding: 0; }
   .case-list li a { padding: 9px 6px; }
-  .row-save { width: 40px; height: 38px; }
-  .case-list .case-files .save-link { padding: 9px 10px; }
-  .case-list .case-files ol a { display: inline-block; padding: 6px 0; }
   .chips button { padding: 4px 10px; }
   .cases .case-view { height: 50vh; height: 50svh; min-height: 260px; }
   /* 縦になぞるとページが送られ、横になぞると回る。OrbitControls が付ける touch-action: none に勝たせる */

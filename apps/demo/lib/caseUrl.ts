@@ -13,7 +13,7 @@ const VIEW_NAMES: readonly ViewName[] = ["anterior", "posterior", "right", "left
 export const casePath = (id: string) => `/cases/${id}`;
 
 /** プログラム向けのデータ (中身は caseData.ts) */
-/** 症例の一覧を開いた画面。行ごとの「保存」で、PowerPoint・画像・動画を取れる (古い /slides はここへ転送する。next.config.ts) */
+/** 症例の一覧を開いた画面。選んだ症例のページの「保存」で、PowerPoint・画像・動画を取れる (古い /slides はここへ転送する。next.config.ts) */
 export const CASE_LIST = "/cases?list=1";
 /** JSON の説明と、症例ごとの JSON へのリンクのページ */
 export const DATA_PAGE = "/data";
